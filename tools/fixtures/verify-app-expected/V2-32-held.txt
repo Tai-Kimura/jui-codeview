@@ -1,0 +1,35 @@
+# 11 5j.2: VSTRIP, all — the shown tab's × that came under a still pointer (the tabs' change, reveal, ‹ ›, the width) is
+# held until the pointer moves, leaves, presses elsewhere or the window stops being key; the wheel never holds it and lets
+# a held one go; a title that settles back does not hold it (one run dark, one light; the same lines)
+VSTRIP S-held0 n=6 active=<n> … marks= x=1 shown=0 k=<n> off0=<n> ak=1
+VSTRIP S-held0b n=6 active=<n> … marks= x=1 shown=0
+VSTRIP S-held0Move n=6 active=<n> … x=1 shown=1
+VSTRIP S-held n=6 active=<n> … aw=1 … marks= x=1 shown=0 k=<n> scrolled=1 vis=40 revealed=1 ak=1
+VSTRIP S-held2 n=6 active=<n> … marks= x=1 shown=0
+VSTRIP S-heldWheel n=6 active=<n> … x=1 shown=1
+VSTRIP S-wheelUnder n=6 active=<n> … x=1 shown=1
+VSTRIP S-heldRetitle n=6 active=5 … right=0 … ar=0 … x=1 shown=1
+VSTRIP S-heldStepHeld n=6 active=5 … marks= x=1 shown=0 end=1
+VSTRIP S-heldStep n=6 active=5 … marks= x=1 shown=0
+VSTRIP S-heldExit n=6 active=5 … marks= x=1 shown=0 pre
+VSTRIP S-heldExit n=6 active=5 … x=1 shown=1
+VSTRIP S-heldElse n=6 active=5 … marks= x=1 shown=0 pre
+VSTRIP S-heldElse n=6 active=5 … x=1 shown=1
+VSTRIP S-heldBang n=6 active=5 … x=1 shown=1 closed=0
+VSTRIP S-heldKey n=6 active=5 … marks= x=1 shown=0 pre
+VSTRIP S-heldKey n=6 active=5 … x=1 shown=1
+VSTRIP S-heldDrag n=6 active=5 … marks= x=1 shown=0 pre
+VSTRIP S-heldDrag n=6 active=5 … x=1 shown=1 mid
+VSTRIP S-heldDrag n=6 active=5 … x=1 shown=1
+VSTRIP S-heldUp n=6 active=5 … marks= x=1 shown=0 pre
+VSTRIP S-heldUp n=6 active=5 … x=1 shown=1
+VSTRIP S-endSliver n=6 active=5 … right=0 btn=1,0 … pre=1 end=1
+VSTRIP S-heldResize n=6 active=5 … marks= x=1 shown=0
+VSTRIP S-heldResizeMove n=6 active=5 … x=1 shown=1
+VSTRIP S-grid n=6 … g=101,101,0,101,100.5 real=1 scale=2
+VSTRIP S-closeEnd n=5 active=4 … marks= x=1 shown=0 closed=1
+VSTRIP S-closeEnd2 n=5 active=4 … marks= x=1 shown=0 closed=1
+VSTRIP S-closeEndMove n=5 active=4 … x=1 shown=1
+VSTRIP S-sameWidth n=4 active=0 … marks= x=1 shown=0 closed=1 same=1 xsame=1
+VSTRIP S-sameWidth2 n=4 active=0 … marks= x=1 shown=0 closed=1
+READY …

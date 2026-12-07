@@ -1,0 +1,16 @@
+# 03 11.2 T7: VPART, all — onSubmit's detail
+VERIFY VPART-1-method: page=part … sel=onSubmit/3 …
+@block VPART-1
+VDUMP title text='onSubmit' font=20 ident='RegisterViewModel.onSubmit' desc=1/1 descFont=13 marks=0 more=0
+VDUMP head kind='ViewModel のメソッド' verify='分岐テスト' note='7 分岐 × 3 プラットフォーム ＝ 21 テスト（検証対象外の 1 分岐はテストなし）' records=iOS: ハッシュ <hash7.register.ios> · 12/02 10:14 · 7 テスト成功|Android: ハッシュ <hash7.register.android> · 12/02 10:14 · 7 テスト成功|Web: ハッシュ <hash7.register.web> · 12/02 10:14 · 7 テスト成功
+VDUMP row 1 kind=branch state=verified bars=OOOO caption='4 項目すべて OK' when='data.email = ""' then='api.createUser = "not-called", data.emailError = "@register_email_required"' tag=-
+VDUMP row 3 kind=branch state=ineffective bars=OOGO caption='「検出」が欠けている' when='data.isSubmitting = true' then='data.isSubmitting = true' tag=-
+VDUMP row 500 kind=excluded state=excluded bars=NNNN caption='検証対象外（テストなし）' when='excludedOutcomes = api.createUser · 500' then='検証対象外（spec で除外）' tag=changed
+VDUMP panel scope=onSubmit,RegisterUseCase,UserRepository emphasised=onSubmit mocked=createUser:- chips=iOS:成功のまま,Android:成功のまま,Web:成功のまま verdict='3 プラットフォームとも成功のまま（バグを検出できていない）' mutation='…'
+@count VPART-1 11 VDUMP row …
+@count VPART-1 7 VDUMP row … kind=branch …
+@count VPART-1 1 VDUMP row … kind=excluded …
+@block T7-row1
+VDUMP panel … emphasised=onSubmit mocked=createUser:呼ばれない chips=iOS:失敗,Android:失敗,Web:失敗 verdict='3 プラットフォームとも失敗（バグを検出できている）' mutation='…'
+@block T7-row4
+VDUMP panel … emphasised=onSubmit,RegisterUseCase,UserRepository mocked=createUser:分岐 4 で実行 …

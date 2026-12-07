@@ -1,0 +1,29 @@
+{
+ "name": "D18",
+ "launch": "D",
+ "appearance": "dark",
+ "edits": ["two", "six"],
+ "end": 15.279,
+ "deliverAfter": 10,
+ "prep": [
+  {"t": 0, "do": "key", "key": "1"},
+  {"t": 0.2, "do": "settle"},
+  {"t": 0.5, "do": "board"},
+  {"t": 1.0, "do": "click", "x": 660, "y": 370},
+  {"t": 1.3, "do": "talkScript", "text": "この分岐のテストが効いていない理由を調べて。", "partial": "この分岐のテストが効いていない理由を調べて。", "level": 0.5}
+ ],
+ "steps": [
+  {"t": -0.5, "do": "move", "x": 760, "y": 420, "dur": 0.4},
+  {"t": 0.0, "do": "down", "button": 4, "label": "ボタン 4（押し続け）"},
+  {"t": 6.548, "do": "up", "button": 4, "label": "ボタン 4（押し続け）"},
+  {"t": 7.094, "do": "move", "x": 855, "y": 370, "dur": 0.35},
+  {"t": 7.639, "do": "down", "button": 3},
+  {"t": 7.72, "do": "up", "button": 3},
+  {"t": 7.79, "do": "move", "x": 1245, "y": 370, "dur": 0.5},
+  {"t": 8.731, "do": "down", "button": 3},
+  {"t": 8.811, "do": "up", "button": 3},
+  {"t": 9.822, "do": "keyDown", "key": "v", "mods": ["shift"], "label": "⇧V（押し続け）"},
+  {"t": 10.914, "do": "move", "x": 1245, "y": 470, "dur": 0.8},
+  {"t": 12.005, "do": "keyUp", "key": "v", "mods": ["shift"], "label": "⇧V（押し続け）"}
+ ]
+}

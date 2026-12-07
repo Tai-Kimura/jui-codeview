@@ -1,0 +1,4 @@
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=31 verified=11 ineffective=1 excluded=2 unspecified=0 unmeasured=16 broken=1
+VPLAT web run=stale hash=<hash7.register.web> changed=1 api=fresh mutation=stale complete=1 tests=found passed=0 failed=0 total=0
+VPART vm:onPasswordChanged col=1 kind=method verify=tests.branch rows=3 v=0 i=0 x=0 s=0 u=3 b=0 declared=1 tag=- name="onPasswordChanged" label="パスワード入力。PasswordStrength で強度を判定する。"
+VROW vm:onEmailChanged b4 kind=branch state=broken items=ox?? ios=oooo:verified android=oooo:verified web=ox??:broken tag=- why="Web: テストのファイルにこの行のテストがない"

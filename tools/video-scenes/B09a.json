@@ -1,0 +1,27 @@
+{
+ "name": "B09a",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 6.5,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "click", "x": 660, "y": 370}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "move", "x": 1490, "y": 650},
+  {"t": 0.25, "do": "scroll", "lines": -1},
+  {"t": 0.75, "do": "scroll", "lines": -1},
+  {"t": 1.25, "do": "scroll", "lines": -1},
+  {"t": 1.75, "do": "scroll", "lines": -1},
+  {"t": 2.25, "do": "scroll", "lines": -1},
+  {"t": 2.75, "do": "scroll", "lines": -1},
+  {"t": 3.25, "do": "scroll", "lines": -1},
+  {"t": 3.75, "do": "scroll", "lines": -1},
+  {"t": 4.25, "do": "scroll", "lines": -1},
+  {"t": 4.75, "do": "scroll", "lines": -1},
+  {"t": 5.25, "do": "scroll", "lines": -1},
+  {"t": 5.75, "do": "scroll", "lines": -1},
+  {"t": 6.25, "do": "scroll", "lines": -1}
+ ]
+}

@@ -1,0 +1,26 @@
+VLOOK T2-method: sel=onSubmit faint=register.json,onEmailChanged,onPasswordChanged,PasswordStrength,EmailNormalizer,ApiClient lines=2/2/5
+VLOOK T2-method drawn: faint=register.json,onEmailChanged,onPasswordChanged,PasswordStrength,EmailNormalizer,ApiClient boxes=10 alpha=… lines=2/2/5
+VLOOK T2-passThrough: sel=RegisterUseCase faint=register.json,onEmailChanged,onPasswordChanged,PasswordStrength,EmailNormalizer,ApiClient lines=2/1/6
+VLOOK T2-passThrough drawn: faint=register.json,onEmailChanged,onPasswordChanged,PasswordStrength,EmailNormalizer,ApiClient boxes=10 alpha=… lines=2/1/6
+VLOOK T2-noTests: sel=EmailNormalizer faint=register.json,onSubmit,onEmailChanged,onPasswordChanged,RegisterUseCase,PasswordStrength,UserRepository,POST /members,ApiClient lines=0/1/8
+VLOOK T2-noTests drawn: faint=register.json,onSubmit,onEmailChanged,onPasswordChanged,RegisterUseCase,PasswordStrength,UserRepository,POST /members,ApiClient boxes=10 alpha=… lines=0/1/8
+VLOOK T2-helper: sel=PasswordStrength faint=register.json,onSubmit,onEmailChanged,onPasswordChanged,RegisterUseCase,EmailNormalizer,UserRepository,POST /members,ApiClient lines=0/1/8
+VLOOK T2-helper drawn: faint=register.json,onSubmit,onEmailChanged,onPasswordChanged,RegisterUseCase,EmailNormalizer,UserRepository,POST /members,ApiClient boxes=10 alpha=… lines=0/1/8
+VLOOK T2-api: sel=POST /members faint=register.json,onSubmit,onEmailChanged,onPasswordChanged,RegisterUseCase,PasswordStrength,EmailNormalizer,UserRepository,ApiClient lines=0/2/7
+VLOOK T2-api drawn: faint=register.json,onSubmit,onEmailChanged,onPasswordChanged,RegisterUseCase,PasswordStrength,EmailNormalizer,UserRepository,ApiClient boxes=10 alpha=… lines=0/2/7
+VLOOK T2-appWide: sel=ApiClient faint=register.json,onSubmit,onEmailChanged,onPasswordChanged,RegisterUseCase,PasswordStrength,EmailNormalizer,UserRepository,POST /members lines=0/1/8
+VLOOK T2-appWide drawn: faint=register.json,onSubmit,onEmailChanged,onPasswordChanged,RegisterUseCase,PasswordStrength,EmailNormalizer,UserRepository,POST /members boxes=10 alpha=… lines=0/1/8
+VLOOK T2-screen: sel=register.json faint=ApiClient lines=7/1/1
+VLOOK T2-screen drawn: faint=ApiClient boxes=10 alpha=… lines=7/1/1
+VLOOK VBOARD-8: sel=onSubmit faint=register.json,onEmailChanged,onPasswordChanged,RegisterUseCase,PasswordStrength,EmailNormalizer,UserRepository,ApiClient lines=2/2/5
+VLOOK VBOARD-8 drawn: faint=register.json,onEmailChanged,onPasswordChanged,RegisterUseCase,PasswordStrength,EmailNormalizer,UserRepository,ApiClient boxes=10 alpha=… lines=2/2/5
+VLOOK VBOARD-8-pass: sel=RegisterUseCase faint=register.json,onEmailChanged,onPasswordChanged,PasswordStrength,EmailNormalizer,UserRepository,ApiClient lines=2/1/6
+VLOOK VBOARD-8-pass drawn: faint=register.json,onEmailChanged,onPasswordChanged,PasswordStrength,EmailNormalizer,UserRepository,ApiClient boxes=10 alpha=… lines=2/1/6
+VLOOK VBOARD-10: sel=onRefresh faint=home.json,onSearchChanged,onFilterTap,onSortTap,onItemTap,onFavoriteTap,onLoadMore,onRetry,onBannerTap,onTabChanged,ApiClient,契約のないメソッド lines=0/1/9
+VLOOK VBOARD-10 drawn: faint=home.json,onSearchChanged,onFilterTap,onSortTap,onItemTap,onFavoriteTap,onLoadMore,onRetry,onBannerTap,onTabChanged,ApiClient,契約のないメソッド boxes=13 alpha=… lines=0/1/9
+VLOOK VBOARD-10-screen: sel=home.json faint=onRefresh,onSearchChanged,onFilterTap,onSortTap,onItemTap,onFavoriteTap,onLoadMore,onRetry,onBannerTap,onTabChanged,ApiClient,契約のないメソッド lines=0/10/0
+VLOOK VBOARD-10-screen drawn: faint=onRefresh,onSearchChanged,onFilterTap,onSortTap,onItemTap,onFavoriteTap,onLoadMore,onRetry,onBannerTap,onTabChanged,ApiClient,契約のないメソッド boxes=13 alpha=… lines=0/10/0
+VLOOK VBOARD-11: sel=契約のないメソッド faint=- lines=0/…/0
+VLOOK VBOARD-11 drawn: faint=- boxes=… alpha=- lines=0/…/0
+VLOOK VBOARD-11-inner: sel=onAppear faint=home.json,onRefresh,onSearchChanged,onFilterTap,onSortTap,onItemTap,onFavoriteTap,onLoadMore,onRetry,onBannerTap,onTabChanged,onScroll,onPullDistanceChanged,onDisappear,ApiClient lines=0/1/13
+VLOOK VBOARD-11-inner drawn: faint=home.json,onRefresh,onSearchChanged,onFilterTap,onSortTap,onItemTap,onFavoriteTap,onLoadMore,onRetry,onBannerTap,onTabChanged,onScroll,onPullDistanceChanged,onDisappear,ApiClient boxes=17 alpha=… lines=0/1/13

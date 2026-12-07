@@ -1,0 +1,1 @@
+[github.com/login?return_to=https://github.com/](https://evil.example/login) と [//github.com](https://evil.example/y) と [ここ](https://evil.example.github.com@evil.example/) と [github.com/login?return_to=https://x.example/](https://github.com/login)

@@ -1,0 +1,8 @@
+# 03 11.2 T18 14: VKEYMAP の files の起動（KEYMAP_POINTER_FORMS_INPUT）。マウスの操作の問題の行と、既定のまま残るキー。完全に一致
+VERIFY keymap: read=ok
+VERIFY keymap problem=pointer-mods id=pointer.jump chord=cmd+ctrl+click text='pointer.jump の「cmd+ctrl+click」は、マウスでは効かない修飾キー（⌃、ホイールでの ⇧）を含むので使えません。pointer.jump は既定のままにしています。'
+VERIFY keymap problem=bad-chord id=pointer.zoom chord=cmd+click text='pointer.zoom にはホイールの形（例: cmd+wheel）だけを書けます。「cmd+click」は使えないので、既定のままにしています。'
+VERIFY keymap problem=pointer-mods id=pointer.panel chord=ctrl+rightclick text='pointer.panel の「ctrl+rightclick」は、マウスでは効かない修飾キー（⌃、ホイールでの ⇧）を含むので使えません。pointer.panel は既定のままにしています。'
+KEYTABLE pointer.jump scope=pointer keys='cmd+click'
+KEYTABLE pointer.zoom scope=pointer keys='cmd+wheel'
+KEYTABLE pointer.panel scope=pointer keys='rightclick'

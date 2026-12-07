@@ -1,0 +1,10 @@
+# 09 V2-29 (4): VPART, all with 12 more survived mutants on onSubmit (V_SHORT=1, V_FOLD=1) — a double click on the mutants' fold line opens the table once (03 6.8 5)
+@block VPART-1
+VDUMP fold more section='検出されなかったミュータント' open=0
+@block VPART-fold1
+VDUMP fold more section='検出されなかったミュータント' open=1
+@block VPART-fold2
+VDUMP fold more section='検出されなかったミュータント' open=1
+@all
+VERIFY VPART-fold1: page=part … sel=onSubmit/ほか 5 件 …
+VERIFY VPART-fold2: page=part … sel=onSubmit/ほか 5 件 …

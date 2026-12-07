@@ -1,0 +1,2 @@
+# 03 11.2 T13 (c): VBOARD, all without VERIFY.tags (V_SHORT=1)
+VERIFY VBOARD-1-f: … changedOnly=0 … status='…この画面に変更箇所はありません…'

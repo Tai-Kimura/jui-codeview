@@ -1,0 +1,14 @@
+{
+ "name": "B09c",
+ "launch": "B",
+ "case": "stale",
+ "appearance": "light",
+ "end": 1.5,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "click", "x": 660, "y": 370},
+  {"t": 0.7, "do": "key", "key": "e"},
+  {"t": 1.0, "do": "settle"}
+ ],
+ "steps": []
+}

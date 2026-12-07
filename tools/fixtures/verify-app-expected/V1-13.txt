@@ -1,0 +1,2 @@
+VPART screen col=0 kind=screen verify=tests.screen rows=5 v=0 i=0 x=0 s=0 u=5 b=0 declared=1 tag=- name="register.json" label="会員登録"
+VROW screen s:register#initial kind=uiCase state=unmeasured items=---- ios=passed android=passed web=none tag=- why="Web: 結果がない"

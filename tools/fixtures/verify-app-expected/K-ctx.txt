@@ -1,0 +1,11 @@
+# 03 11.2 T18: VKEYMAP, all — handleKey が作る文脈（03 3.5.4）。チャットの欄の入力欄と、欄の中の読むだけの箱（12 の 5.2 の 4）も
+VERIFY keyctx spec: page.code.file
+VERIFY keyctx nav: page.nav.file
+VERIFY keyctx rail: page.rail.file
+VERIFY keyctx board: page.code.board
+VERIFY keyctx help: overlay
+VERIFY keyctx find: overlay.typing
+VERIFY keyctx table: overlay
+VERIFY keyctx part: page.code.part
+VERIFY keyctx chat: page.chat.input
+VERIFY keyctx chatBox: page.chat.box

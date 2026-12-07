@@ -1,0 +1,17 @@
+{
+ "name": "B06a",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 16.8,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "settle"},
+  {"t": 0.6, "do": "key", "key": "z"},
+  {"t": 0.8, "do": "settle"},
+  {"t": 1.2, "do": "click", "x": 1100.0, "y": 880.0},
+  {"t": 1.4, "do": "settle"},
+  {"t": 1.5, "do": "move", "x": 1500.0, "y": 900.0}
+ ],
+ "steps": []
+}

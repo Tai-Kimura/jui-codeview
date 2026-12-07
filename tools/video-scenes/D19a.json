@@ -1,0 +1,17 @@
+{
+ "name": "D19a",
+ "launch": "D",
+ "appearance": "dark",
+ "edits": ["two", "six"],
+ "end": 4.365,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.5, "do": "click", "x": 465, "y": 370}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "key", "key": "space"},
+  {"t": 1.091, "do": "key", "key": "c"},
+  {"t": 1.637, "do": "key", "key": "tab", "mods": ["shift"]},
+  {"t": 2.183, "do": "key", "key": "space"}
+ ]
+}

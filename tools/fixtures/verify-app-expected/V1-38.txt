@@ -1,0 +1,8 @@
+# exact: VPROBE VGENFILE VUNITFILES
+VPROBE tree=disk
+VGENFILE ios state=found rel=ios/Tests/Generated/RegisterBranchesTest.swift candidates=ios/Tests/Generated/RegisterBranchesTest.swift
+VGENFILE android state=found rel=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt candidates=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt
+VGENFILE web state=found rel=web/tests/unit/generated/register.branches.test.ts candidates=web/tests/unit/generated/register.branches.test.ts
+VUNITFILES PasswordStrength ios files=ios/Tests/Unit/PasswordStrengthContractTests.swift
+VUNITFILES PasswordStrength android files=android/app/src/test/java/com/example/unittests/PasswordStrengthContractTest.kt
+VUNITFILES PasswordStrength web files=web/tests/unit/contracts/PasswordStrength.contract.test.ts,web/tests/unit/contracts/m00/PasswordStrength.test.ts,web/tests/unit/contracts/m01/PasswordStrength.test.ts,web/tests/unit/contracts/m02/PasswordStrength.test.ts,web/tests/unit/contracts/m03/PasswordStrength.test.ts,web/tests/unit/contracts/m04/PasswordStrength.test.ts,web/tests/unit/contracts/m05/PasswordStrength.test.ts,web/tests/unit/contracts/m06/PasswordStrength.test.ts,web/tests/unit/contracts/m07/PasswordStrength.test.ts,web/tests/unit/contracts/m08/PasswordStrength.test.ts,web/tests/unit/contracts/m09/PasswordStrength.test.ts,web/tests/unit/contracts/m10/PasswordStrength.test.ts,web/tests/unit/contracts/m11/PasswordStrength.test.ts,web/tests/unit/contracts/m12/PasswordStrength.test.ts,web/tests/unit/contracts/m13/PasswordStrength.test.ts,web/tests/unit/contracts/m14/PasswordStrength.test.ts

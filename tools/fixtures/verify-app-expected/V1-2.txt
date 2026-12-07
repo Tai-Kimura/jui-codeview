@@ -1,0 +1,10 @@
+# exact: VSCREEN VPROBLEM
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=9 none=0 total=31 verified=0 ineffective=0 excluded=2 unspecified=0 unmeasured=29 broken=0
+VSTORE key=<key> found=0
+VPLAT web run=missing hash=- changed=0 api=missing mutation=missing complete=0 tests=found passed=0 failed=0 total=0
+VPART uc:RegisterUseCase col=2 kind=useCase verify=unmeasured rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="RegisterUseCase" label="登録処理"
+VPART api:POST:/members col=4 kind=api verify=tests.response rows=5 v=0 i=0 x=1 s=0 u=4 b=0 declared=1 tag=- name="POST /members" label="会員作成 API"
+VROW screen s:register#initial kind=uiCase state=unmeasured items=---- ios=none android=none web=none tag=- why="結果がない"
+VROW vm:onSubmit b1 kind=branch state=unmeasured items=oo?? ios=oo??:unmeasured android=oo??:unmeasured web=oo??:unmeasured tag=- why="記録がない"
+VROW api:POST:/members r:201 kind=response state=unmeasured items=---- tag=- why="記録がない"
+VROW api:POST:/members r:500 kind=response state=excluded items=---- tag=- why="spec で除外（excludedOutcomes）"

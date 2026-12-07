@@ -1,0 +1,20 @@
+{
+ "name": "B07a",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 6.0,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "settle"},
+  {"t": 1.2, "do": "click", "x": 1100, "y": 880},
+  {"t": 1.4, "do": "settle"},
+  {"t": 1.5, "do": "move", "x": 1500, "y": 900}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "move", "x": 760, "y": 470},
+  {"t": 0.5, "do": "move", "x": 600, "y": 388},
+  {"t": 1.5, "do": "move", "x": 613, "y": 388},
+  {"t": 2.5, "do": "move", "x": 626, "y": 388}
+ ]
+}

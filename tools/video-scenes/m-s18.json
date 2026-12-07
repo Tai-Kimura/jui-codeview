@@ -1,0 +1,9 @@
+{"name": "m-s18", "appearance": "dark", "end": 9.0, "steps": [
+ {"t": 0.1, "do": "open"},
+ {"t": 0.15, "do": "target", "id": "a1000000-0000-4000-8000-000000000001"},
+ {"t": 0.2, "do": "close"},
+ {"t": 0.3, "do": "board"},
+ {"t": 0.5, "do": "talkScript", "text": "エラーの文言をもう少しやわらかくしてください", "partial": "エラーの文言を"},
+ {"t": 1.5, "do": "keyDown", "key": "t", "label": "T（押し続け）"},
+ {"t": 4.5, "do": "keyUp", "key": "t", "label": "T（押し続け）"}
+]}

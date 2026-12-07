@@ -1,0 +1,7 @@
+# 09 V2-29 (3): none, settings › onSave (V_SHORT=1, V_ROWS=401) — a by-unit row: its folded list opens and the result is under it
+@block VPART-row-401
+VDUMP fold byunit head='別のテストで検証（by: unit）1 件' open=1
+VDUMP under 401 kind=byunit top=<n> row=<n> block=<n> next=- x=44 w=502 text='…除外理由|by: unit|共通処理テストで確かめる…'
+VDUMP side text='選択中の分岐の検証結果|…（別のテストで検証）|…除外理由|by: unit|共通処理テストで確かめる…'
+@count VPART-row-401 0 VDUMP under …spec の該当箇所…
+VERIFY VPART-row-401: page=part … sel=onSave/401 …

@@ -1,0 +1,11 @@
+# 09 V6-41 (later-d D2), written by hand: the same JSON one key per line (json.dumps, indent 2). CreateUserRequest on
+# line 59 (the Schemas heading on 58), POST /members on line 9 (the members path on 8): the same items as V2-45-shared.
+VSCHEMA start rel=docs/api/openapi.json schemaLine=59
+VSCHEMA 0-open sel=api:verify-app line=3 shown=1 schemas=folded
+VSCHEMA 1-page clicked=1 sel=schema:CreateUserRequest line=59 shown=1 schemas=open
+VSCHEMA 1-back sel=POST:POST /members line=9 shown=1 schemas=open
+VSCHEMA 2-pane clicked=1 sel=schema:CreateUserRequest line=59 shown=1 schemas=open
+VSCHEMA 2-back sel=POST:POST /members line=9 shown=1 schemas=open
+VSCHEMA 3-b sel=schema:CreateUserRequest line=59 shown=1 schemas=open
+VSCHEMA 4-b sel=POST:POST /members line=9 shown=1 schemas=open
+VSCHEMA 4-after-2s sel=POST:POST /members line=9 shown=1 schemas=open

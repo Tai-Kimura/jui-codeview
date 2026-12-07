@@ -1,0 +1,108 @@
+{
+  "format": "jsonui-verify-record",
+  "version": 1,
+  "kind": "mutation",
+  "screen": "_app",
+  "platform": "android",
+  "tool": {
+    "name": "jsonui-test",
+    "version": "0.0.0"
+  },
+  "run": {
+    "at": "2026-12-02T01:20:00Z",
+    "durationMs": 300000,
+    "command": [
+      "jsonui-test",
+      "verify",
+      "mutate",
+      "_app",
+      "--platform",
+      "android"
+    ],
+    "exit": 0
+  },
+  "inputs": {
+    "hash": "",
+    "files": [
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/ApiClient.kt",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/test/java/com/example/unittests/ApiClientContractTest.kt",
+        "role": "unit-test",
+        "sha256": ""
+      },
+      {
+        "path": "docs/screens/json/app_contracts.spec.json",
+        "role": "spec",
+        "sha256": ""
+      }
+    ]
+  },
+  "complete": true,
+  "mutants": [
+    {
+      "id": "50f45e5dc38691f0b02ac1f5779c9284a0cf1e27",
+      "path": "android/app/src/main/java/com/example/verifyapp/ApiClient.kt",
+      "line": 29,
+      "column": 13,
+      "endLine": 29,
+      "endColumn": 29,
+      "owner": {
+        "kind": "helper",
+        "name": "ApiClient"
+      },
+      "operator": "call_drop",
+      "before": "session.logout()",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "ApiClient",
+          "case": "unauthorized_logs_out"
+        }
+      ]
+    },
+    {
+      "id": "aeab0f35481d246facdc7da1e8b96d3128451cd0",
+      "path": "android/app/src/main/java/com/example/verifyapp/ApiClient.kt",
+      "line": 32,
+      "column": 13,
+      "endLine": 32,
+      "endColumn": 40,
+      "owner": {
+        "kind": "helper",
+        "name": "ApiClient"
+      },
+      "operator": "call_drop",
+      "before": "session.showUpgradeNotice()",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "ApiClient",
+          "case": "upgrade_required_shows_notice"
+        }
+      ]
+    }
+  ],
+  "rows": [],
+  "unit": [
+    {
+      "target": "ApiClient",
+      "case": "unauthorized_logs_out",
+      "detected": "yes",
+      "killer": "50f45e5dc38691f0b02ac1f5779c9284a0cf1e27",
+      "mutantsTried": 1
+    },
+    {
+      "target": "ApiClient",
+      "case": "upgrade_required_shows_notice",
+      "detected": "yes",
+      "killer": "aeab0f35481d246facdc7da1e8b96d3128451cd0",
+      "mutantsTried": 1
+    }
+  ]
+}

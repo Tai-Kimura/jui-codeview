@@ -1,0 +1,37 @@
+# 09 V2-43 (03 15.8, I6): the scenario VSBOARD's lines and the list's BOARD lines, line for line, in each appearance.
+# viz never read (--no-viz): the numbered sessions only (slots.json's 1, 3 and 10: 10 shows as 0), by number and name,
+# the state — and no first line; no project nor file. Opened by Tab held 0.25 s (LONG, the key input's timer), closed
+# by its release (the focus back in the nav), by Esc (back in the right column; the release after it does nothing),
+# by a number (its session chosen with viz not reached: true, the list closed at once). A short Tab is focus.next at
+# its release. The width: the window's less 80, at most 900 (1200 wide: 900; 900 wide: 820). Written from the spec
+# (I6-spec 2, 3, 4) and 03 15.8. While the list is up the first responder is the nav's list (present's closeOverlay puts it
+# there by focus, the right column's too: so the list gives back the one it saw when it opened). 完全に一致
+VSBOARD start key=Tab read=0
+BOARD open up=1 sel=0 w=900 lead="" note="" rows=["1|会員登録の修正|—||","3|別の作業|—||","0|設定の画面|—||"]
+VSBOARD 1-long LONG session.board
+VSBOARD 1-open up=1 sel=0 w=900 lead="" note="" rows=["1|会員登録の修正|—||","3|別の作業|—||","0|設定の画面|—||"] focus=nav now=-
+VSBOARD 2-s TAP overlay.down
+VSBOARD 2-down up=1 sel=1 w=900 lead="" note="" rows=["1|会員登録の修正|—||","3|別の作業|—||","0|設定の画面|—||"] focus=nav now=-
+BOARD close why=release focus=nav
+VSBOARD 3-up HOLD up session.board
+VSBOARD 3-closed up=0 focus=nav now=-
+BOARD open up=1 sel=0 w=900 lead="" note="" rows=["1|会員登録の修正|—||","3|別の作業|—||","0|設定の画面|—||"]
+VSBOARD 4-long LONG session.board
+VSBOARD 4-open up=1 sel=0 w=900 lead="" note="" rows=["1|会員登録の修正|—||","3|別の作業|—||","0|設定の画面|—||"] focus=nav now=-
+BOARD close why=close focus=rail
+VSBOARD 4-esc TAP overlay.close
+VSBOARD 4-esc up=0 focus=rail now=-
+BOARD release none
+VSBOARD 4-up HOLD up session.board
+VSBOARD 4-after up=0 focus=rail now=-
+VSBOARD 5-up TAP focus.next
+VSBOARD 5-short up=0 focus=code now=-
+BOARD open up=1 sel=0 w=820 lead="" note="" rows=["1|会員登録の修正|—||","3|別の作業|—||","0|設定の画面|—||"]
+VSBOARD 6-long LONG session.board
+VSBOARD 6-narrow up=1 sel=0 w=820 lead="" note="" rows=["1|会員登録の修正|—||","3|別の作業|—||","0|設定の画面|—||"] focus=nav now=-
+BOARD close why=number focus=nav
+VSBOARD 6-3 TAP overlay.slot3
+VSBOARD 6-number up=0 focus=nav now=3
+BOARD release none
+VSBOARD 6-up HOLD up session.board
+VSBOARD 6-after up=0 focus=nav now=3

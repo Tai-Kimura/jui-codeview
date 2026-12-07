@@ -1,0 +1,7 @@
+{"name": "m-s17", "appearance": "dark", "end": 13.0, "steps": [
+ {"t": 0.2, "do": "board"},
+ {"t": 1.0, "do": "keyDown", "key": "tab", "label": "Tab（押し続け）"},
+ {"t": 3.2, "do": "keyUp", "key": "tab", "label": "Tab（押し続け）"},
+ {"t": 4.0, "do": "pause", "name": "wait2"},
+ {"t": 4.05, "do": "poll"}
+], "pauses": {"wait2": [["a1000000-0000-4000-8000-000000000002", "waiting", {"waitingFor": "permission prompt"}]]}}

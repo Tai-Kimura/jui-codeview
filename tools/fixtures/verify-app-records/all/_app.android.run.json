@@ -1,0 +1,97 @@
+{
+  "format": "jsonui-verify-record",
+  "version": 1,
+  "kind": "run",
+  "screen": "_app",
+  "platform": "android",
+  "tool": {
+    "name": "jsonui-test",
+    "version": "0.0.0"
+  },
+  "run": {
+    "at": "2026-12-02T01:14:00Z",
+    "durationMs": 60000,
+    "command": [
+      "./gradlew",
+      "--continue",
+      ":app:testDebugUnitTest",
+      "--tests",
+      "com.example.unittests.ApiClientContractTest"
+    ],
+    "exit": 0
+  },
+  "inputs": {
+    "hash": "",
+    "files": [
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/ApiClient.kt",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/test/java/com/example/unittests/ApiClientContractTest.kt",
+        "role": "unit-test",
+        "sha256": ""
+      },
+      {
+        "path": "docs/screens/json/app_contracts.spec.json",
+        "role": "spec",
+        "sha256": ""
+      }
+    ]
+  },
+  "tests": [],
+  "expected": [],
+  "unit": [
+    {
+      "target": "ApiClient",
+      "case": "unauthorized_logs_out",
+      "name": "unauthorized_logs_out",
+      "status": "passed",
+      "durationMs": 20,
+      "failure": null
+    },
+    {
+      "target": "ApiClient",
+      "case": "upgrade_required_shows_notice",
+      "name": "upgrade_required_shows_notice",
+      "status": "passed",
+      "durationMs": 20,
+      "failure": null
+    }
+  ],
+  "scope": {
+    "measured": true,
+    "real": [
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/ApiClient.kt",
+        "executedLines": 20
+      }
+    ],
+    "mocked": []
+  },
+  "extents": [
+    {
+      "path": "android/app/src/main/java/com/example/verifyapp/ApiClient.kt",
+      "owner": {
+        "kind": "helper",
+        "name": "ApiClient"
+      },
+      "startLine": 17,
+      "endLine": 38,
+      "contracted": true,
+      "armsTotal": 2,
+      "armsUnexecuted": 0
+    }
+  ],
+  "unexecuted": {
+    "measured": true,
+    "reason": null,
+    "branches": []
+  },
+  "responses": {
+    "measured": false,
+    "openapi": [],
+    "ops": []
+  }
+}

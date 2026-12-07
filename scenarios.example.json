@@ -1,0 +1,87 @@
+{
+  "_note": "Copy to scenarios.local.json (git-ignored) and fill in for your own project. Paths are relative to the viewed repository; a *Suffix value is matched against the end of a tracked path under the app folder. \"day\" pins the day the Changes view shows (otherwise today, or the last day with AI edits), so runs on different days stay comparable.",
+  "project": "0123456789ab",
+  "seen": "2026-01-15T08:00:00+09:00",
+  "day": "2026-01-15",
+  "app": "mobile",
+  "openApps": ["mobile", "web"],
+  "screen": "login",
+  "S2": {
+    "generatedSuffix": "/view/login/LoginGeneratedView.kt",
+    "layoutsDir": "mobile/docs/screens/layouts"
+  },
+  "S3": {
+    "specLine": 120,
+    "layoutLine": 80,
+    "binding": "@{onLoginTap}",
+    "checkBinding": "email"
+  },
+  "KEYS": {
+    "quickOpen": "loginvm",
+    "find": "onLoginTap",
+    "goto": "120"
+  },
+  "S4": {
+    "file": "web/docs/screens/json/home.texts.yaml"
+  },
+  "S5": {
+    "longSuffix": "/view/home/HomeGeneratedView.kt",
+    "longLine": 200,
+    "layout": "mobile/docs/screens/layouts/home.json",
+    "japaneseSuffix": "/Sources/Home/HomeText.swift",
+    "japaneseLine": 30
+  },
+  "S5x": {
+    "minifiedSuffix": "/src/debug/res/raw/licenses.json",
+    "longLineFile": "mobile/docs/screens/json/settings/profile-edit.spec.json",
+    "longLine": 300
+  },
+  "SPEC": {
+    "mid": "mobile/docs/screens/json/login.spec.json",
+    "midLine": 120,
+    "large": "mobile/docs/screens/json/home.spec.json",
+    "largeLine": 40,
+    "large2Line": 300,
+    "large3Line": 420,
+    "component": "mobile/docs/components/json/card.component.json",
+    "componentLine": 60
+  },
+  "ATTR": {
+    "spec": "mobile/docs/screens/json/login.spec.json",
+    "ids": ["header_area", "primary_button", "title_label", "email_field", "button_row", "form_container"],
+    "more": [{ "spec": "mobile/docs/screens/json/home.spec.json", "id": "item_list" },
+             { "spec": "mobile/docs/screens/json/home.spec.json", "id": "header_include" }]
+  },
+  "API": {
+    "spec": "mobile/docs/screens/json/login.spec.json",
+    "lines": [180, 210],
+    "follow": 1,
+    "cmdPane": "ItemDetail",
+    "cmdPage": "ItemCreateRequest"
+  },
+  "VMODEL": { "app": "", "screens": ["register", "settings", "profile/profile_form"], "rounds": 2 },
+  "VERIFY": {
+    "spec": "docs/screens/json/register.spec.json",
+    "method": "onSubmit", "row": "3", "excludedRow": "500",
+    "helper": "PasswordStrength", "noTests": "EmailNormalizer", "passThrough": "RegisterUseCase",
+    "api": "POST /members", "appWide": "ApiClient",
+    "large": "docs/screens/json/home.spec.json",
+    "noRecord": "docs/screens/json/login.spec.json",
+    "tags": { "changed": ["onSubmit", "onEmailChanged", "POST /members"], "new": ["EmailNormalizer"],
+              "rows": { "onSubmit": ["500"] }, "label": "feat/register-409" }
+  },
+  "REVIEW": { "change": "b||feat/register-409", "uncommitted": "w||../wt-feat", "codeRow": 0 },
+  "VSEND": { "_note": "tools/run-actions.py writes the real one per case (05 14.3)",
+             "sandbox": "/absolute/path/of/the/case/folder", "verb": "fix",
+             "change": { "key": "change key", "kind": "branch", "repoDir": "/absolute/path/of/the/main/checkout", "repoLabel": "label",
+                         "branch": "feat/x", "tip": "40-hex tip", "target": "main", "base": "main", "baseSha": "40-hex",
+                         "mergeBase": "40-hex", "worktree": "/absolute/path/of/the/worktree",
+                         "authors": [ { "sessionId": "session UUID", "viaAgent": false } ] },
+             "counts": { "total": 5, "approved": 2, "held": 1 },
+             "items": [ { "key": "item key", "category": "excluded", "rule": "E4", "anchor": "excl:app|screen:method:op:500",
+                          "screen": "screen id", "spec": { "path": "relative spec path", "line": 1 } } ],
+             "keys": ["right", "enter"], "pick": 0, "repeat": 1, "timing": { "replyTimeoutSec": 2 } },
+  "VMERGE": { "_note": "tools/run-actions.py writes the real one per case (05 14.3)",
+              "sandbox": "/absolute/path/of/the/case/folder", "change": { "key": "change key", "kind": "branch" },
+              "counts": { "total": 5, "approved": 4, "held": 1 }, "keys": ["right", "enter"], "pause": "", "timing": { "mergeSec": 120 } }
+}

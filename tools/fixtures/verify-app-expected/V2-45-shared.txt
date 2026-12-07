@@ -1,0 +1,13 @@
+# 09 V6-41 (later-d D2), written by hand: docs/api/openapi.json as the fixture writes it. Line 15 holds the Schemas
+# heading and CreateUserRequest; line 5 the members tag's row and POST /members. Each way to the schema selects the
+# schema's own item and opens the folded Schemas section; [ comes back to POST /members; b from the register spec's
+# POST /members box lands on the operation's row and stays there.
+VSCHEMA start rel=docs/api/openapi.json schemaLine=15
+VSCHEMA 0-open sel=api:verify-app line=3 shown=1 schemas=folded
+VSCHEMA 1-page clicked=1 sel=schema:CreateUserRequest line=15 shown=1 schemas=open
+VSCHEMA 1-back sel=POST:POST /members line=5 shown=1 schemas=open
+VSCHEMA 2-pane clicked=1 sel=schema:CreateUserRequest line=15 shown=1 schemas=open
+VSCHEMA 2-back sel=POST:POST /members line=5 shown=1 schemas=open
+VSCHEMA 3-b sel=schema:CreateUserRequest line=15 shown=1 schemas=open
+VSCHEMA 4-b sel=POST:POST /members line=5 shown=1 schemas=open
+VSCHEMA 4-after-2s sel=POST:POST /members line=5 shown=1 schemas=open

@@ -1,0 +1,8 @@
+# 09 V2-27: none, VPART (settings › onSave with an 8-line description, V_SHORT=1, V_ROWS=401) — the head's title is the name, the description is cut at 6 lines, its more line opens the whole text
+@block VPART-1
+VDUMP title text='onSave' font=20 ident='SettingsViewModel.onSave' desc=6/8 descFont=13 marks=0 more=1
+@all
+VERIFY VPART-1-method: page=part … sel=onSave/1 … overlay=- …
+VERIFY VPART-more-hand: hand=1
+VERIFY VPART-more: page=part … sel=onSave/1 … overlay=peek …
+VERIFY VPART-more-peek: title='部品 · onSave（JSON 行 15）' body=1

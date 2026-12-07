@@ -1,0 +1,6 @@
+# 09 V2-41 locked (I5, 03 15.6): a slots.json that cannot be read (<read>: unreadable, newer): nothing read, the assignment kept for the run only, the file not written over (the test compares its bytes)
+SLOTS keymap=fps
+SLOTS start: read=<read> locked=1 slots=- now=- prev=- beeps=0 status=''
+SLOTS note warn=0 text="4 番に 会員登録の修正 を割り当てました。"
+SLOTS assign 4 session=11111111 from=- old=-
+SLOTS locked-assign: read=<read> locked=1 slots=4:11111111 now=- prev=- beeps=0 status='4 番に 会員登録の修正 を割り当てました。'

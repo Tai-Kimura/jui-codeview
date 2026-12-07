@@ -1,0 +1,30 @@
+{
+ "name": "C13",
+ "launch": "D",
+ "appearance": "dark",
+ "edits": ["two", "six"],
+ "end": 12.0,
+ "start": {"1": "busy", "2": "busy", "3": "waiting"},
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.2, "do": "key", "key": "3"},
+  {"t": 0.4, "do": "settle"},
+  {"t": 0.5, "do": "realWait", "s": 0.5},
+  {"t": 0.6, "do": "key", "key": "o"},
+  {"t": 0.7, "do": "realWait", "s": 0.3},
+  {"t": 0.9, "do": "text", "text": "RegisterViewModel.ts"},
+  {"t": 1.0, "do": "realWait", "s": 0.3},
+  {"t": 1.2, "do": "key", "key": "return"},
+  {"t": 1.4, "do": "settle"},
+  {"t": 1.6, "do": "realWait", "s": 0.3},
+  {"t": 1.8, "do": "key", "key": "1"},
+  {"t": 2.0, "do": "settle"},
+  {"t": 2.1, "do": "realWait", "s": 0.3},
+  {"t": 2.4, "do": "poll"}
+ ],
+ "steps": [
+  {"t": 2.0, "do": "key", "key": "p"},
+  {"t": 5.0, "do": "key", "key": "s"},
+  {"t": 7.5, "do": "key", "key": "return"}
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "format": "jsonui-test-results", "version": 1, "platform": "ios",
+  "generatedAt": "2026-12-02T01:15:00Z", "run": "44444444-4444-4444-8444-444444444444", "app": "com.example.verifyappUITests.xctrunner",
+  "suites": [ { "suiteName": "register", "file": "screens/register/register.test.json", "totalDurationMs": 5000,
+    "results": [
+      { "testName": "register", "caseName": "initial", "status": "passed", "durationMs": 1000 },
+      { "testName": "register", "caseName": "valid_input", "status": "passed", "durationMs": 1000 },
+      { "testName": "register", "caseName": "submitting", "status": "passed", "durationMs": 1000 },
+      { "testName": "register", "caseName": "created", "status": "passed", "durationMs": 1000 },
+      { "testName": "register", "caseName": "busy", "status": "passed", "durationMs": 1000 } ] } ]
+}

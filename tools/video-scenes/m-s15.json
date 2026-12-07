@@ -1,0 +1,12 @@
+{"name": "m-s15", "appearance": "dark", "end": 9.5, "steps": [
+ {"t": 0.2, "do": "board"},
+ {"t": 1.5, "do": "key", "key": "w"},
+ {"t": 2.0, "do": "key", "key": "a"},
+ {"t": 2.5, "do": "key", "key": "s"},
+ {"t": 3.0, "do": "key", "key": "d"},
+ {"t": 3.5, "do": "key", "key": "d", "hold": 1.2, "label": "D（押し続け）"},
+ {"t": 5.2, "do": "key", "key": "w", "mods": ["shift"]},
+ {"t": 5.9, "do": "key", "key": "s", "mods": ["shift"]},
+ {"t": 6.6, "do": "key", "key": "s", "mods": ["cmd", "shift"]},
+ {"t": 7.5, "do": "key", "key": "d", "mods": ["cmd", "shift"]}
+]}

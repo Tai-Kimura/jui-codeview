@@ -1,0 +1,63 @@
+# 03 11.2 T18 17: KEYPRESET — KeyPreset.choose（15.1）。この版の既定（launchDefault）の行と、起動の道（forLaunch。シナリオでなく keys.json を読まない起動。I-default から fps）の行、続けて既定が classic と fps の両方、シナリオか、読んだ結果と書いてあった preset ごとの配置・出どころ・問題。シナリオの既定は classic、知らない preset（文字列でないものも）は問題にして既定を使う。読めなかった keys.json の preset は見ない。完全に一致
+KEYPRESET launch-default=fps
+KEYPRESET launch scenario=0 read=off -> fps from=default
+KEYPRESET def=classic scenario=0 read=off written=- -> classic from=default
+KEYPRESET def=classic scenario=0 read=missing written=- -> classic from=default
+KEYPRESET def=classic scenario=0 read=unreadable written=- -> classic from=default
+KEYPRESET def=classic scenario=0 read=format written="fps" -> classic from=default
+KEYPRESET def=classic scenario=0 read=newer written="fps" -> classic from=default
+KEYPRESET def=classic scenario=0 read=ok written=- -> classic from=default
+KEYPRESET def=classic scenario=0 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=classic scenario=0 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=classic scenario=0 read=ok written="FPS" -> classic from=default problem=preset chord=FPS
+KEYPRESET def=classic scenario=0 read=ok written="wasd" -> classic from=default problem=preset chord=wasd
+KEYPRESET def=classic scenario=0 read=ok written="" -> classic from=default problem=preset chord=""
+KEYPRESET def=classic scenario=0 read=ok written=1 -> classic from=default problem=preset chord=-
+KEYPRESET def=classic scenario=0 read=ok written=null -> classic from=default problem=preset chord=-
+KEYPRESET def=classic scenario=0 read=ok written=["fps"] -> classic from=default problem=preset chord=-
+KEYPRESET def=classic scenario=0 read=ok written={"preset":"fps"} -> classic from=default problem=preset chord=-
+KEYPRESET def=classic scenario=1 read=off written=- -> classic from=scenario
+KEYPRESET def=classic scenario=1 read=missing written=- -> classic from=scenario
+KEYPRESET def=classic scenario=1 read=unreadable written=- -> classic from=scenario
+KEYPRESET def=classic scenario=1 read=format written="fps" -> classic from=scenario
+KEYPRESET def=classic scenario=1 read=newer written="fps" -> classic from=scenario
+KEYPRESET def=classic scenario=1 read=ok written=- -> classic from=scenario
+KEYPRESET def=classic scenario=1 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=classic scenario=1 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=classic scenario=1 read=ok written="FPS" -> classic from=scenario problem=preset chord=FPS
+KEYPRESET def=classic scenario=1 read=ok written="wasd" -> classic from=scenario problem=preset chord=wasd
+KEYPRESET def=classic scenario=1 read=ok written="" -> classic from=scenario problem=preset chord=""
+KEYPRESET def=classic scenario=1 read=ok written=1 -> classic from=scenario problem=preset chord=-
+KEYPRESET def=classic scenario=1 read=ok written=null -> classic from=scenario problem=preset chord=-
+KEYPRESET def=classic scenario=1 read=ok written=["fps"] -> classic from=scenario problem=preset chord=-
+KEYPRESET def=classic scenario=1 read=ok written={"preset":"fps"} -> classic from=scenario problem=preset chord=-
+KEYPRESET def=fps scenario=0 read=off written=- -> fps from=default
+KEYPRESET def=fps scenario=0 read=missing written=- -> fps from=default
+KEYPRESET def=fps scenario=0 read=unreadable written=- -> fps from=default
+KEYPRESET def=fps scenario=0 read=format written="fps" -> fps from=default
+KEYPRESET def=fps scenario=0 read=newer written="fps" -> fps from=default
+KEYPRESET def=fps scenario=0 read=ok written=- -> fps from=default
+KEYPRESET def=fps scenario=0 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=fps scenario=0 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=fps scenario=0 read=ok written="FPS" -> fps from=default problem=preset chord=FPS
+KEYPRESET def=fps scenario=0 read=ok written="wasd" -> fps from=default problem=preset chord=wasd
+KEYPRESET def=fps scenario=0 read=ok written="" -> fps from=default problem=preset chord=""
+KEYPRESET def=fps scenario=0 read=ok written=1 -> fps from=default problem=preset chord=-
+KEYPRESET def=fps scenario=0 read=ok written=null -> fps from=default problem=preset chord=-
+KEYPRESET def=fps scenario=0 read=ok written=["fps"] -> fps from=default problem=preset chord=-
+KEYPRESET def=fps scenario=0 read=ok written={"preset":"fps"} -> fps from=default problem=preset chord=-
+KEYPRESET def=fps scenario=1 read=off written=- -> classic from=scenario
+KEYPRESET def=fps scenario=1 read=missing written=- -> classic from=scenario
+KEYPRESET def=fps scenario=1 read=unreadable written=- -> classic from=scenario
+KEYPRESET def=fps scenario=1 read=format written="fps" -> classic from=scenario
+KEYPRESET def=fps scenario=1 read=newer written="fps" -> classic from=scenario
+KEYPRESET def=fps scenario=1 read=ok written=- -> classic from=scenario
+KEYPRESET def=fps scenario=1 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=fps scenario=1 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=fps scenario=1 read=ok written="FPS" -> classic from=scenario problem=preset chord=FPS
+KEYPRESET def=fps scenario=1 read=ok written="wasd" -> classic from=scenario problem=preset chord=wasd
+KEYPRESET def=fps scenario=1 read=ok written="" -> classic from=scenario problem=preset chord=""
+KEYPRESET def=fps scenario=1 read=ok written=1 -> classic from=scenario problem=preset chord=-
+KEYPRESET def=fps scenario=1 read=ok written=null -> classic from=scenario problem=preset chord=-
+KEYPRESET def=fps scenario=1 read=ok written=["fps"] -> classic from=scenario problem=preset chord=-
+KEYPRESET def=fps scenario=1 read=ok written={"preset":"fps"} -> classic from=scenario problem=preset chord=-

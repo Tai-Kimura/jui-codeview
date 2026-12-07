@@ -1,0 +1,4 @@
+VPLAT web run=unreadable hash=- changed=0 api=unreadable mutation=fresh complete=1 tests=found passed=0 failed=0 total=0
+VROW vm:onSubmit b1 kind=branch state=unmeasured items=ooo? ios=oooo:verified android=oooo:verified web=ooo?:unmeasured tag=- why="Web: 記録を読めない"
+VPROBLEM 記録を読めません（register.web.run.json: 記録が JSON として読めません）。この記録は無いものとして扱います。
+VFRESHCHECK web run=- api=- mutation=fresh

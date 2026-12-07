@@ -1,0 +1,59 @@
+# 09 V2-41 a (I5, 03 15.6): VSLOTS from no slots.json, --no-viz, the fps keys; the sessions in the chat's snapshot in memory, the numbers' clock the scenario's. Every SLOTS line, in order. ⌥ numbers: refused with no target and for a factory's session, a fresh number (its own text, I5b), replaced, moved (10 番 in words), the same again. A second press of the chosen number within 0.4 s (0.4 itself counts) goes into the input; another number between two presses is not a second press. With --no-viz, viz is not reached: a number shows its session's gray row (viz とつながっていない) and the band (I5b 7). 1, the empty 5 and 1 again within 0.4 s: the empty number counts as another number, so the second 1 chooses again (I5c). Held down, the OS's repeat of a number does nothing (no line; I2's input drops it)
+SLOTS keymap=fps
+SLOTS start: read=missing locked=0 slots=- now=- prev=- beeps=0 status=''
+SLOTS note warn=1 text="先にチャットの送り先を選んでください。"
+SLOTS assign 1 refused=no-target
+SLOTS no-target: read=missing locked=0 slots=- now=- prev=- beeps=1 status='先にチャットの送り先を選んでください。'
+SLOTS note warn=0 text="1 番に 会員登録の修正 を割り当てました。"
+SLOTS assign 1 session=11111111 from=- old=-
+SLOTS first: read=missing locked=0 slots=1:11111111 now=- prev=- beeps=1 status='1 番に 会員登録の修正 を割り当てました。'
+SLOTS note warn=0 text="1 番を 別の作業 に替えました（前は 会員登録の修正）。"
+SLOTS assign 1 session=22222222 from=- old=11111111
+SLOTS replaced: read=missing locked=0 slots=1:22222222 now=- prev=- beeps=1 status='1 番を 別の作業 に替えました（前は 会員登録の修正）。'
+SLOTS note warn=0 text="3 番に 会員登録の修正 を割り当てました。"
+SLOTS assign 3 session=11111111 from=- old=-
+SLOTS fresh: read=missing locked=0 slots=1:22222222,3:11111111 now=- prev=- beeps=1 status='3 番に 会員登録の修正 を割り当てました。'
+SLOTS note warn=0 text="会員登録の修正 を 3 番から 10 番に移しました。"
+SLOTS assign 10 session=11111111 from=3 old=-
+SLOTS moved: read=missing locked=0 slots=1:22222222,10:11111111 now=- prev=- beeps=1 status='会員登録の修正 を 3 番から 10 番に移しました。'
+SLOTS assign 10 same
+SLOTS same: read=missing locked=0 slots=1:22222222,10:11111111 now=- prev=- beeps=1 status=''
+SLOTS assign 2 refused=factory
+SLOTS factory: read=missing locked=0 slots=1:22222222,10:11111111 now=- prev=- beeps=2 status=''
+SLOTS note warn=1 text="5 番は空いています。⌥5 で今の送り先をこの番号に割り当てられます。"
+SLOTS press 5 empty
+SLOTS empty: read=missing locked=0 slots=1:22222222,10:11111111 now=- prev=- beeps=3 status='5 番は空いています。⌥5 で今の送り先をこの番号に割り当てられます。'
+SLOTS choose 1 session=22222222 project=repo/ viz=0 state=-
+SLOTS offline session=22222222 row="別の作業 — viz とつながっていない"
+SLOTS note warn=1 text="viz につながりません。"
+SLOTS t0: read=missing locked=0 slots=1:22222222,10:11111111 now=1 prev=- beeps=3 status='viz につながりません。'
+SLOTS press 1 input
+SLOTS t0.2: read=missing locked=0 slots=1:22222222,10:11111111 now=1 prev=- beeps=3 status=''
+SLOTS choose 1 session=22222222 project=repo/ viz=0 state=-
+SLOTS offline session=22222222 row="別の作業 — viz とつながっていない"
+SLOTS note warn=1 text="viz につながりません。"
+SLOTS t0.7: read=missing locked=0 slots=1:22222222,10:11111111 now=1 prev=- beeps=3 status='viz につながりません。'
+SLOTS press 1 input
+SLOTS t1.1: read=missing locked=0 slots=1:22222222,10:11111111 now=1 prev=- beeps=3 status=''
+SLOTS choose 1 session=22222222 project=repo/ viz=0 state=-
+SLOTS offline session=22222222 row="別の作業 — viz とつながっていない"
+SLOTS note warn=1 text="viz につながりません。"
+SLOTS t1.6: read=missing locked=0 slots=1:22222222,10:11111111 now=1 prev=- beeps=3 status='viz につながりません。'
+SLOTS choose 10 session=11111111 project=repo/ viz=0 state=-
+SLOTS offline session=11111111 row="会員登録の修正 — viz とつながっていない"
+SLOTS note warn=1 text="viz につながりません。"
+SLOTS t2.0-other: read=missing locked=0 slots=1:22222222,10:11111111 now=10 prev=1 beeps=3 status='viz につながりません。'
+SLOTS choose 1 session=22222222 project=repo/ viz=0 state=-
+SLOTS offline session=22222222 row="別の作業 — viz とつながっていない"
+SLOTS note warn=1 text="viz につながりません。"
+SLOTS t2.1-back: read=missing locked=0 slots=1:22222222,10:11111111 now=1 prev=10 beeps=3 status='viz につながりません。'
+SLOTS t2.2-held: read=missing locked=0 slots=1:22222222,10:11111111 now=1 prev=10 beeps=3 status='viz につながりません。'
+SLOTS choose 1 session=22222222 project=repo/ viz=0 state=-
+SLOTS offline session=22222222 row="別の作業 — viz とつながっていない"
+SLOTS note warn=1 text="viz につながりません。"
+SLOTS note warn=1 text="5 番は空いています。⌥5 で今の送り先をこの番号に割り当てられます。"
+SLOTS press 5 empty
+SLOTS choose 1 session=22222222 project=repo/ viz=0 state=-
+SLOTS offline session=22222222 row="別の作業 — viz とつながっていない"
+SLOTS note warn=1 text="viz につながりません。"
+SLOTS t3.2-after-empty: read=missing locked=0 slots=1:22222222,10:11111111 now=1 prev=10 beeps=4 status='viz につながりません。'

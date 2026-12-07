@@ -1,0 +1,4 @@
+# 09 V2-23: napp, VPART (onPasswordChanged, V_SHORT=1, V_ROWS=1) — the reason when no mutation applies
+@block VPART-row-1
+VDUMP row 1 kind=branch state=unmeasured … caption='未計測: 検出（適用できるミューテーションがない）' …
+VDUMP panel … mutation='…Web: 未計測（適用できるミューテーションがない）…'

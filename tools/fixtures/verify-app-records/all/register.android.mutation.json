@@ -1,0 +1,645 @@
+{
+  "format": "jsonui-verify-record",
+  "version": 1,
+  "kind": "mutation",
+  "screen": "register",
+  "platform": "android",
+  "tool": {
+    "name": "jsonui-test",
+    "version": "0.0.0"
+  },
+  "run": {
+    "at": "2026-12-02T01:20:00Z",
+    "durationMs": 900000,
+    "command": [
+      "jsonui-test",
+      "verify",
+      "mutate",
+      "register",
+      "--platform",
+      "android"
+    ],
+    "exit": 0
+  },
+  "inputs": {
+    "hash": "",
+    "files": [
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/ApiClient.kt",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/EmailNormalizer.kt",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/PasswordStrength.kt",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/RegisterUseCase.kt",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/main/java/com/example/verifyapp/UserRepository.kt",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/test/java/com/example/branchtests/JsonuiBranchRuntime.kt",
+        "role": "runtime",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/test/java/com/example/branchtests/RegisterBranchHarness.kt",
+        "role": "harness",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt",
+        "role": "generated-test",
+        "sha256": ""
+      },
+      {
+        "path": "android/app/src/test/java/com/example/unittests/PasswordStrengthContractTest.kt",
+        "role": "unit-test",
+        "sha256": ""
+      },
+      {
+        "path": "docs/screens/json/register.spec.json",
+        "role": "spec",
+        "sha256": ""
+      },
+      {
+        "path": "tests/mocks/generated/members/createUser.mock.json",
+        "role": "mock",
+        "sha256": ""
+      },
+      {
+        "path": "tests/mocks/generated/sessions/postLogout.mock.json",
+        "role": "mock",
+        "sha256": ""
+      }
+    ]
+  },
+  "complete": true,
+  "mutants": [
+    {
+      "id": "f474127318a7102a8cdfdbb4553829337c7d03e3",
+      "path": "android/app/src/main/java/com/example/verifyapp/PasswordStrength.kt",
+      "line": 5,
+      "column": 13,
+      "endLine": 5,
+      "endColumn": 24,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "guard_off",
+      "before": "value == \"\"",
+      "after": "false",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "empty_is_none"
+        }
+      ]
+    },
+    {
+      "id": "0c7270b47c03a245d9f88830078a5227bcba8945",
+      "path": "android/app/src/main/java/com/example/verifyapp/PasswordStrength.kt",
+      "line": 8,
+      "column": 13,
+      "endLine": 8,
+      "endColumn": 34,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "cond_negate",
+      "before": "hasDigit && hasSymbol",
+      "after": "!(hasDigit && hasSymbol)",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "alnum_symbol_is_strong"
+        }
+      ]
+    },
+    {
+      "id": "d1b5082c1f0eec529aab1e275d38e5aa42c7cf24",
+      "path": "android/app/src/main/java/com/example/verifyapp/PasswordStrength.kt",
+      "line": 8,
+      "column": 13,
+      "endLine": 8,
+      "endColumn": 34,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "logic_swap",
+      "before": "hasDigit && hasSymbol",
+      "after": "hasDigit || hasSymbol",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "alnum_is_medium"
+        }
+      ]
+    },
+    {
+      "id": "3814292b8f5905a266e6f5faf95e62f59e18526d",
+      "path": "android/app/src/main/java/com/example/verifyapp/PasswordStrength.kt",
+      "line": 9,
+      "column": 13,
+      "endLine": 9,
+      "endColumn": 21,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "cond_negate",
+      "before": "hasDigit",
+      "after": "!(hasDigit)",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "letters_only_is_weak"
+        }
+      ]
+    },
+    {
+      "id": "1f64c6b151d0296875d0d94dcc067467f896099a",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 19,
+      "column": 13,
+      "endLine": 19,
+      "endColumn": 29,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "rel_swap",
+      "before": "data.email == \"\"",
+      "after": "data.email != \"\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "dd22c3f8448117d931c355d3c68b2cadd72ab9c4",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 23,
+      "column": 13,
+      "endLine": 23,
+      "endColumn": 44,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "rel_swap",
+      "before": "data.passwordStrength == \"weak\"",
+      "after": "data.passwordStrength != \"weak\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "3a38684bd86258e1f73c2a1dc83a712cc3a30ff5",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 27,
+      "column": 13,
+      "endLine": 27,
+      "endColumn": 30,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "guard_off",
+      "before": "data.isSubmitting",
+      "after": "false",
+      "status": "survived",
+      "killedBy": []
+    },
+    {
+      "id": "6138324b8b7c643338d889fb354ee97ad7f2be9f",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 32,
+      "column": 17,
+      "endLine": 32,
+      "endColumn": 37,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "call_drop",
+      "before": "navigate(\"complete\")",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 4,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "ebd698e728902ef0b6a30eefbbda82c043e803ab",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 36,
+      "column": 31,
+      "endLine": 36,
+      "endColumn": 34,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "409",
+      "after": "410",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 5,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "eaf779b2a7939caf9e996bbb08819be6e093d121",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 40,
+      "column": 50,
+      "endLine": 40,
+      "endColumn": 59,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "\"visible\"",
+      "after": "\"gone\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 6,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "1e971c816d5da7cf681e0f67532db41f1e0269d2",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 43,
+      "column": 44,
+      "endLine": 43,
+      "endColumn": 53,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "\"visible\"",
+      "after": "\"gone\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 7,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "bfd973dc4221fcac8d52d018270166499ec2365c",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 51,
+      "column": 9,
+      "endLine": 51,
+      "endColumn": 27,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "field_drop",
+      "before": "data.email = email",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 4,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "797165012f9680f64893067e05cb693a2f1846ff",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 52,
+      "column": 13,
+      "endLine": 52,
+      "endColumn": 24,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "rel_swap",
+      "before": "email == \"\"",
+      "after": "email != \"\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "e40a5aac83a8047d288818bd6d186408cfd5706b",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 54,
+      "column": 20,
+      "endLine": 54,
+      "endColumn": 40,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "cond_negate",
+      "before": "!email.contains(\"@\")",
+      "after": "!(!email.contains(\"@\"))",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "02d2647dbcd4e72315a204bf300ad4d7c65ff55a",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 57,
+      "column": 13,
+      "endLine": 57,
+      "endColumn": 33,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "field_drop",
+      "before": "data.emailError = \"\"",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 3,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "6b23027eb560ca803dcb1921a1912deeff85e536",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 65,
+      "column": 13,
+      "endLine": 65,
+      "endColumn": 31,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "rel_swap",
+      "before": "strength == \"weak\"",
+      "after": "strength != \"weak\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "e08ba7fdd4b53232311f1b0e5b18c6f668f55962",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 67,
+      "column": 20,
+      "endLine": 67,
+      "endColumn": 40,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "rel_swap",
+      "before": "strength == \"medium\"",
+      "after": "strength != \"medium\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "8f87752061f98413493e77d5d06587780a7d24f6",
+      "path": "android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt",
+      "line": 70,
+      "column": 13,
+      "endLine": 70,
+      "endColumn": 37,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "field_drop",
+      "before": "data.strengthTone = \"ok\"",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 3,
+          "also": null
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "method": "onSubmit",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "1f64c6b151d0296875d0d94dcc067467f896099a",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "dd22c3f8448117d931c355d3c68b2cadd72ab9c4",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 3,
+      "also": null,
+      "detected": "no",
+      "killer": null,
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 4,
+      "also": null,
+      "detected": "yes",
+      "killer": "6138324b8b7c643338d889fb354ee97ad7f2be9f",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 5,
+      "also": null,
+      "detected": "yes",
+      "killer": "ebd698e728902ef0b6a30eefbbda82c043e803ab",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 6,
+      "also": null,
+      "detected": "yes",
+      "killer": "eaf779b2a7939caf9e996bbb08819be6e093d121",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 7,
+      "also": null,
+      "detected": "yes",
+      "killer": "1e971c816d5da7cf681e0f67532db41f1e0269d2",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "797165012f9680f64893067e05cb693a2f1846ff",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "e40a5aac83a8047d288818bd6d186408cfd5706b",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 3,
+      "also": null,
+      "detected": "yes",
+      "killer": "02d2647dbcd4e72315a204bf300ad4d7c65ff55a",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 4,
+      "also": null,
+      "detected": "yes",
+      "killer": "bfd973dc4221fcac8d52d018270166499ec2365c",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "6b23027eb560ca803dcb1921a1912deeff85e536",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "e08ba7fdd4b53232311f1b0e5b18c6f668f55962",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 3,
+      "also": null,
+      "detected": "yes",
+      "killer": "8f87752061f98413493e77d5d06587780a7d24f6",
+      "mutantsTried": 1
+    }
+  ],
+  "unit": [
+    {
+      "target": "PasswordStrength",
+      "case": "empty_is_none",
+      "detected": "yes",
+      "killer": "f474127318a7102a8cdfdbb4553829337c7d03e3",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "letters_only_is_weak",
+      "detected": "yes",
+      "killer": "3814292b8f5905a266e6f5faf95e62f59e18526d",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "alnum_is_medium",
+      "detected": "yes",
+      "killer": "d1b5082c1f0eec529aab1e275d38e5aa42c7cf24",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "alnum_symbol_is_strong",
+      "detected": "yes",
+      "killer": "0c7270b47c03a245d9f88830078a5227bcba8945",
+      "mutantsTried": 1
+    }
+  ]
+}

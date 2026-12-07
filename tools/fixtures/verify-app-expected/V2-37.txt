@@ -1,0 +1,62 @@
+# 09 V2-37 (11 5m): attention.next（fps の Space）。register の構成図（case all に onPasswordChanged の web の 1 件目の失敗を足した物。赤の部品は、効いていない行のある onSubmit と、失敗のある onPasswordChanged の 2 つ。並びは列 1 の上から）、部品の詳細、左の一覧「変更」（AI の編集 4 件。前回見た所 12:00 の前に 2 件、後に 2 件。後の 2 件目は、畳んだ「生成」の群の中。一覧の先頭に、ブランチ attn-review のレビュー待ちの変更 b||attn-review。先端は 09:00）。一覧の行の back は、押して戻るの列に積んだ数（差分は積まず、レビューのページは積む）
+VATTN preset=fps
+VATTN reds=vm:onSubmit,vm:onPasswordChanged folded=0
+# 1 選択を外して（赤の数＋1）回: 並びの順に選び、最後の 1 回で先頭に戻る。帯に何番目か
+VATTN board sel=vm:onSubmit n=1/2 wrap=0 beep=0
+VERIFY VATTN-1-first: … status='…  ·  赤の部品 1 / 2'
+VATTN board sel=vm:onPasswordChanged n=2/2 wrap=0 beep=0
+VATTN board sel=vm:onSubmit n=1/2 wrap=1 beep=0
+VERIFY VATTN-2-round: … status='…  ·  赤の部品 1 / 2 · 最初に戻りました'
+# 変更箇所のみ表示が入でも、薄い部品（タグの無い onPasswordChanged）へ跳ぶ
+VATTN changedOnly=1
+VATTN board sel=vm:onPasswordChanged n=2/2 wrap=0 beep=0
+# 2 関連する部品のみ表示（onSubmit から）: 隠れた onPasswordChanged を飛ばす（全体が 1）
+VATTN related=onSubmit reds=vm:onSubmit
+VATTN board sel=vm:onSubmit n=1/1 wrap=1 beep=0
+VATTN board sel=vm:onSubmit n=1/1 wrap=1 beep=0
+# 見せる部品に赤の部品が無い（onEmailChanged から）: 警告音
+VATTN related=onEmailChanged reds=
+VATTN board sel=vm:onEmailChanged n=0/0 wrap=0 beep=1
+# 6 部品の詳細（構成図でも一覧でもない）: 警告音
+VATTN other page=part focus=code n=0/0 wrap=0 beep=1
+# 4 左の一覧「変更」、フォーカスは一覧。一覧の順の AI の編集の行と、薄く描くか
+VATTN row docs/screens/json/register.spec.json faded=1
+VATTN row web/src/viewmodels/RegisterViewModel.ts faded=0
+VATTN row web/src/helpers/PasswordStrength.ts faded=1
+VATTN row web/tests/unit/generated/register.branches.test.ts faded=0
+VATTN generated group open=0
+# 新しい行だけを順に選んで開き、フォーカスは一覧のまま。畳んだ群は開く。最後の後は最初へ。レビュー待ちの変更（先端 09:00）は前回見た所より前なので飛ばす
+VATTN list sel=web/src/viewmodels/RegisterViewModel.ts open=web/src/viewmodels/RegisterViewModel.ts focus=nav n=1/2 wrap=0 beep=0 back=+0
+VERIFY VATTN-4-list: … status='…  ·  新しい変更 1 / 2…'
+VATTN list sel=web/tests/unit/generated/register.branches.test.ts open=web/tests/unit/generated/register.branches.test.ts focus=nav n=2/2 wrap=0 beep=0 back=+0
+VATTN generated group open=1
+VATTN list sel=web/src/viewmodels/RegisterViewModel.ts open=web/src/viewmodels/RegisterViewModel.ts focus=nav n=1/2 wrap=1 beep=0 back=+0
+VERIFY VATTN-5-list-round: … status='…  ·  新しい変更 1 / 2 · 最初に戻りました…'
+# フォーカスが一覧に無い（差分のページ）: 警告音
+VATTN other page=diff focus=code n=0/0 wrap=0 beep=1
+# 前回見た所を 12-02 08:00 に: レビュー待ちの変更も新しい行（一覧の先頭）。開くとレビューのページを積み、新しいタブで組み立てる。組み立ての後も帯に行が残る
+VATTN list sel=b||attn-review open=review:b||attn-review focus=nav n=1/5 wrap=0 beep=0 back=+1
+REVIEW built b||attn-review …
+VATTN review new built=1 band=新しい変更 1 / 5
+VERIFY VATTN-6-review: … status='変更のレビュー  ·  attn-review  ·  …  ·  新しい変更 1 / 5'
+# 次の新しい行（差分）。その後、後ろに回ったレビューのタブが古くなり、もう一度跳ぶと、そのタブで組み立て直す。その後も帯に行が残る
+VATTN list sel=docs/screens/json/register.spec.json open=docs/screens/json/register.spec.json focus=nav n=2/5 wrap=0 beep=0 back=+0
+VATTN list sel=b||attn-review open=review:b||attn-review focus=nav n=1/5 wrap=0 beep=0 back=+1
+REVIEW built b||attn-review …
+VATTN review stale built=1 band=新しい変更 1 / 5
+VERIFY VATTN-7-review-stale: … status='変更のレビュー  ·  attn-review  ·  …  ·  新しい変更 1 / 5'
+# 利用者がページの選択を動かす（j）と、帯の行は消える
+VATTN review moved band=-
+# 前回見た所が無い: 開ける行が全部、新しい行（一覧の順で最初はレビュー待ちの変更）
+VATTN list sel=b||attn-review open=review:b||attn-review focus=nav n=1/5 wrap=0 beep=0 back=+1
+# 5 前回見た所が最後の編集より後: 警告音
+VATTN list sel=- open=review:b||attn-review focus=nav n=0/0 wrap=0 beep=1 back=+0
+@count * 7 VATTN board …
+@count * 8 VATTN list …
+@count * 3 VATTN review …
+@count * 2 REVIEW built …
+@count * 2 VATTN other …
+@count * 0 VATTN no …
+@count * 0 VATTN related none …
+@count * 0 VERIFY timeout
+@count * 0 VERIFY no …

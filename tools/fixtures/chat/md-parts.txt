@@ -1,0 +1,5 @@
+見て [github.com&#10;x](https://evil.example) の文
+
+[github.com&#x2028;y](https://evil.example/2) と [github.com&#x2029;z](https://evil.example/3)
+
+[x&#10;github.com](https://evil.example/4)

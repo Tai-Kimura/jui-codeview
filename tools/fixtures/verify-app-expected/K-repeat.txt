@@ -1,0 +1,25 @@
+# 03 11.2 T18 17: KEYREPEAT — 繰り返す印（I の 3.6 と 8 の 1）。繰り返す操作の一覧（表の順）、続けて OS の繰り返し（repeat=1）と 1 回の押し（repeat=0）を resolve と KeyResolve.dropped に通した結果（classic の既定）。動く操作は done、ほかは繰り返しでは dropped（何もしない）、入力欄に入る文字は -。確認の窓のボタンの移動（dialog.next・prev の → ← Tab ⇧Tab）は、macOS のふつうの窓に合わせて繰り返す。戻る・進む（[ ]）と欄の移動（Tab）は、行き過ぎないように 1 回の押しで 1 回（I1c）。チャットの入力欄の改行（chat.newline）・取り消し（chat.edit.undo）・やり直し（chat.edit.redo）は、ふつうの文字の欄と同じく繰り返す（依頼 G の 6j・6k）。完全に一致
+KEYREPEAT repeat dialog.next dialog.prev dialog.down dialog.up dialog.pageDown dialog.pageUp overlay.up overlay.down canvas.pageUp canvas.pageDown cursor.up cursor.down cursor.left cursor.right find.next find.prev change.next change.prev screen.next screen.prev file.next file.prev tab.next tab.prev tag.next tag.prev board.zoomIn board.zoomOut chat.newline chat.edit.undo chat.edit.redo
+KEYREPEAT page.nav.none 'j' repeat=1 -> cursor.down done
+KEYREPEAT page.nav.none down repeat=1 -> cursor.down done
+KEYREPEAT page.code.board '>' repeat=1 -> tag.next done
+KEYREPEAT page.nav.none 'x' repeat=1 -> tab.close dropped
+KEYREPEAT page.nav.none 'x' repeat=0 -> tab.close done
+KEYREPEAT page.nav.none '1' repeat=1 -> chain.slot1 dropped
+KEYREPEAT page.nav.none space repeat=1 -> item.fold dropped
+KEYREPEAT page.code.review 'a' repeat=1 -> review.approve dropped
+KEYREPEAT overlay 'j' repeat=1 -> overlay.down done
+KEYREPEAT overlay 'q' repeat=1 -> overlay.close dropped
+KEYREPEAT overlay return repeat=1 -> overlay.pick dropped
+KEYREPEAT overlay.typing 'j' repeat=1 -> -
+KEYREPEAT dialog 'j' repeat=1 -> dialog.down done
+KEYREPEAT dialog pagedown repeat=1 -> dialog.pageDown done
+KEYREPEAT dialog return repeat=1 -> dialog.press dropped
+KEYREPEAT dialog return repeat=0 -> dialog.press done
+KEYREPEAT dialog tab repeat=1 -> dialog.next done
+KEYREPEAT dialog right repeat=1 -> dialog.next done
+KEYREPEAT dialog left repeat=1 -> dialog.prev done
+KEYREPEAT page.nav.none '[' repeat=1 -> history.back dropped
+KEYREPEAT page.nav.none ']' repeat=1 -> history.forward dropped
+KEYREPEAT page.nav.none tab repeat=1 -> focus.next dropped
+KEYREPEAT canvas pagedown repeat=1 -> canvas.pageDown done

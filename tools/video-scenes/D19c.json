@@ -1,0 +1,26 @@
+{
+ "name": "D19c",
+ "launch": "D",
+ "appearance": "dark",
+ "edits": ["two", "six"],
+ "end": 4.365,
+ "start": {"1": "busy"},
+ "prep": [
+  {"t": 0, "do": "key", "key": "1"},
+  {"t": 0.2, "do": "settle"}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "key", "key": "o", "mods": ["shift"]},
+  {"t": 1.091, "do": "pause", "name": "e1"},
+  {"t": 1.101, "do": "aiReread"},
+  {"t": 1.111, "do": "foTick"},
+  {"t": 2.183, "do": "pause", "name": "e2"},
+  {"t": 2.193, "do": "aiReread"},
+  {"t": 2.203, "do": "foTick"},
+  {"t": 3.274, "do": "pause", "name": "e3"},
+  {"t": 3.284, "do": "aiReread"},
+  {"t": 3.294, "do": "foTick"},
+  {"t": 3.82, "do": "key", "key": "o", "mods": ["shift"]}
+ ],
+ "pauses": {"e1": [{"edit": "one-vm"}], "e2": [{"edit": "one-ios"}], "e3": [{"edit": "one-test"}]}
+}

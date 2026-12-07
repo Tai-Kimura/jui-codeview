@@ -1,0 +1,16 @@
+# 03 11.2 T18 10: VKEYMAP files — keys.json の読み（ランナーが作る行。完全に一致）
+missing read=missing
+notjson read=unreadable unreadable
+notobject read=unreadable unreadable
+format read=format format
+newer read=newer newer
+noversion read=newer newer
+badbindings read=format format
+ok read=ok
+limit read=ok
+link read=ok
+big read=unreadable unreadable
+fifo read=unreadable unreadable
+text unreadable 'キーの設定（keys.json）を読めませんでした。既定のキーを使っています。'
+text format 'キーの設定（keys.json）の形式が違います。既定のキーを使っています。'
+text newer 'キーの設定（keys.json）はこの版より新しい形式です。既定のキーを使っています。'

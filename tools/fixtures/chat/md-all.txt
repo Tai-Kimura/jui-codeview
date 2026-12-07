@@ -1,0 +1,37 @@
+# 見出し 1
+## 見出し 2
+### 見出し 3
+#### 見出し 4
+
+段落の文。**太字**と*斜体*と~~取り消し~~と`code()`。
+
+```swift
+let a = 1
+let b = "長い行"
+```
+
+- 項目 A
+  - 入れ子 B
+- 項目 C
+
+1. 一つ目
+2. 二つ目
+
+> 引用の文
+
+| 名前 | 中 | 右 | 種類 |
+|:--|:-:|--:|---|
+| **a** | `b` | 3 | x |
+| d |  | 6 | y |
+
+---
+
+[説明](https://example.com/docs) と <https://example.org/a> と https://example.net/b の文。
+
+[github.com](https://evil.example/x) と [https://a.example/x](https://b.example/y) と [example.com](https://www.example.com/)
+
+[スクリプト](javascript:void(0)) と [ファイル](file:///tmp/x.txt) と `https://example.com/in-code`
+
+![図の説明](https://example.com/a.png) と ![](x.png)
+
+<b>タグ</b> の文

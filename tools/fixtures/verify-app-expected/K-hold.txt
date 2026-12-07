@@ -1,0 +1,77 @@
+# 03 11.2 T18 20 (I 3.5, 3.6): KEYHOLD — the actions held, with the four reserved ones taken as real in maps made in
+# memory (KeyMap.apply's live): each case's problems and the table's lines of the ids it writes (with focus.next,
+# focus.prev, board.toggle, mode.tree); then what a press resolves to on the planned keys (fps): the tap and the action
+# held (both: a pair), and ⌥ alone. Written from I-fps-design 2 and 3.6. 完全に一致
+# I11: board.freeLook is a real action (no longer reserved) of the scope board: ⌥ alone waits on the board with the
+# focus in the figure only
+# planned: the planned keys of fps, no problem; tab is focus.next's and session.board's (a pair, not an overlap)
+KEYHOLD planned KEYTABLE mode.tree scope=global keys='z Z'
+KEYHOLD planned KEYTABLE focus.next scope=global keys='tab'
+KEYHOLD planned KEYTABLE focus.prev scope=global keys='shift+tab'
+KEYHOLD planned KEYTABLE board.toggle scope=global keys='g'
+KEYHOLD planned KEYTABLE chat.talk scope=global keys='t T mouse4' hold
+KEYHOLD planned KEYTABLE session.board scope=global keys='tab' hold
+KEYHOLD planned KEYTABLE board.freeLook scope=board keys='opt' hold
+KEYHOLD planned KEYTABLE chat.wheel scope=global keys='V' hold
+# problems: ⌥ alone on two taps (bad-chord, two spellings), ⌘ on an action held (hold-cmd), ? (fixed) taken off
+# board.freeLook, which keeps Alt as opt; ⇧Tab for session.board beside focus.prev's
+KEYHOLD problems problem=bad-chord id=tab.close chord=opt text='tab.close には「opt」（修飾キーだけの形）は書けません。修飾キーだけの形は、押している間の操作だけに書けます。tab.close は既定のままにしています。'
+KEYHOLD problems problem=bad-chord id=legend.open chord=OPTION text='legend.open には「OPTION」（修飾キーだけの形）は書けません。修飾キーだけの形は、押している間の操作だけに書けます。legend.open は既定のままにしています。'
+KEYHOLD problems problem=hold-cmd id=chat.talk chord=cmd+t text='chat.talk は押している間の操作なので、⌘ で始まるキー（「cmd+t」）は書けません。⌘ を押している間は、キーを離したことが届かないためです。chat.talk は既定のキーのままにしています。'
+KEYHOLD problems problem=fixed id=board.freeLook chord=? text='? はキー一覧を出すキーなので、ほかの操作には使えません（board.freeLook）。'
+KEYHOLD problems problem=hold-cmd id=chat.wheel chord=cmd+shift+v text='chat.wheel は押している間の操作なので、⌘ で始まるキー（「cmd+shift+v」）は書けません。⌘ を押している間は、キーを離したことが届かないためです。chat.wheel は既定のキーのままにしています。'
+KEYHOLD problems KEYTABLE mode.tree scope=global keys='z Z'
+KEYHOLD problems KEYTABLE focus.next scope=global keys='tab'
+KEYHOLD problems KEYTABLE focus.prev scope=global keys='shift+tab'
+KEYHOLD problems KEYTABLE tab.close scope=global keys='cmd+w opt+x'
+KEYHOLD problems KEYTABLE board.toggle scope=global keys='g'
+KEYHOLD problems KEYTABLE legend.open scope=global keys='l'
+KEYHOLD problems KEYTABLE chat.talk scope=global keys='t T mouse4' hold
+KEYHOLD problems KEYTABLE session.board scope=global keys='shift+tab' hold
+KEYHOLD problems KEYTABLE board.freeLook scope=board keys='opt' hold
+KEYHOLD problems KEYTABLE chat.wheel scope=global keys='V' hold
+# overlap: two taps on tab overlap (the file's board.toggle wins), two actions held on g overlap (session.board, the
+# first in the table, wins); session.board keeps tab beside board.toggle's
+KEYHOLD overlap problem=conflict-default id=board.toggle chord=tab text='Tab を board.toggle に使うため、focus.next から外しました。'
+KEYHOLD overlap problem=conflict-file id=session.board chord=g text='g が session.board と chat.wheel の両方に指定されています。session.board に使います。'
+KEYHOLD overlap KEYTABLE mode.tree scope=global keys='z Z'
+KEYHOLD overlap KEYTABLE focus.next scope=global keys=''
+KEYHOLD overlap KEYTABLE focus.prev scope=global keys='shift+tab'
+KEYHOLD overlap KEYTABLE board.toggle scope=global keys='tab'
+KEYHOLD overlap KEYTABLE session.board scope=global keys='tab g' hold
+KEYHOLD overlap KEYTABLE chat.wheel scope=global keys='' hold
+# classic: written, as in fps; t stays mode.tree's (a pair)
+KEYHOLD classic KEYTABLE mode.tree scope=global keys='t'
+KEYHOLD classic KEYTABLE focus.next scope=global keys='tab'
+KEYHOLD classic KEYTABLE focus.prev scope=global keys='shift+tab'
+KEYHOLD classic KEYTABLE board.toggle scope=global keys='g'
+KEYHOLD classic KEYTABLE chat.talk scope=global keys='t' hold
+KEYHOLD classic KEYTABLE board.freeLook scope=board keys='opt' hold
+# presses on the planned keys (fps): the page only holds; ⇧Tab has more modifiers than tab (focus.prev alone); ⌘t is
+# no key; a capital V is not v; buttons by their number, the lead rule as keys
+# I9b: mouse3 is chat.addPlace's in fps's defaults (a tap; the pointer's place)
+KEYHOLD press page.nav.none tab plain -> tap=focus.next hold=session.board
+KEYHOLD press page.nav.none tab shift -> tap=focus.prev hold=-
+KEYHOLD press page.nav.none 't' plain -> tap=- hold=chat.talk
+KEYHOLD press page.nav.none 'T' shift -> tap=- hold=chat.talk
+KEYHOLD press page.nav.none 'T' plain -> tap=- hold=chat.talk
+KEYHOLD press page.nav.none 't' cmd -> tap=- hold=-
+KEYHOLD press page.code.board 'V' plain -> tap=- hold=chat.wheel
+KEYHOLD press page.nav.none 'v' plain -> tap=diff.toggleView hold=-
+KEYHOLD press overlay 't' plain -> tap=- hold=-
+KEYHOLD press overlay tab plain -> tap=- hold=-
+KEYHOLD press dialog tab plain -> tap=dialog.next hold=-
+KEYHOLD press canvas 't' plain -> tap=- hold=-
+KEYHOLD press page.nav.none mouse4 plain -> tap=- hold=chat.talk
+KEYHOLD press page.nav.none mouse5 plain -> tap=history.back hold=-
+KEYHOLD press page.nav.none mouse3 plain -> tap=chat.addPlace hold=-
+KEYHOLD press page.nav.none mouse4 cmd -> tap=- hold=-
+KEYHOLD press page.chat.input mouse4 plain -> tap=- hold=chat.talk
+# ⌥ alone: on the board with the focus in the figure only (board.freeLook's scope), ⌥ and nothing else
+KEYHOLD modifiers page.code.board opt -> board.freeLook
+KEYHOLD modifiers page.code.board opt+shift -> -
+KEYHOLD modifiers page.nav.board opt -> -
+KEYHOLD modifiers page.code.file opt -> -
+KEYHOLD modifiers page.nav.none opt -> -
+KEYHOLD modifiers page.nav.none opt+shift -> -
+KEYHOLD modifiers overlay opt -> -

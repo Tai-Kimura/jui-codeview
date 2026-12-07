@@ -1,0 +1,110 @@
+{
+  "format": "jsonui-verify-record",
+  "version": 1,
+  "kind": "run",
+  "screen": "_app",
+  "platform": "web",
+  "tool": {
+    "name": "jsonui-test",
+    "version": "0.0.0"
+  },
+  "run": {
+    "at": "2026-12-02T01:14:00Z",
+    "durationMs": 1800,
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "tests/unit/contracts/ApiClient.contract.test.ts",
+      "--reporter=json",
+      "--outputFile=<run>/web/_app/vitest.json",
+      "--coverage.enabled=true",
+      "--coverage.provider=v8",
+      "--coverage.reporter=json",
+      "--coverage.reportsDirectory=<run>/web/_app/coverage",
+      "--coverage.reportOnFailure=true",
+      "--coverage.include=src/**/*.ts",
+      "--coverage.include=src/**/*.tsx",
+      "--coverage.thresholds.lines=0",
+      "--coverage.thresholds.statements=0",
+      "--coverage.thresholds.branches=0",
+      "--coverage.thresholds.functions=0",
+      "--coverage.thresholds.autoUpdate=false"
+    ],
+    "exit": 0
+  },
+  "inputs": {
+    "hash": "",
+    "files": [
+      {
+        "path": "docs/screens/json/app_contracts.spec.json",
+        "role": "spec",
+        "sha256": ""
+      },
+      {
+        "path": "web/src/api/ApiClient.ts",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "web/tests/unit/contracts/ApiClient.contract.test.ts",
+        "role": "unit-test",
+        "sha256": ""
+      }
+    ]
+  },
+  "tests": [],
+  "expected": [],
+  "unit": [
+    {
+      "target": "ApiClient",
+      "case": "unauthorized_logs_out",
+      "name": "ApiClient unauthorized_logs_out",
+      "status": "passed",
+      "durationMs": 3,
+      "failure": null
+    },
+    {
+      "target": "ApiClient",
+      "case": "upgrade_required_shows_notice",
+      "name": "ApiClient upgrade_required_shows_notice",
+      "status": "passed",
+      "durationMs": 3,
+      "failure": null
+    }
+  ],
+  "scope": {
+    "measured": true,
+    "real": [
+      {
+        "path": "web/src/api/ApiClient.ts",
+        "executedLines": 20
+      }
+    ],
+    "mocked": []
+  },
+  "extents": [
+    {
+      "path": "web/src/api/ApiClient.ts",
+      "owner": {
+        "kind": "helper",
+        "name": "ApiClient"
+      },
+      "startLine": 13,
+      "endLine": 31,
+      "contracted": true,
+      "armsTotal": 2,
+      "armsUnexecuted": 0
+    }
+  ],
+  "unexecuted": {
+    "measured": true,
+    "reason": null,
+    "branches": []
+  },
+  "responses": {
+    "measured": false,
+    "openapi": [],
+    "ops": []
+  }
+}

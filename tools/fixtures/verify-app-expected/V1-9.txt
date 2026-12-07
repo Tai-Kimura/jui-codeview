@@ -1,0 +1,37 @@
+# exact: VSCREEN VPART VEDGE VALSO VELSEWHERE VPROBLEM
+VSCREEN app=<app> screen=settings record=settings spec=<specs>/settings.spec.json subs=0 platforms=ios,web parts=10 none=0 total=12 verified=0 ineffective=0 excluded=4 unspecified=0 unmeasured=5 broken=3
+VSTORE key=<key> found=0
+VPLAT ios run=missing hash=- changed=0 api=missing mutation=missing complete=0 tests=missing passed=0 failed=0 total=0
+VPLAT web run=missing hash=- changed=0 api=missing mutation=missing complete=0 tests=found passed=0 failed=0 total=0
+VPART screen col=0 kind=screen verify=noBranch rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="settings.json" label=""
+VPART vm:onSave col=1 kind=method verify=tests.branch rows=6 v=0 i=0 x=3 s=0 u=1 b=2 declared=1 tag=- name="onSave" label="設定を保存する。"
+VPART vm:onAppear col=1 kind=method verify=unmeasured rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="onAppear" label=""
+VPART vm:onToggleNotifications col=1 kind=method verify=unmeasured rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="onToggleNotifications" label=""
+VPART vm:onClose col=1 kind=method verify=tests.branch rows=1 v=0 i=0 x=0 s=0 u=0 b=1 declared=1 tag=- name="onClose" label="閉じる"
+VPART helper:SettingsFormatter col=2 kind=helper verify=tests.unit rows=2 v=0 i=0 x=0 s=0 u=2 b=0 declared=1 tag=- name="SettingsFormatter" label=""
+VPART repo:SettingsRepository col=3 kind=repository verify=unmeasured rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="SettingsRepository" label=""
+VPART api:PUT:/settings col=4 kind=api verify=unmeasured rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="PUT /settings" label=""
+VPART api:GET:/settings col=4 kind=api verify=tests.response rows=1 v=0 i=0 x=1 s=0 u=0 b=0 declared=1 tag=- name="GET /settings" label=""
+VPART app:ApiClient col=5 kind=appWide verify=tests.appUnit rows=2 v=0 i=0 x=0 s=0 u=2 b=0 declared=1 tag=- name="ApiClient" label=""
+VROW vm:onSave b1 kind=branch state=broken items=ox?? ios=ox??:broken web=oo??:unmeasured tag=- why="iOS: 生成済みテストのファイルがない"
+VROW vm:onSave b2 kind=branch state=broken items=ox?? ios=ox??:broken web=oo??:unmeasured tag=- why="iOS: 生成済みテストのファイルがない / iOS（502）: 生成済みテストのファイルがない / iOS（503）: 生成済みテストのファイルがない"
+VALSO vm:onSave b2+502 state=broken ios=ox??:broken web=oo??:unmeasured
+VALSO vm:onSave b2+503 state=broken ios=ox??:broken web=oo??:unmeasured
+VROW vm:onSave n3 kind=note state=excluded items=---- tag=- why="note だけの行"
+VROW vm:onSave b4 kind=branch state=unmeasured items=oo?? web=oo??:unmeasured tag=- why="記録がない"
+VROW vm:onSave b5 kind=branch state=excluded items=---- tag=- why="この画面の対象外のプラットフォーム向け"
+VROW vm:onSave b6 kind=branch state=excluded items=---- tag=- why="このアプリにないプラットフォーム向け"
+VROW vm:onClose b1 kind=branch state=broken items=ox?? ios=ox??:broken web=oo??:unmeasured tag=- why="iOS: 生成済みテストのファイルがない"
+VROW helper:SettingsFormatter c:formats_on kind=unitCase state=unmeasured items=o??? ios=o???:unmeasured web=oo??:unmeasured tag=- why="iOS: 単体テストのファイルが見つからない / Web: 記録がない"
+VROW helper:SettingsFormatter c:formats_off kind=unitCase state=unmeasured items=o??? ios=o???:unmeasured tag=- why="単体テストのファイルが見つからない"
+VROW api:GET:/settings u:fetchSettings kind=excluded state=excluded items=---- tag=- why="spec で除外（unreachedOps）"
+VELSEWHERE vm:onSave x:saveSettings:401 by=unit reason="共通処理テストで確かめる"
+VEDGE screen vm:onSave dashed label=""
+VEDGE screen vm:onAppear dashed label=""
+VEDGE screen vm:onToggleNotifications dashed label=""
+VEDGE screen vm:onClose dashed label=""
+VEDGE vm:onSave repo:SettingsRepository solid label=""
+VEDGE repo:SettingsRepository api:PUT:/settings solid label=""
+VEDGE repo:SettingsRepository api:GET:/settings solid label=""
+VEDGE api:PUT:/settings app:ApiClient dashed label="401・426"
+VEDGE api:GET:/settings app:ApiClient dashed label="401・426"

@@ -1,0 +1,12 @@
+{
+ "name": "F22b",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 6.231,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "key", "key": "r", "mods": ["opt"]}
+ ],
+ "steps": []
+}

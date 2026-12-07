@@ -1,0 +1,36 @@
+{
+ "name": "D17",
+ "launch": "D",
+ "appearance": "dark",
+ "edits": ["two", "six"],
+ "end": 10.913,
+ "start": {"2": "busy", "4": "busy", "5": "waiting"},
+ "pauses": {"p31": [{"s": 2, "status": "idle"}], "p33": [{"s": 4, "status": "waiting"}]},
+ "prep": [
+  {"t": 0, "do": "key", "key": "o"},
+  {"t": 0.1, "do": "realWait", "s": 0.3},
+  {"t": 0.3, "do": "text", "text": "RegisterViewModel.ts"},
+  {"t": 0.4, "do": "realWait", "s": 0.3},
+  {"t": 0.6, "do": "key", "key": "return"},
+  {"t": 0.8, "do": "settle"},
+  {"t": 1.0, "do": "poll"}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "keyDown", "key": "tab", "label": "Tab（押し続け）"},
+  {"t": 0.546, "do": "key", "key": "s"},
+  {"t": 1.091, "do": "key", "key": "s"},
+  {"t": 1.637, "do": "key", "key": "s"},
+  {"t": 2.183, "do": "key", "key": "s"},
+  {"t": 2.728, "do": "key", "key": "5", "mods": ["opt"]},
+  {"t": 3.82, "do": "keyUp", "key": "tab", "label": "Tab（押し続け）"},
+  {"t": 4.365, "do": "pause", "name": "p31"},
+  {"t": 4.375, "do": "poll"},
+  {"t": 5.457, "do": "pause", "name": "p33"},
+  {"t": 5.467, "do": "poll"},
+  {"t": 6.548, "do": "key", "key": "2"},
+  {"t": 8.231, "do": "move", "x": 1700, "y": 53, "dur": 0.4},
+  {"t": 8.731, "do": "down", "label": "ボタン 1（押す）"},
+  {"t": 8.751, "do": "move", "x": 600, "y": 650, "dur": 1.577},
+  {"t": 10.368, "do": "up", "label": "ボタン 1（離す）"}
+ ]
+}

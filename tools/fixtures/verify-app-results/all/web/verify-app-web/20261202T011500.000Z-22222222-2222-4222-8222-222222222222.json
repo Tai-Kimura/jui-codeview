@@ -1,0 +1,11 @@
+{
+  "format": "jsonui-test-results", "version": 1, "platform": "web",
+  "generatedAt": "2026-12-02T01:15:00Z", "run": "22222222-2222-4222-8222-222222222222", "app": "verify-app-web",
+  "suites": [ { "suiteName": "register", "file": "screens/register/register.test.json", "totalDurationMs": 5000,
+    "results": [
+      { "testName": "register", "caseName": "initial", "status": "passed", "durationMs": 1000 },
+      { "testName": "register", "caseName": "valid_input", "status": "passed", "durationMs": 1000 },
+      { "testName": "register", "caseName": "submitting", "status": "passed", "durationMs": 1000 },
+      { "testName": "register", "caseName": "created", "status": "passed", "durationMs": 1000 },
+      { "testName": "register", "caseName": "busy", "status": "passed", "durationMs": 1000 } ] } ]
+}

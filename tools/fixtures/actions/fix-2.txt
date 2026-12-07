@@ -1,0 +1,27 @@
+CodeView の「変更のレビュー」で、次の 2 件を差し戻し・依頼にした。修正してほしい。
+
+対象の変更
+- ブランチ: feat/register-409
+- 先端のコミット: {TIP12}
+- ベース: main（分かれた所 {MB12}）
+- worktree: {W}
+- 判断: 全 5 件のうち、承認 2 件、差し戻し・依頼 2 件、保留 1 件
+
+[1] 検証対象からの除外 — 差し戻し
+- 画面: register
+- 場所: docs/screens/json/register.spec.json:212
+- 対象: branchContracts.methods.onSubmit.excludedOutcomes の api.createUser の 500
+- 依頼: この変更は、検証の対象を減らしている。これを認めない。spec を変更前の定義に戻し、テストを生成し直して、対象のプラットフォームすべてで成功させる。
+
+[2] 検証なしの実装 — 依頼
+- 画面: register
+- 対象: EmailNormalizer（helper）
+- コード: web/src/util/EmailNormalizer.ts:9（Web）
+- コード: web/src/util/EmailNormalizer.ts:14（Web）
+- 依頼: この実装には、検証が無い。必要な分岐なら、spec に定義（unitContracts のケース、または branchContracts の分岐）を足してテストを追加する。不要な分岐なら、実装から削除する。どちらにしたかを報告する。
+
+進め方
+- 同じブランチ（feat/register-409）で修正し、コミットする。
+- spec を直したら、テストを生成し直す。
+- 修正の後に、対象の画面で jsonui-test verify run と jsonui-test verify mutate を実行し、記録を更新する。
+- マージはしない。終わったら、何を直したかを項目の番号ごとに報告する。

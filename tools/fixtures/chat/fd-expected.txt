@@ -1,0 +1,91 @@
+# I10 (03 15.9, 12 17): T-FD の FEED の行（手で書いた期待）。番号: 1 会員登録の修正、2 B の作業、3 質問の作業（5 へ移す）、4 終わる作業、7 許可の作業（起動の前から）
+# 最初の読みと割り当て: 出ない
+FEED f0 rows="" place=none corner=top-right status="" flash=- flashes=0 pending=0 button=0
+FEED f1 rows="" place=none corner=top-right status="" flash=- flashes=0 pending=0 button=0
+# 1 作業が終わった（チャットで前に見ている 1 は出ない。番号の無いものも出ない）
+FEED event n=2 word=作業が終わった front=1 closed=0
+FEED f2 rows="2 · B の作業 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=2 flashes=1 pending=0 button=0
+FEED f3 rows="2 · B の作業 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=2 flashes=1 pending=0 button=0
+FEED f4 rows="2 · B の作業 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=2 flashes=1 pending=0 button=0
+# 2 待ち（回答待ち、エージェントだけの許可待ち）
+FEED event n=4 word=回答待ち front=1 closed=0
+FEED event n=2 word=許可待ち front=1 closed=0
+FEED f5 rows="2 · B の作業 許可待ち@1.00 | 4 · 終わる作業 回答待ち@1.00 | 2 · B の作業 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=2,4 flashes=3 pending=0 button=0
+FEED f6 rows="" place=none corner=top-right status="" flash=- flashes=3 pending=0 button=0
+# 3 エラー（終了、一覧から消えた、届かなかった、受け取れない）
+FEED event n=4 word=セッションが終了 front=1 closed=0
+FEED event n=2 word=セッションが終了 front=1 closed=0
+FEED f7 rows="2 · B の作業 セッションが終了@1.00 | 4 · 終わる作業 セッションが終了@1.00" place=rail-top corner=top-right status="" flash=2,4 flashes=5 pending=0 button=0
+FEED event n=1 word=届かなかった front=1 closed=0
+FEED f8 rows="1 · 会員登録の修正 届かなかった@1.00 | 2 · B の作業 セッションが終了@1.00 | 4 · 終わる作業 セッションが終了@1.00" place=rail-top corner=top-right status="" flash=1,2,4 flashes=6 pending=0 button=0
+FEED event n=1 word=受け取れない front=1 closed=0
+FEED f9 rows="1 · 会員登録の修正 受け取れない@1.00 | 1 · 会員登録の修正 届かなかった@1.00 | 2 · B の作業 セッションが終了@1.00 | 4 · 終わる作業 セッションが終了@1.00" place=rail-top corner=top-right status="" flash=1,2,4 flashes=7 pending=0 button=0
+# 満杯（queue-full）の undelivered は数えない
+FEED f9b rows="1 · 会員登録の修正 受け取れない@1.00 | 1 · 会員登録の修正 届かなかった@1.00 | 2 · B の作業 セッションが終了@1.00 | 4 · 終わる作業 セッションが終了@1.00" place=rail-top corner=top-right status="" flash=1,2,4 flashes=7 pending=0 button=0
+# 4 viz につながらない間の送り（数えない）、つながり直し（作業が終わっただけ）
+FEED f10 rows="" place=none corner=top-right status="" flash=- flashes=7 pending=0 button=0
+FEED event n=1 word=作業が終わった front=1 closed=0
+FEED f11 rows="1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=1 flashes=8 pending=0 button=0
+# 5 跳ぶ
+FEED event n=3 word=回答待ち front=1 closed=0
+FEED event n=1 word=作業が終わった front=1 closed=0
+FEED f12 rows="1 · 会員登録の修正 作業が終わった@1.00 | 3 · 質問の作業 回答待ち@1.00" place=rail-top corner=top-right status="" flash=1,3 flashes=10 pending=0 button=0
+FEED press n=3 chose=1
+FEED f13 rows="1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=1,3 flashes=10 pending=0 button=0
+FEED press n=1 chose=0
+FEED f14 rows="1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=1,3 flashes=10 pending=0 button=0
+FEED f15 rows="" place=none corner=top-right status="" flash=1,3 flashes=10 pending=0 button=0
+FEED event n=3 word=回答待ち front=1 closed=0
+FEED f16 rows="3 · 質問の作業 回答待ち@1.00" place=rail-top corner=top-right status="" flash=1,3 flashes=11 pending=0 button=0
+FEED f17 rows="" place=none corner=top-right status="" flash=1,3 flashes=11 pending=0 button=0
+FEED event n=1 word=作業が終わった front=1 closed=0
+FEED f18 rows="1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=1,3 flashes=12 pending=0 button=0
+FEED f19 rows="" place=none corner=top-right status="" flash=1,3 flashes=12 pending=0 button=0
+FEED event n=3 word=回答待ち front=1 closed=0
+FEED f20 rows="3 · 質問の作業 回答待ち@1.00" place=rail-top corner=top-right status="" flash=1,3 flashes=13 pending=0 button=0
+FEED f21 rows="" place=none corner=top-right status="" flash=1 flashes=13 pending=0 button=0
+FEED event n=1 word=作業が終わった front=1 closed=0
+FEED f22 rows="1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=1 flashes=14 pending=0 button=0
+FEED f23 rows="" place=none corner=top-right status="" flash=1 flashes=14 pending=0 button=0
+# 6 裏にある間（5 つ起きて、前に戻った時に新しい 4 つ）
+FEED event n=1 word=作業が終わった front=0 closed=0
+FEED event n=5 word=回答待ち front=0 closed=0
+FEED event n=1 word=作業が終わった front=0 closed=0
+FEED event n=5 word=回答待ち front=0 closed=0
+FEED event n=1 word=セッションが終了 front=0 closed=0
+FEED f24 rows="" place=none corner=top-right status="" flash=- flashes=14 pending=4 button=0
+FEED front rows=4 flashes=5
+FEED f25 rows="1 · 会員登録の修正 セッションが終了@1.00 | 5 · 質問の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00 | 5 · 質問の作業 回答待ち@1.00" place=rail-top corner=top-right status="" flash=1,5 flashes=19 pending=0 button=0
+# 7 閉じている間も四角は点滅する。出し直すと「まだ通知はありません」
+FEED closed
+FEED event n=5 word=回答待ち front=1 closed=1
+FEED f26 rows="" place=closed corner=top-right status="" flash=5 flashes=20 pending=0 button=1
+FEED opened
+FEED f27 rows="まだ通知はありません@1.00" place=rail-top corner=top-right status="" flash=5 flashes=20 pending=0 button=0
+# 「まだ通知はありません」は番号を持たない: クリック・10 番の割り当て・数字の 0（10 番）でも残る
+FEED pressRow i=0 n=none
+FEED f28 rows="まだ通知はありません@1.00" place=rail-top corner=top-right status="" flash=- flashes=20 pending=0 button=0
+# viz につながらない間に番号を付けたセッション（土台が無い）も、つながり直した読みで作業が終わったを出す
+FEED event n=8 word=作業が終わった front=1 closed=0
+FEED f29 rows="8 · 番号の無い作業 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=8 flashes=21 pending=0 button=0
+# later-a A2: 片方の列が隠れている時に、頭を押して離すだけ（動かさない）: 覚えている隅は変わらない
+FEED corner kept top-right
+FEED f30 rows="8 · 番号の無い作業 作業が終わった@1.00" place=nav-top corner=top-right status="" flash=8 flashes=21 pending=0 button=0
+# later-a A3: 動かないポインタの下に列が出る: 止まる（7 秒たっても残る）
+FEED f31 rows="" place=none corner=top-right status="" flash=- flashes=21 pending=0 button=0
+FEED event n=8 word=作業が終わった front=1 closed=0
+FEED hover on
+FEED paused=1
+FEED f32 rows="8 · 番号の無い作業 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=- flashes=22 pending=0 button=0
+# later-a-b: 裏（front=0）でポインタが列の位置にある時に、古い行が期限で外れて列が作り直される: 残りの行は止まらない。前に戻るとポインタの位置で止まる
+FEED hover off
+FEED f33 rows="" place=none corner=top-right status="" flash=- flashes=22 pending=0 button=0
+FEED event n=8 word=作業が終わった front=1 closed=0
+FEED event n=10 word=回答待ち front=1 closed=0
+FEED f34 rows="0 · 質問の作業 回答待ち@1.00 | 8 · 番号の無い作業 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=10 flashes=24 pending=0 button=0
+FEED paused=0
+FEED f35 rows="0 · 質問の作業 回答待ち@1.00" place=rail-top corner=top-right status="" flash=- flashes=24 pending=0 button=0
+FEED hover on
+FEED paused=1
+FEED f36 rows="0 · 質問の作業 回答待ち@1.00" place=rail-top corner=top-right status="" flash=- flashes=24 pending=0 button=0
+FEED hover off

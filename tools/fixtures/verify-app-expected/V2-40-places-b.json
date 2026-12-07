@@ -1,0 +1,20 @@
+{
+  "format": "jui-codeview-places",
+  "version": 1,
+  "projects": {
+    "<repo>": {
+      "page": { "view": "file", "path": "ios/Sources/VerifyApp/RegisterViewModel.swift", "line": 40 },
+      "apps": { ".": { "view": "file", "path": "ios/Sources/VerifyApp/RegisterViewModel.swift", "line": 40 } }
+    },
+    "<wt>": {
+      "apps": { ".": { "view": "file", "path": "web/src/viewmodels/RegisterViewModel.ts", "line": 12 } }
+    },
+    "<second>": {
+      "page": { "view": "file", "path": "second/notes.txt", "line": 3 },
+      "apps": {
+        ".": { "view": "file", "path": "docs/screens/json/app_contracts.spec.json", "line": 4 },
+        "second": { "view": "file", "path": "second/notes.txt", "line": 3 }
+      }
+    }
+  }
+}

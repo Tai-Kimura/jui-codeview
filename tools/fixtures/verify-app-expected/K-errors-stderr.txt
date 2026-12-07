@@ -1,0 +1,26 @@
+# 03 11.2 T18 9: VKEYMAP errors のビューアの標準エラーの KEYMAP の行（keys.json の場所は <keys>）。手で写して確かめた。2 行目は配置とその出どころ（15.1。シナリオで preset が無いので classic from=scenario）。完全に一致
+KEYMAP read=ok path=<keys>
+KEYMAP preset=classic from=scenario
+KEYMAP problem=fixed-kept id=overlay.close chord=escape Esc は外せないので、残しています（overlay.close）。
+KEYMAP problem=fixed id=overlay.pick chord=escape Esc は閉じるためのキーなので、ほかの操作には使えません（overlay.pick）。
+KEYMAP problem=fixed-kept id=app.help chord=? ? は外せないので、残しています（app.help）。
+KEYMAP problem=not-a-list id=noise.toggle chord=- noise.toggle の指定がキーの一覧（[ ] で囲んだ形）になっていません。既定のキーのままにしています。
+KEYMAP problem=bad-chord id=jump.test chord=shift+1 jump.test の「shift+1」はキーとして読めません。jump.test は既定のキーのままにしています。
+KEYMAP problem=fixed id=history.back chord=cmd+q ⌘Q は終了のキーなので、ほかの操作には使えません（history.back）。
+KEYMAP problem=fixed id=history.forward chord=? ? はキー一覧を出すキーなので、ほかの操作には使えません（history.forward）。
+KEYMAP problem=bad-chord id=find.open chord=ctl+f find.open の「ctl+f」はキーとして読めません。find.open は既定のキーのままにしています。
+KEYMAP problem=bad-chord id=legend.open chord=cmd+click legend.open にはキーボードのキーだけを書けます。「cmd+click」は使えないので、既定のままにしています。
+KEYMAP problem=bad-chord id=board.changedOnly chord=rightclick board.changedOnly にはキーボードのキーだけを書けます。「rightclick」は使えないので、既定のままにしています。
+KEYMAP problem=bad-chord id=tag.next chord=ctrl+\u{20}a\u{01}bbbbbbbbbbbbbbbbbbb… tag.next の「ctrl+\u{20}a\u{01}bbbbbbbbbbbbbbbbbbb…」はキーとして読めません。tag.next は既定のキーのままにしています。
+KEYMAP problem=bad-chord id=tag.prev chord="" tag.prev の「」はキーとして読めません。tag.prev は既定のキーのままにしています。
+KEYMAP problem=bad-chord id=board.scrollStart chord=é́́́ board.scrollStart の「é́́́」はキーとして読めません。board.scrollStart は既定のキーのままにしています。
+KEYMAP problem=bad-chord id=pointer.jump chord=cmd+j pointer.jump にはクリックの形（例: cmd+click）だけを書けます。「cmd+j」は使えないので、既定のままにしています。
+KEYMAP problem=pointer-needs-cmd id=pointer.zoom chord=opt+wheel pointer.zoom の「opt+wheel」は ⌘ を含まないので使えません。pointer.zoom は既定のままにしています。
+KEYMAP problem=bad-chord id=pointer.panel chord=cmd+click pointer.panel には右クリックの形（例: rightclick）だけを書けます。「cmd+click」は使えないので、既定のままにしています。
+KEYMAP problem=unknown-id id=board\u{20}toggle chord=- 「board\u{20}toggle」という操作はありません。この指定は使っていません。
+KEYMAP problem=unknown-id id=board.toogle chord=- 「board.toogle」という操作はありません。この指定は使っていません。
+KEYMAP problem=conflict-default id=tab.close chord=w w を tab.close に使うため、peek.open から外しました。
+KEYMAP problem=conflict-file id=column.rail chord=i i が column.rail と column.nav の両方に指定されています。column.rail に使います。
+KEYMAP problem=conflict-default id=column.rail chord=i i を column.rail に使うため、board.relatedOnly から外しました。
+KEYMAP problem=conflict-default id=chat.toggle chord=escape Esc を chat.toggle に使うため、chat.leave から外しました。
+KEYMAP problem=conflict-default id=chat.toggle chord=cmd+c ⌘C を chat.toggle に使うため、chat.edit.copy から外しました。

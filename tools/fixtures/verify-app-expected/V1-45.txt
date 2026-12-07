@@ -1,0 +1,14 @@
+# exact: VINCOMPLETE VNOTICE VSTALE VSCREEN VPLAT
+VINCOMPLETE screen=register model=1 failed=1 kept=0 n=1 wait=30 records=1 tags=0
+VNOTICE warn 'git からの読み取りに失敗しました（cat-file、時間切れ）。図の一部が欠けている可能性があります。自動で読み直します。'
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=31 verified=11 ineffective=1 excluded=2 unspecified=0 unmeasured=17 broken=0
+VPLAT ios run=fresh hash=<hash7.register.ios> changed=0 api=fresh mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPLAT android run=fresh hash=<hash7.register.android> changed=0 api=fresh mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPLAT web run=stale hash=<hash7.register.web> changed=10 api=fresh mutation=stale complete=1 tests=unreadable passed=0 failed=0 total=0
+VSTALE screen=register when=before stale=0
+VSTALE screen=register when=after stale=1
+VINCOMPLETE screen=register model=1 failed=0 kept=1 n=0 wait=0 records=1 tags=0
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=33 verified=28 ineffective=1 excluded=2 unspecified=2 unmeasured=0 broken=0
+VPLAT ios run=fresh hash=<hash7.register.ios> changed=0 api=fresh mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPLAT android run=fresh hash=<hash7.register.android> changed=0 api=fresh mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPLAT web run=fresh hash=<hash7.register.web> changed=0 api=fresh mutation=fresh complete=1 tests=found passed=14 failed=0 total=14

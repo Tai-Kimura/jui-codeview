@@ -1,0 +1,33 @@
+{
+ "name": "B11",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 15.0,
+ "sessions": [1],
+ "reply": "b11",
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "click", "x": 660, "y": 370},
+  {"t": 0.6, "do": "move", "x": 1200, "y": 600}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "key", "key": "c", "mods": ["shift"]},
+  {"t": 2.5, "do": "move", "x": 1575, "y": 728, "dur": 0.4},
+  {"t": 3.0, "do": "click", "x": 1575, "y": 728},
+  {"t": 4.2, "do": "click", "x": 1575, "y": 728},
+  {"t": 4.6, "do": "move", "x": 1470, "y": 800, "dur": 0.3},
+  {"t": 5.0, "do": "text", "text": "この分岐が増えた理由を教えて"},
+  {"t": 6.5, "do": "key", "key": "return"},
+  {"t": 7.0, "do": "poll"},
+  {"t": 7.5, "do": "poll"},
+  {"t": 8.0, "do": "poll"},
+  {"t": 8.5, "do": "poll"},
+  {"t": 9.0, "do": "poll"},
+  {"t": 9.5, "do": "poll"},
+  {"t": 10.0, "do": "poll"},
+  {"t": 10.5, "do": "poll"},
+  {"t": 11.0, "do": "move", "x": 1760, "y": 732, "dur": 0.4},
+  {"t": 11.5, "do": "click", "x": 1760, "y": 732}
+ ]
+}

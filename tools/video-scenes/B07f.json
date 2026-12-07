@@ -1,0 +1,25 @@
+{
+ "name": "B07f",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 6.0,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "settle"},
+  {"t": 1.2, "do": "click", "x": 1100, "y": 880},
+  {"t": 1.4, "do": "settle"},
+  {"t": 1.5, "do": "move", "x": 1500, "y": 900}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "move", "x": 960, "y": 600},
+  {"t": 0.0, "do": "key", "key": "l"},
+  {"t": 1.5, "do": "scroll", "lines": -2},
+  {"t": 1.8, "do": "scroll", "lines": -2},
+  {"t": 2.1, "do": "scroll", "lines": -2},
+  {"t": 2.4, "do": "scroll", "lines": -2},
+  {"t": 2.7, "do": "scroll", "lines": -2},
+  {"t": 3.0, "do": "scroll", "lines": -2},
+  {"t": 5.5, "do": "key", "key": "l"}
+ ]
+}

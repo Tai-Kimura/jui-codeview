@@ -1,0 +1,5 @@
+# 03 11.2 T15: VLEGEND, all — the legend
+@block VLEGEND-1
+VDUMP legend columns=2 sections=8 states=6 height=<n>
+@block VLEGEND-narrow
+VDUMP legend columns=1 sections=8 states=6 height=<n>

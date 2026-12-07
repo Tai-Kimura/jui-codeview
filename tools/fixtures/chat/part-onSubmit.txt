@@ -1,0 +1,9 @@
+この分岐が増えた理由を教えて
+
+CodeView で選んでいる場所:
+- リポジトリ: {ROOT}
+- ファイル: ios/Sources/VerifyApp/RegisterViewModel.swift の 44〜73 行目（iOS）
+- ファイル: android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt の 18〜47 行目（Android）
+- ファイル: web/src/viewmodels/RegisterViewModel.ts の 26〜53 行目（Web）
+- 部品: onSubmit（ViewModel のメソッド）
+- 画面: register

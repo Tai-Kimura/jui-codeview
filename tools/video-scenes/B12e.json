@@ -1,0 +1,15 @@
+{
+ "name": "B12e",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 2.0,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "settle"}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "key", "key": "k", "mods": ["shift"]},
+  {"t": 1.0, "do": "key", "key": "k", "mods": ["shift"]}
+ ]
+}

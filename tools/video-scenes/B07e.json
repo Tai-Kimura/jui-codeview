@@ -1,0 +1,20 @@
+{
+ "name": "B07e",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 4.0,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "settle"},
+  {"t": 1.2, "do": "click", "x": 1100.0, "y": 880.0},
+  {"t": 1.4, "do": "settle"},
+  {"t": 1.5, "do": "move", "x": 1500.0, "y": 900.0}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "move", "x": 1000, "y": 560},
+  {"t": 0.0, "do": "scroll", "lines": -1, "mods": ["cmd"]},
+  {"t": 0.25, "do": "scroll", "lines": -1, "mods": ["cmd"]},
+  {"t": 0.5, "do": "scroll", "lines": -1, "mods": ["cmd"]}
+ ]
+}

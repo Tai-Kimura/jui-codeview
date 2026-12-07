@@ -1,0 +1,10 @@
+VGONE open page=part goneFrom=0
+VGONE gone page=failed text='この部品は spec にありません（EmailNormalizer）。spec が変わった可能性があります。g で構成図へ。' retryKey=0 goneFrom=1
+VGONE same loads=0 gens=0
+VGONE other page=failed text='この部品は spec にありません（EmailNormalizer）。spec が変わった可能性があります。g で構成図へ。' retryKey=0 goneFrom=1 renewed=1
+VGONE same2 loads=0 gens=0
+VGONE store taken=1 loads=1 gens=0
+VGONE late loads=1 renewed=1
+VGONE back page=part goneFrom=0
+VGONE broken page=failed text='部品の詳細を作れません: 画面の spec として読めません（docs/screens/json/register.spec.json）。ファイルが無い、JSON が壊れている、または画面の spec ではありません。' retryKey=0 goneFrom=0
+VGONE fixed page=part goneFrom=0

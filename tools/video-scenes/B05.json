@@ -1,0 +1,30 @@
+{
+ "name": "B05",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 16.0,
+ "prep": [
+  {"t": 0, "do": "key", "key": "o"},
+  {"t": 0.1, "do": "realWait", "s": 0.3},
+  {"t": 0.3, "do": "text", "text": "register.spec.json"},
+  {"t": 0.4, "do": "realWait", "s": 0.3},
+  {"t": 0.6, "do": "key", "key": "return"},
+  {"t": 0.8, "do": "settle"},
+  {"t": 1.2, "do": "settle"},
+  {"t": 1.4, "do": "key", "key": "g"},
+  {"t": 1.6, "do": "settle"},
+  {"t": 1.7, "do": "realWait", "s": 0.3},
+  {"t": 2.0, "do": "click", "x": 1100, "y": 880},
+  {"t": 2.2, "do": "settle"},
+  {"t": 2.3, "do": "move", "x": 1500, "y": 900},
+  {"t": 2.6, "do": "click", "x": 436, "y": 54},
+  {"t": 2.8, "do": "settle"},
+  {"t": 3.0, "do": "key", "key": "m"},
+  {"t": 3.2, "do": "settle"},
+  {"t": 3.3, "do": "move", "x": 1500, "y": 900}
+ ],
+ "steps": [
+  {"t": 6.3, "do": "key", "key": "g"}
+ ]
+}

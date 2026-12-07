@@ -1,0 +1,5 @@
+VPLAT web run=fresh hash=<hash7.register.web> changed=0 api=fresh mutation=fresh complete=0 tests=found passed=14 failed=0 total=14
+VPART vm:onPasswordChanged col=1 kind=method verify=tests.branch rows=3 v=0 i=0 x=0 s=0 u=3 b=0 declared=1 tag=- name="onPasswordChanged" label="パスワード入力。PasswordStrength で強度を判定する。"
+VROW vm:onPasswordChanged b1 kind=branch state=unmeasured items=oo?o ios=oooo:verified android=oooo:verified web=oo?o:unmeasured tag=- why="Web: 未実行（ミューテーションテストが途中で打ち切られた）"
+VROW vm:onPasswordChanged b2 kind=branch state=unmeasured items=oo?o ios=oooo:verified android=oooo:verified web=oo?o:unmeasured tag=- why="Web: 未実行（ミューテーションテストが途中で打ち切られた）"
+VROW vm:onPasswordChanged b3 kind=branch state=unmeasured items=oo?o ios=oooo:verified android=oooo:verified web=oo?o:unmeasured tag=- why="Web: 未実行（ミューテーションテストが途中で打ち切られた）"

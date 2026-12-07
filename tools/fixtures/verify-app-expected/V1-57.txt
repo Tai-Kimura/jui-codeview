@@ -1,0 +1,8 @@
+# exact: VINCOMPLETE VRECOUNT VSCREEN
+VINCOMPLETE screen=register model=1 failed=0 kept=1 n=0 wait=0 records=1 tags=0
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=33 verified=28 ineffective=1 excluded=2 unspecified=2 unmeasured=0 broken=0
+VRECOUNT screen=register step=first n=1
+VRECOUNT screen=register step=soon n=2
+VRECOUNT screen=register step=late n=1
+VRECOUNT screen=register step=slow n=2
+VRECOUNT screen=register step=near n=3

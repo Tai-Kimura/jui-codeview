@@ -1,0 +1,39 @@
+# exact: VSCREEN VSTORE VPLAT VAPP VPART VUNSPEC VEDGE VALSO VELSEWHERE VPROBLEM VGENFILE
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=33 verified=15 ineffective=1 excluded=2 unspecified=2 unmeasured=13 broken=0
+VSTORE key=<key> found=1
+VPLAT ios run=fresh hash=<hash7.register.ios> changed=0 api=fresh mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPLAT android run=fresh hash=<hash7.register.android> changed=0 api=fresh mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPLAT web run=fresh hash=<hash7.register.web> changed=0 api=fresh mutation=fresh complete=1 tests=ambiguous passed=14 failed=0 total=14
+VAPP ios run=fresh mutation=fresh
+VAPP android run=fresh mutation=fresh
+VAPP web run=fresh mutation=fresh
+VPART screen col=0 kind=screen verify=tests.screen rows=5 v=5 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="register.json" label="会員登録"
+VPART vm:onSubmit col=1 kind=method verify=tests.branch rows=8 v=0 i=1 x=1 s=0 u=6 b=0 declared=1 tag=- name="onSubmit" label="登録の送信。RegisterUseCase を呼ぶ。"
+VPART vm:onEmailChanged col=1 kind=method verify=tests.branch rows=4 v=0 i=0 x=0 s=0 u=4 b=0 declared=1 tag=- name="onEmailChanged" label="メール入力。EmailNormalizer で全角を半角に変換してから形式を確認する。"
+VPART vm:onPasswordChanged col=1 kind=method verify=tests.branch rows=3 v=0 i=0 x=0 s=0 u=3 b=0 declared=1 tag=- name="onPasswordChanged" label="パスワード入力。PasswordStrength で強度を判定する。"
+VPART uc:RegisterUseCase col=2 kind=useCase verify=byCallers(vm:onSubmit) rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="RegisterUseCase" label="登録処理"
+VPART helper:PasswordStrength col=2 kind=helper verify=tests.unit rows=4 v=4 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="PasswordStrength" label=""
+VPART helper:EmailNormalizer col=2 kind=helper verify=none rows=0 v=0 i=0 x=0 s=2 u=0 b=0 declared=0 tag=- name="EmailNormalizer" label=""
+VPART repo:UserRepository col=3 kind=repository verify=byCallers(vm:onSubmit) rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="UserRepository" label="会員の作成"
+VPART api:POST:/members col=4 kind=api verify=tests.response rows=5 v=4 i=0 x=1 s=0 u=0 b=0 declared=1 tag=- name="POST /members" label="会員作成 API"
+VPART app:ApiClient col=5 kind=appWide verify=tests.appUnit rows=2 v=2 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="ApiClient" label=""
+VROW vm:onSubmit b3 kind=branch state=ineffective items=o?xo ios=ooxo:ineffective android=ooxo:ineffective web=o?xo:unmeasured tag=- why="iOS: バグを入れてもテストが失敗しない / Android: バグを入れてもテストが失敗しない"
+VROW vm:onSubmit b5 kind=branch state=unmeasured items=o?oo ios=oooo:verified android=oooo:verified web=o?oo:unmeasured tag=- why="Web: 生成済みテストのファイルを決められない"
+VROW vm:onSubmit x:createUser:500 kind=excluded state=excluded items=---- tag=- why="spec で除外（excludedOutcomes）"
+VROW api:POST:/members r:500 kind=response state=excluded items=---- tag=- why="spec で除外（excludedOutcomes）"
+VUNSPEC helper:EmailNormalizer web web/src/helpers/EmailNormalizer.ts:<L1> kind=if-then
+VUNSPEC helper:EmailNormalizer web web/src/helpers/EmailNormalizer.ts:<L2> kind=if-then
+VEDGE screen vm:onSubmit solid label=""
+VEDGE screen vm:onEmailChanged solid label=""
+VEDGE screen vm:onPasswordChanged solid label=""
+VEDGE vm:onSubmit uc:RegisterUseCase dashed label=""
+VEDGE vm:onEmailChanged helper:EmailNormalizer dashed label=""
+VEDGE vm:onPasswordChanged helper:PasswordStrength dashed label=""
+VEDGE uc:RegisterUseCase repo:UserRepository solid label=""
+VEDGE repo:UserRepository api:POST:/members solid label=""
+VEDGE api:POST:/members app:ApiClient dashed label="401・426"
+VPROBLEM 生成済みテストのファイルを決められません（Web: web/more/c0/register.branches.test.ts、web/more/c1/register.branches.test.ts、web/more/c2/register.branches.test.ts、web/more/c3/register.branches.test.ts、web/more/c4/register.branches.test.ts、web/more/c5/register.branches.test.ts、web/more/c6/register.branches.test.ts、web/more/c7/register.branches.test.ts）
+VWORK specs=2 hashed=<n> scanned=17 decoded=<n>
+VGENFILE ios state=found rel=ios/Tests/Generated/RegisterBranchesTest.swift candidates=ios/Tests/Generated/RegisterBranchesTest.swift
+VGENFILE android state=found rel=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt candidates=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt
+VGENFILE web state=ambiguous rel=- candidates=web/more/c0/register.branches.test.ts,web/more/c1/register.branches.test.ts,web/more/c2/register.branches.test.ts,web/more/c3/register.branches.test.ts,web/more/c4/register.branches.test.ts,web/more/c5/register.branches.test.ts,web/more/c6/register.branches.test.ts,web/more/c7/register.branches.test.ts

@@ -1,0 +1,108 @@
+{
+  "format": "jsonui-verify-record",
+  "version": 1,
+  "kind": "mutation",
+  "screen": "_app",
+  "platform": "ios",
+  "tool": {
+    "name": "jsonui-test",
+    "version": "0.0.0"
+  },
+  "run": {
+    "at": "2026-12-02T01:20:00Z",
+    "durationMs": 400000,
+    "command": [
+      "jsonui-test",
+      "verify",
+      "mutate",
+      "_app",
+      "--platform",
+      "ios"
+    ],
+    "exit": 0
+  },
+  "inputs": {
+    "hash": "",
+    "files": [
+      {
+        "path": "docs/screens/json/app_contracts.spec.json",
+        "role": "spec",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Sources/VerifyApp/ApiClient.swift",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Tests/Unit/ApiClientContractTests.swift",
+        "role": "unit-test",
+        "sha256": ""
+      }
+    ]
+  },
+  "complete": true,
+  "mutants": [
+    {
+      "id": "b36a9de7fef0ec8a9f4f60c490a99e567c10e5c1",
+      "path": "ios/Sources/VerifyApp/ApiClient.swift",
+      "line": 29,
+      "column": 13,
+      "endLine": 29,
+      "endColumn": 29,
+      "owner": {
+        "kind": "helper",
+        "name": "ApiClient"
+      },
+      "operator": "call_drop",
+      "before": "session.logout()",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "ApiClient",
+          "case": "unauthorized_logs_out"
+        }
+      ]
+    },
+    {
+      "id": "82f90f98c7d4208b04c2a9ffc9bc773879ac57c1",
+      "path": "ios/Sources/VerifyApp/ApiClient.swift",
+      "line": 32,
+      "column": 13,
+      "endLine": 32,
+      "endColumn": 40,
+      "owner": {
+        "kind": "helper",
+        "name": "ApiClient"
+      },
+      "operator": "call_drop",
+      "before": "session.showUpgradeNotice()",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "ApiClient",
+          "case": "upgrade_required_shows_notice"
+        }
+      ]
+    }
+  ],
+  "rows": [],
+  "unit": [
+    {
+      "target": "ApiClient",
+      "case": "unauthorized_logs_out",
+      "detected": "yes",
+      "killer": "b36a9de7fef0ec8a9f4f60c490a99e567c10e5c1",
+      "mutantsTried": 1
+    },
+    {
+      "target": "ApiClient",
+      "case": "upgrade_required_shows_notice",
+      "detected": "yes",
+      "killer": "82f90f98c7d4208b04c2a9ffc9bc773879ac57c1",
+      "mutantsTried": 1
+    }
+  ]
+}

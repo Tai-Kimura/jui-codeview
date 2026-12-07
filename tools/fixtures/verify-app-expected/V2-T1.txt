@@ -1,0 +1,25 @@
+# 03 11.2 T1: VBOARD, all — the board laid out at 1100 (11 5g: the placement of tools/board-layout)
+@block T1
+VDUMP board width=1100 colW=178 gap=44 boardW=1100 dense=0 truncated=0
+VDUMP part register.json col=0 rect=16,0 178x106 style=tests faded=1 mocked=0 tag=- marks=VVVVV
+VDUMP part onSubmit col=1 rect=238,0 178x106 style=tests faded=0 mocked=0 tag=changed marks=VVIVVVVX
+VDUMP part onEmailChanged col=1 rect=238,120 178x106 style=tests faded=1 mocked=0 tag=changed marks=VVVV
+VDUMP part onPasswordChanged col=1 rect=238,240 178x106 style=tests faded=1 mocked=0 tag=- marks=VVV
+VDUMP part RegisterUseCase col=2 rect=460,0 178x106 style=soft faded=0 mocked=0 tag=- marks=-
+VDUMP part EmailNormalizer col=2 rect=460,120 178x106 style=none faded=1 mocked=0 tag=new marks=-
+VDUMP part PasswordStrength col=2 rect=460,240 178x106 style=tests faded=1 mocked=0 tag=- marks=VVVV
+VDUMP part UserRepository col=3 rect=682,0 178x106 style=soft faded=0 mocked=0 tag=- marks=-
+VDUMP part POST /members col=4 rect=904,0 178x106 style=tests faded=0 mocked=1 tag=changed marks=VVVXV
+VDUMP part ApiClient col=5 rect=904,414 178x106 style=tests faded=1 mocked=0 tag=- marks=VV
+VDUMP band y=370 h=168 parts=1
+@count T1 10 VDUMP part …
+@count T1 9 VDUMP edge …
+@count T1 1 VDUMP edge register.json -> onSubmit solid pts=194,53 238,53
+@count T1 1 VDUMP edge register.json -> onEmailChanged solid pts=194,53 216,53 216,136 238,136
+@count T1 1 VDUMP edge register.json -> onPasswordChanged solid pts=194,53 216,53 216,256 238,256
+@count T1 1 VDUMP edge onSubmit -> RegisterUseCase dashed pts=416,53 460,53
+@count T1 1 VDUMP edge onEmailChanged -> EmailNormalizer dashed pts=416,173 460,173
+@count T1 1 VDUMP edge onPasswordChanged -> PasswordStrength dashed pts=416,293 460,293
+@count T1 1 VDUMP edge RegisterUseCase -> UserRepository solid pts=638,53 682,53
+@count T1 1 VDUMP edge UserRepository -> POST /members solid pts=860,53 904,53
+@count T1 1 VDUMP edge POST /members -> ApiClient dashed pts=1082,94 1088,94 1088,382 928,382 928,414

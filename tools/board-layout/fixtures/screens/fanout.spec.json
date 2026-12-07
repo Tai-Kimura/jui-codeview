@@ -1,0 +1,20 @@
+{
+  "type": "screen_spec",
+  "version": "1.0",
+  "metadata": { "name": "Fanout", "displayName": "一覧の取得", "description": "5 つの一覧をまとめて取得する画面", "layoutFile": "fanout" },
+  "structure": { "components": [], "layout": { "root": "fanout_root", "children": [] } },
+  "dataFlow": {
+    "viewModel": { "methods": [ { "name": "onLoad", "description": "5 つの一覧を取得する。" } ] },
+    "repositories": [ { "name": "FanoutRepository", "methods": [
+      { "name": "fetchAlpha", "endpoint": "GET /fanout/alpha" },
+      { "name": "fetchBeta", "endpoint": "GET /fanout/beta" },
+      { "name": "fetchGamma", "endpoint": "GET /fanout/gamma" },
+      { "name": "fetchDelta", "endpoint": "GET /fanout/delta" },
+      { "name": "fetchEpsilon", "endpoint": "GET /fanout/epsilon" } ] } ]
+  },
+  "branchContracts": {
+    "methods": {
+      "onLoad": { "branches": [ { "when": {"api.fetchAlpha": "default"}, "then": {"api.fetchAlpha": "called"} } ] }
+    }
+  }
+}

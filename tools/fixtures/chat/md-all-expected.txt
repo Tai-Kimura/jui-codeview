@@ -1,0 +1,67 @@
+# 12 8.2 T-MD-1 (J1): the lines of md-all.txt's reply bubble (CHAT md), written from J-spec 1.3 and 1.5 by hand.
+# Headings: Fonts.ui (12.5) + 4 / 2 / 1 / 0, bold. Inline code and a table's head row: Pal.chip; a fence: Pal.bg's block,
+# no language name. Lists: hanging, 16 pt a level. Quote: 12 pt in, Pal.comment. Table: Pal.chromeLine 1 px, 4 pt in,
+# :-- :-: --: kept. The rule: a 1 pt line, never "⸻". Links: Pal.type, .link only for http and https (Markdown's, <URL>
+# and one written in the text; not in code). An image: its alt as text. HTML: its characters.
+CHAT md head1 text="見出し 1" font=sys 16.5 bold fg=fg bg=-
+CHAT md head2 text="見出し 2" font=sys 14.5 bold fg=fg bg=-
+CHAT md head3 text="見出し 3" font=sys 13.5 bold fg=fg bg=-
+CHAT md head4 text="見出し 4" font=sys 12.5 bold fg=fg bg=-
+CHAT md para text="段落の文。" font=sys 12.5 regular fg=fg bg=-
+CHAT md bold text="太字" font=sys 12.5 bold fg=fg bg=-
+CHAT md para text="と" font=sys 12.5 regular fg=fg bg=-
+CHAT md italic text="斜体" font=sys 12.5 regular italic fg=fg bg=-
+CHAT md para text="と" font=sys 12.5 regular fg=fg bg=-
+CHAT md strike text="取り消し" font=sys 12.5 regular fg=fg bg=- strike=1
+CHAT md para text="と" font=sys 12.5 regular fg=fg bg=-
+CHAT md code text="code()" font=mono 11.5 regular fg=fg bg=chip
+CHAT md para text="。" font=sys 12.5 regular fg=fg bg=-
+CHAT md codeblock text="let a = 1\nlet b = \"長い行\"" font=mono 11.5 regular fg=fg bg=- block=bg
+CHAT md mark text="•\t" font=sys 12.5 regular fg=fg bg=- indent=0,16
+CHAT md item text="項目 A" font=sys 12.5 regular fg=fg bg=- indent=0,16
+CHAT md mark text="•\t" font=sys 12.5 regular fg=fg bg=- indent=16,32
+CHAT md item text="入れ子 B" font=sys 12.5 regular fg=fg bg=- indent=16,32
+CHAT md mark text="•\t" font=sys 12.5 regular fg=fg bg=- indent=0,16
+CHAT md item text="項目 C" font=sys 12.5 regular fg=fg bg=- indent=0,16
+CHAT md mark text="1.\t" font=sys 12.5 regular fg=fg bg=- indent=0,16
+CHAT md item text="一つ目" font=sys 12.5 regular fg=fg bg=- indent=0,16
+CHAT md mark text="2.\t" font=sys 12.5 regular fg=fg bg=- indent=0,16
+CHAT md item text="二つ目" font=sys 12.5 regular fg=fg bg=- indent=0,16
+CHAT md quote text="引用の文" font=sys 12.5 regular fg=comment bg=- indent=12,12
+CHAT md headcell text="名前" font=sys 12.5 bold fg=fg bg=- cell=0,0 align=l border=chromeLine pad=4
+CHAT md headcell text="中" font=sys 12.5 bold fg=fg bg=- cell=0,1 align=c border=chromeLine pad=4
+CHAT md headcell text="右" font=sys 12.5 bold fg=fg bg=- cell=0,2 align=r border=chromeLine pad=4
+CHAT md headcell text="種類" font=sys 12.5 bold fg=fg bg=- cell=0,3 align=l border=chromeLine pad=4
+CHAT md bold text="a" font=sys 12.5 bold fg=fg bg=- cell=1,0 align=l border=chromeLine pad=4
+CHAT md code text="b" font=mono 11.5 regular fg=fg bg=chip cell=1,1 align=c border=chromeLine pad=4
+CHAT md cell text="3" font=sys 12.5 regular fg=fg bg=- cell=1,2 align=r border=chromeLine pad=4
+CHAT md cell text="x" font=sys 12.5 regular fg=fg bg=- cell=1,3 align=l border=chromeLine pad=4
+CHAT md cell text="d" font=sys 12.5 regular fg=fg bg=- cell=2,0 align=l border=chromeLine pad=4
+CHAT md cell text="6" font=sys 12.5 regular fg=fg bg=- cell=2,2 align=r border=chromeLine pad=4
+CHAT md cell text="y" font=sys 12.5 regular fg=fg bg=- cell=2,3 align=l border=chromeLine pad=4
+CHAT md rule text=" " font=sys 4 regular fg=fg bg=- line=chromeLine width=1
+CHAT md link text="説明" font=sys 12.5 regular fg=type bg=- link="https://example.com/docs"
+CHAT md para text=" と " font=sys 12.5 regular fg=fg bg=-
+CHAT md link text="https://example.org/a" font=sys 12.5 regular fg=type bg=- link="https://example.org/a"
+CHAT md para text=" と " font=sys 12.5 regular fg=fg bg=-
+CHAT md link text="https://example.net/b" font=sys 12.5 regular fg=type bg=- link="https://example.net/b"
+CHAT md para text=" の文。" font=sys 12.5 regular fg=fg bg=-
+CHAT md link text="github.com" font=sys 12.5 regular fg=type bg=- link="https://evil.example/x"
+CHAT md para text=" と " font=sys 12.5 regular fg=fg bg=-
+CHAT md link text="https://a.example/x" font=sys 12.5 regular fg=type bg=- link="https://b.example/y"
+CHAT md para text=" と " font=sys 12.5 regular fg=fg bg=-
+CHAT md link text="example.com" font=sys 12.5 regular fg=type bg=- link="https://www.example.com/"
+CHAT md nolink text="スクリプト" font=sys 12.5 regular fg=fg bg=- url="javascript:void(0)" link=-
+CHAT md para text=" と " font=sys 12.5 regular fg=fg bg=-
+CHAT md nolink text="ファイル" font=sys 12.5 regular fg=fg bg=- url="file:///tmp/x.txt" link=-
+CHAT md para text=" と " font=sys 12.5 regular fg=fg bg=-
+CHAT md code text="https://example.com/in-code" font=mono 11.5 regular fg=fg bg=chip
+CHAT md image text="[画像: 図の説明]" font=sys 12.5 regular fg=comment bg=-
+CHAT md para text=" と " font=sys 12.5 regular fg=fg bg=-
+CHAT md image text="[画像]" font=sys 12.5 regular fg=comment bg=-
+CHAT md html text="<b>" font=sys 12.5 regular fg=fg bg=-
+CHAT md para text="タグ" font=sys 12.5 regular fg=fg bg=-
+CHAT md html text="</b>" font=sys 12.5 regular fg=fg bg=-
+CHAT md para text=" の文" font=sys 12.5 regular fg=fg bg=-
+CHAT md table rows=3 cols=4 cells=12 align=l,c,r,l head=bold
+CHAT md end rule-glyph=0 links=6

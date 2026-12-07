@@ -1,0 +1,7 @@
+# 09 V2-41 b (I5, 03 15.6): VSLOTS again on a's state folder: slots.json read back (1 and 10), the number 0 chooses 10
+SLOTS keymap=fps
+SLOTS start: read=ok locked=0 slots=1:22222222,10:11111111 now=- prev=- beeps=0 status=''
+SLOTS choose 10 session=11111111 project=repo/ viz=0 state=-
+SLOTS offline session=11111111 row="会員登録の修正 — viz とつながっていない"
+SLOTS note warn=1 text="viz につながりません。"
+SLOTS b-press: read=ok locked=0 slots=1:22222222,10:11111111 now=10 prev=- beeps=0 status='viz につながりません。'

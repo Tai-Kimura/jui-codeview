@@ -1,0 +1,10 @@
+VSTALE screen=register stale=1
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=31 verified=11 ineffective=1 excluded=2 unspecified=0 unmeasured=17 broken=0
+VPLAT web run=stale hash=<hash7.register.web> changed=1 api=fresh mutation=stale complete=1 tests=found passed=0 failed=0 total=0
+VPART uc:RegisterUseCase col=2 kind=useCase verify=unmeasured rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="RegisterUseCase" label="登録処理"
+VPART helper:EmailNormalizer col=2 kind=helper verify=none rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=0 tag=- name="EmailNormalizer" label=""
+VPART api:POST:/members col=4 kind=api verify=tests.response rows=5 v=4 i=0 x=1 s=0 u=0 b=0 declared=1 tag=- name="POST /members" label="会員作成 API"
+VROW vm:onSubmit b1 kind=branch state=unmeasured items=oo?? ios=oooo:verified android=oooo:verified web=oo??:unmeasured tag=- why="Web: 入力ファイルのハッシュが記録と違う"
+VROW vm:onSubmit b3 kind=branch state=ineffective items=oox? ios=ooxo:ineffective android=ooxo:ineffective web=oo??:unmeasured tag=- why="iOS: バグを入れてもテストが失敗しない / Android: バグを入れてもテストが失敗しない"
+VROW api:POST:/members r:201 kind=response state=verified items=---- tag=- why="対応する分岐あり"
+VWORK specs=2 hashed=1 scanned=0 decoded=0

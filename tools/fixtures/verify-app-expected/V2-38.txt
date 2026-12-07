@@ -1,0 +1,578 @@
+# 09 V2-38 (I 3.5, 3.6; 03 15.5): the scenario VHOLD's blocks VHOLD-pure and VHOLD-window, line for line. The key input's pure part (KeyInput) with
+# events made in the scenario and a clock of its own; the four reserved actions held taken as real with their planned
+# keys (fps: t T mouse4 chat.talk, tab session.board, opt board.freeLook, V chat.wheel). "VHOLD <time> <event>" (" taken":
+# the key input took it), then what it decided; "timer" lines are the deadlines the window's timer fires at.
+# 1 press and release. I9b: fps's mouse3 is chat.addPlace's (a tap on the press, as mouse5's history.back)
+VHOLD scene press
+VHOLD 0.000 t down taken
+HOLD down chat.talk
+VHOLD 0.500 t up taken
+HOLD up chat.talk
+VHOLD 1.000 ⇧T down taken
+HOLD down chat.talk
+VHOLD 1.400 ⇧T up taken
+HOLD up chat.talk
+VHOLD 2.000 V down taken
+HOLD down chat.wheel
+VHOLD 2.300 V up taken
+HOLD up chat.wheel
+VHOLD 3.000 mouse4 down taken
+HOLD down chat.talk
+VHOLD 3.600 mouse4 up taken
+HOLD up chat.talk
+VHOLD 4.000 mouse5 down
+TAP history.back
+VHOLD 4.100 mouse5 up
+VHOLD 5.000 mouse3 down
+TAP chat.addPlace
+VHOLD 5.100 mouse3 up
+VHOLD 6.000 mouse6 down
+VHOLD 6.100 mouse6 up
+VHOLD 7.000 t down taken
+HOLD down chat.talk
+VHOLD 7.500 t repeat taken
+VHOLD 7.600 t up taken
+HOLD up chat.talk
+# 2 the release that does not come: resign, deactivate, sleep; the two that send are cancelled, the others end as let
+# go; ⌥ alone still waiting is cancelled; Tab still waiting does nothing; a release after it is not taken
+VHOLD scene away
+VHOLD 0.000 t down taken
+HOLD down chat.talk
+VHOLD 0.400 away resign
+HOLD cancel chat.talk reason=resign
+VHOLD 0.600 t up
+VHOLD 1.000 V down taken
+HOLD down chat.wheel
+VHOLD 1.300 away deactivate
+HOLD cancel chat.wheel reason=deactivate
+VHOLD 2.000 mouse4 down taken
+HOLD down chat.talk
+VHOLD 2.500 away sleep
+HOLD cancel chat.talk reason=sleep
+VHOLD 2.600 mouse4 up
+VHOLD 3.000 tab down taken
+VHOLD 3.250 timer LONG session.board
+VHOLD 3.500 away sleep
+HOLD up session.board
+VHOLD 3.600 tab up
+VHOLD 4.000 opt down
+VHOLD 4.200 timer HOLD down board.freeLook
+VHOLD 4.500 away resign
+HOLD up board.freeLook
+VHOLD 4.600 opt up
+VHOLD 5.000 opt down
+VHOLD 5.100 away deactivate
+HOLD cancel board.freeLook reason=deactivate
+VHOLD 5.200 opt up
+VHOLD 7.000 tab down taken
+VHOLD 7.100 away resign
+VHOLD 8.100 tab up
+# 3 ⇧ added while t is held: the release comes as T, the same key
+VHOLD scene shift
+VHOLD 0.000 t down taken
+HOLD down chat.talk
+VHOLD 0.200 shift down
+VHOLD 0.500 T up taken
+HOLD up chat.talk
+VHOLD 0.600 shift up
+# 4 the Tab pair: short focus.next, held 0.25 s session.board, ⇧Tab at once, another key or a button ends the wait as
+# the short press, the OS's repeat taken, nothing in a list
+VHOLD scene pair
+VHOLD 0.000 tab down taken
+VHOLD 0.100 tab up taken
+TAP focus.next
+VHOLD 1.000 tab down taken
+VHOLD 1.250 timer LONG session.board
+VHOLD 1.500 tab repeat taken
+VHOLD 1.600 tab up taken
+HOLD up session.board
+VHOLD 2.000 ⇧tab down
+TAP focus.prev
+VHOLD 2.500 ⇧tab up
+VHOLD 3.000 tab down taken
+VHOLD 3.100 j down
+TAP focus.next
+TAP cursor.down
+VHOLD 3.150 j up
+VHOLD 3.200 tab up
+VHOLD 5.000 tab down taken
+VHOLD 5.100 mouse5 down
+TAP focus.next
+TAP history.back
+VHOLD 5.150 mouse5 up
+VHOLD 5.200 tab up
+VHOLD 7.000 tab down (list)
+VHOLD 7.500 tab up
+# 5 ⌥ alone
+VHOLD scene modifiers
+VHOLD 0.000 opt down
+VHOLD 0.200 timer HOLD down board.freeLook
+VHOLD 0.400 opt up
+HOLD up board.freeLook
+VHOLD 1.000 opt down
+VHOLD 1.100 ⌥E down
+HOLD cancel board.freeLook reason=otherKey
+TAP editor.open
+VHOLD 1.150 ⌥E up
+VHOLD 1.200 opt up
+VHOLD 2.000 opt down
+VHOLD 2.050 mouse5 down
+HOLD cancel board.freeLook reason=otherKey
+VHOLD 2.100 mouse5 up
+VHOLD 2.150 opt up
+VHOLD 3.000 opt down
+VHOLD 3.100 opt up
+VHOLD 4.000 opt down
+VHOLD 4.100 shift down
+HOLD cancel board.freeLook reason=otherKey
+VHOLD 5.000 shift up
+VHOLD 5.500 opt up
+VHOLD 6.000 opt down (list)
+VHOLD 6.500 opt up
+VHOLD 7.000 opt down
+VHOLD 7.200 timer HOLD down board.freeLook
+VHOLD 7.400 shift down
+VHOLD 7.500 opt up
+HOLD up board.freeLook
+VHOLD 7.600 shift up
+# 6 fps's own repeat: 0.2 s, 20 a second, 40 a second from 1 s after the press; it stops on the release, another key,
+# going away, another context (a list, the focus moving; another page's kind under the same focus goes on); the OS's
+# repeat taken (after going away too: fps never does a move on it); g and a button do not repeat; it runs while t is
+# held
+VHOLD scene repeat
+VHOLD 0.000 s down
+TAP cursor.down
+VHOLD 0.200 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 0.250 timer REPEAT cursor.down n=2 at=0.250
+VHOLD 0.300 timer REPEAT cursor.down n=3 at=0.300
+VHOLD 0.350 timer REPEAT cursor.down n=4 at=0.350
+VHOLD 0.400 timer REPEAT cursor.down n=5 at=0.400
+VHOLD 0.450 timer REPEAT cursor.down n=6 at=0.450
+VHOLD 0.500 timer REPEAT cursor.down n=7 at=0.500
+VHOLD 0.500 s repeat taken
+VHOLD 0.550 timer REPEAT cursor.down n=8 at=0.550
+VHOLD 0.600 timer REPEAT cursor.down n=9 at=0.600
+VHOLD 0.650 timer REPEAT cursor.down n=10 at=0.650
+VHOLD 0.700 timer REPEAT cursor.down n=11 at=0.700
+VHOLD 0.750 timer REPEAT cursor.down n=12 at=0.750
+VHOLD 0.800 timer REPEAT cursor.down n=13 at=0.800
+VHOLD 0.850 timer REPEAT cursor.down n=14 at=0.850
+VHOLD 0.900 timer REPEAT cursor.down n=15 at=0.900
+VHOLD 0.950 timer REPEAT cursor.down n=16 at=0.950
+VHOLD 1.000 timer REPEAT cursor.down n=17 at=1.000
+VHOLD 1.025 timer REPEAT cursor.down n=18 at=1.025
+VHOLD 1.050 timer REPEAT cursor.down n=19 at=1.050
+VHOLD 1.075 timer REPEAT cursor.down n=20 at=1.075
+VHOLD 1.100 timer REPEAT cursor.down n=21 at=1.100
+VHOLD 1.110 s up
+VHOLD 3.000 d down
+TAP cursor.right
+VHOLD 3.200 timer REPEAT cursor.right n=1 at=0.200
+VHOLD 3.250 timer REPEAT cursor.right n=2 at=0.250
+VHOLD 3.300 timer REPEAT cursor.right n=3 at=0.300
+VHOLD 3.300 s down
+TAP cursor.down
+VHOLD 3.350 d up
+VHOLD 3.500 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 3.550 timer REPEAT cursor.down n=2 at=0.250
+VHOLD 3.600 s up
+VHOLD 5.000 s down
+TAP cursor.down
+VHOLD 5.200 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 5.250 timer REPEAT cursor.down n=2 at=0.250
+VHOLD 5.300 away resign
+VHOLD 6.500 s repeat taken
+VHOLD 6.600 s up
+VHOLD 7.000 s down
+TAP cursor.down
+VHOLD 7.200 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 7.200 a list opens
+VHOLD 8.000 s up
+VHOLD 8.500 s down
+TAP cursor.down
+VHOLD 8.700 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 8.700 another page
+VHOLD 8.750 timer REPEAT cursor.down n=2 at=0.250
+VHOLD 8.800 timer REPEAT cursor.down n=3 at=0.300
+VHOLD 8.800 s up
+VHOLD 9.000 g down
+TAP board.toggle
+VHOLD 10.000 g up
+VHOLD 11.000 mouse5 down
+TAP history.back
+VHOLD 12.000 mouse5 up
+VHOLD 13.000 t down taken
+HOLD down chat.talk
+VHOLD 13.100 s down
+TAP cursor.down
+VHOLD 13.300 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 13.350 timer REPEAT cursor.down n=2 at=0.250
+VHOLD 13.400 s up
+VHOLD 13.500 t up taken
+HOLD up chat.talk
+VHOLD 14.000 s down
+TAP cursor.down
+VHOLD 14.200 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 14.200 the focus moves to the code
+VHOLD 14.300 s up
+# keys.json's repeat: delay 0.5, rate 4, fastRate 8, fastAfter 1
+VHOLD scene repeat-speed
+VHOLD 0.000 s down
+TAP cursor.down
+VHOLD 0.500 timer REPEAT cursor.down n=1 at=0.500
+VHOLD 0.750 timer REPEAT cursor.down n=2 at=0.750
+VHOLD 1.000 timer REPEAT cursor.down n=3 at=1.000
+VHOLD 1.125 timer REPEAT cursor.down n=4 at=1.125
+VHOLD 1.250 timer REPEAT cursor.down n=5 at=1.250
+VHOLD 1.300 s up
+# classic: the OS's repeat of a move is done, of the others taken; no repeat of its own
+VHOLD scene repeat-classic
+VHOLD 0.000 j down
+TAP cursor.down
+VHOLD 0.500 j repeat
+TAP cursor.down
+VHOLD 2.000 j up
+VHOLD 3.000 x repeat taken
+# 7 a window up: a button does nothing; nothing held begins; a release still ends what was held
+VHOLD scene window
+VHOLD 0.000 mouse5 down (list) taken
+VHOLD 0.100 mouse5 up
+VHOLD 1.000 mouse4 down (dialog) taken
+VHOLD 1.100 mouse4 up
+VHOLD 2.000 t down (list)
+VHOLD 2.100 t up
+VHOLD 3.000 mouse4 down taken
+HOLD down chat.talk
+VHOLD 3.100 a list opens
+VHOLD 3.500 mouse4 up (list) taken
+HOLD up chat.talk
+VHOLD 4.000 t down taken
+HOLD down chat.talk
+VHOLD 4.500 t up (dialog) taken
+HOLD up chat.talk
+# a pair or ⌥ waiting when a list opens does not begin (I2b): nothing at its time, nothing on its release
+VHOLD 5.000 tab down taken
+VHOLD 5.100 a list opens
+VHOLD 5.500 tab up (list)
+VHOLD 6.000 opt down
+VHOLD 6.100 a list opens
+VHOLD 6.500 opt up (list)
+# 8 busy: a press waits (BUSY, a beep), ⌥ alone does not begin, a release is seen. I2b: a press while busy stops the
+# repeat (no REPEAT after 2.220) and ends a pair waiting as its short press (TAP focus.next before BUSY); the repeat's
+# turn while busy stops it (none after 3.200); a pair or ⌥ waiting does not begin while busy
+VHOLD scene busy
+VHOLD 0.000 t down taken
+HOLD down chat.talk
+VHOLD 0.100 s down (busy) taken
+BUSY
+VHOLD 0.200 mouse5 down (busy) taken
+BUSY
+VHOLD 0.300 t up (busy) taken
+HOLD up chat.talk
+VHOLD 1.000 opt down (busy)
+VHOLD 1.500 opt up (busy)
+VHOLD 2.000 s down
+TAP cursor.down
+VHOLD 2.200 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 2.220 d down (busy) taken
+BUSY
+VHOLD 2.400 d up
+VHOLD 2.400 s up
+VHOLD 3.000 s down
+TAP cursor.down
+VHOLD 3.200 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 3.200 busy
+VHOLD 3.400 s up
+VHOLD 4.000 tab down taken
+VHOLD 4.100 s down (busy) taken
+TAP focus.next
+BUSY
+VHOLD 4.150 s up
+VHOLD 4.200 tab up
+VHOLD 5.000 tab down taken
+VHOLD 5.100 busy
+VHOLD 5.500 tab up
+VHOLD 6.000 opt down
+VHOLD 6.100 busy
+VHOLD 6.500 opt up
+# a button that is no key in the map (classic has none): not taken in a list, no BUSY while busy (I2c)
+VHOLD scene buttons-classic
+VHOLD 0.000 mouse4 down (list)
+VHOLD 0.100 mouse4 up
+VHOLD 1.000 mouse5 down (busy)
+VHOLD 1.100 mouse5 up
+VHOLD 2.000 mouse3 down
+VHOLD 2.100 mouse3 up
+# the chat panel's input (I2e): fps does not repeat there itself (no timer up to 1 s); the OS's repeat of ⇧Return is
+# chat.newline once each, of Return (chat.sendLeave in fps since I5; chat.send before) taken with nothing done
+VHOLD scene chat
+VHOLD 0.000 ⇧return down
+TAP chat.newline
+VHOLD 0.500 ⇧return repeat
+TAP chat.newline
+VHOLD 1.100 ⇧return up
+VHOLD 2.000 return down
+TAP chat.sendLeave
+VHOLD 2.500 return repeat taken
+VHOLD 2.600 return up
+# 9 ⌘ pressed while a key is held (I2b): the key's release does not come, so what the key began ends at ⌘: t's
+# chat.talk is cancelled (it sends), Tab's session.board ends (HOLD up), Tab's pair waiting is dropped (nothing at
+# 2.250), s's repeat stops (none after 3.200); the mouse's button 4 and ⌥ go on to their releases. A move pressed
+# with ⌘ (cmd+g, find.next) is not repeated by fps (no REPEAT in the second after it): the OS's repeat does it, once each
+VHOLD scene cmd
+VHOLD 0.000 t down taken
+HOLD down chat.talk
+VHOLD 0.200 cmd down
+HOLD cancel chat.talk reason=otherKey
+VHOLD 0.300 t up (not delivered)
+VHOLD 0.400 cmd up
+VHOLD 1.000 tab down taken
+VHOLD 1.250 timer LONG session.board
+VHOLD 1.400 cmd down
+HOLD up session.board
+VHOLD 1.500 tab up (not delivered)
+VHOLD 1.600 cmd up
+VHOLD 2.000 tab down taken
+VHOLD 2.100 cmd down
+VHOLD 2.600 cmd up
+VHOLD 3.000 s down
+TAP cursor.down
+VHOLD 3.200 timer REPEAT cursor.down n=1 at=0.200
+VHOLD 3.220 cmd down
+VHOLD 3.500 cmd up
+VHOLD 4.000 mouse4 down taken
+HOLD down chat.talk
+VHOLD 4.100 cmd down
+VHOLD 4.200 mouse4 up taken
+HOLD up chat.talk
+VHOLD 4.300 cmd up
+VHOLD 5.000 opt down
+VHOLD 5.200 timer HOLD down board.freeLook
+VHOLD 5.400 cmd down
+VHOLD 5.500 cmd up
+VHOLD 5.600 opt up
+HOLD up board.freeLook
+VHOLD 6.000 cmd down
+VHOLD 6.100 cmd+g down
+TAP find.next
+VHOLD 7.100 cmd+g repeat
+TAP find.next
+VHOLD 7.150 cmd+g repeat
+TAP find.next
+VHOLD 7.200 g up (not delivered)
+VHOLD 7.300 cmd up
+# later-a (I6b): keys.json の組を Tab 以外に（session.board を q に。q は session.previous）
+VHOLD scene pair-q
+VHOLD 0.000 q down taken
+VHOLD 0.100 q up taken
+TAP session.previous
+VHOLD 1.000 q down taken
+VHOLD 1.250 timer LONG session.board
+VHOLD 1.500 q up taken
+HOLD up session.board
+VHOLD 2.000 q down taken
+VHOLD 2.100 j down
+TAP session.previous
+TAP cursor.down
+VHOLD 2.150 j up
+VHOLD 2.200 q up
+VHOLD 3.000 tab down
+TAP focus.next
+VHOLD 3.100 tab up
+VHOLD end
+# VHOLD-window (03 15.5, I2b): the window's entry and the connecting part, with the scenario's clock; the events go
+# through the window (sendEvent, nothing posted), "timer" is the window's timer turned at the clock's time ("VHOLD timer"
+# says whether it is set and for when), going away is the notifications posted in this process
+# 1 the board's PageDown: the canvas's keyDown, through the same key input, repeated by fps
+VHOLD scene canvas
+VHOLD canvas focused
+VHOLD 0.000 pagedown down
+TAP canvas.pageDown
+VHOLD timer armed at=0.200
+VHOLD last 最後に受けた入力: PageDown → canvas.pageDown
+VHOLD 0.200 timer
+REPEAT canvas.pageDown n=1 at=0.200
+VHOLD timer armed at=0.250
+VHOLD 0.300 pagedown up
+VHOLD timer none
+# I2c: busy stops the canvas's repeat at its turn; ⌥ waiting while the canvas repeats begins at its time (the page's
+# context), the canvas going on; I2d: each turn's lines are done in their own context ("VHOLD done in": the repeat in
+# the canvas's, ⌥ in the page's)
+VHOLD 0.400 pagedown down
+TAP canvas.pageDown
+VHOLD 0.600 timer
+REPEAT canvas.pageDown n=1 at=0.200
+VHOLD 0.610 busy
+VHOLD 0.650 timer
+VHOLD timer none
+VHOLD 0.700 pagedown up
+VHOLD 0.750 pagedown down
+TAP canvas.pageDown
+VHOLD 0.760 opt down
+VHOLD 0.950 timer
+REPEAT canvas.pageDown n=1 at=0.200
+VHOLD done in canvas
+VHOLD timer armed at=0.960
+VHOLD 0.960 timer
+HOLD down board.freeLook
+VHOLD done in page.code.board
+VHOLD 0.970 opt up
+HOLD up board.freeLook
+VHOLD 0.980 pagedown up
+# 2 held through the window (t, the mouse's button 4, Tab at its timer); short Tab and the mouse's button 5 done (two
+# of VERIFY.tabFiles opened one after the other: back to the first). I6: Tab's LONG opens the session list (03 15.8),
+# its release closes it
+VHOLD scene press
+VHOLD 1.000 t down
+HOLD down chat.talk
+VHOLD timer none
+VHOLD 1.500 t up
+HOLD up chat.talk
+VHOLD 2.000 mouse4 down
+HOLD down chat.talk
+VHOLD 2.500 mouse4 up
+HOLD up chat.talk
+VHOLD 3.000 tab down
+VHOLD timer armed at=3.250
+VHOLD 3.250 timer
+LONG session.board
+VHOLD sessions up
+VHOLD 3.400 tab up
+HOLD up session.board
+VHOLD sessions closed
+VHOLD 4.000 tab down
+VHOLD 4.100 tab up
+TAP focus.next
+VHOLD focus=code
+VHOLD timer none
+VHOLD doc=RegisterViewModel.kt view=file
+VHOLD 5.000 mouse5 down
+TAP history.back
+VHOLD 5.100 mouse5 up
+VHOLD doc=RegisterViewModel.swift view=file
+# I2c: not in front, the button 5's press is handed on (no history.back); button 4's release ends its hold
+VHOLD 5.200 mouse4 down
+HOLD down chat.talk
+VHOLD front=no
+VHOLD 5.300 mouse4 up
+HOLD up chat.talk
+VHOLD 5.400 mouse5 down
+VHOLD 5.500 mouse5 up
+VHOLD doc=RegisterViewModel.swift view=file
+VHOLD front=yes
+# 3 the releases that do not come: the window's resign, the app's, the Mac's sleep
+VHOLD scene away
+VHOLD 6.000 t down
+HOLD down chat.talk
+VHOLD 6.400 away resign
+HOLD cancel chat.talk reason=resign
+VHOLD 6.600 t up
+VHOLD 7.000 V down
+HOLD down chat.wheel
+VHOLD 7.300 away deactivate
+HOLD cancel chat.wheel reason=deactivate
+VHOLD 7.400 V up
+VHOLD 8.000 mouse4 down
+HOLD down chat.talk
+VHOLD 8.500 away sleep
+HOLD cancel chat.talk reason=sleep
+VHOLD 8.600 mouse4 up
+# I2c: a menu opening ends what is held (it takes the releases; the window stays key): t's chat.talk cancelled, s's
+# repeat stopped (no timer); a repeat whose key is no longer down (no keyUp came) stops at its next turn
+VHOLD 9.000 t down
+HOLD down chat.talk
+VHOLD 9.100 s down
+TAP cursor.down
+VHOLD 9.300 timer
+REPEAT cursor.down n=1 at=0.200
+VHOLD 9.350 away menu
+HOLD cancel chat.talk reason=menu
+VHOLD timer none
+VHOLD 9.400 t and s let go in the menu
+VHOLD 9.500 s down
+TAP cursor.down
+VHOLD 9.700 timer
+REPEAT cursor.down n=1 at=0.200
+VHOLD 9.710 s let go, no keyUp
+VHOLD 9.750 timer
+VHOLD timer none
+# 4 fps's repeat at the timer, done in the list (its row moves); the release and a list opening stop it
+VHOLD scene repeat
+VHOLD 10.000 s down
+TAP cursor.down
+VHOLD timer armed at=10.200
+VHOLD 10.200 timer
+REPEAT cursor.down n=1 at=0.200
+VHOLD timer armed at=10.250
+VHOLD 10.250 timer
+REPEAT cursor.down n=2 at=0.250
+VHOLD 10.300 s up
+VHOLD timer none
+VHOLD moved=yes
+VHOLD 11.000 s down
+TAP cursor.down
+VHOLD 11.200 timer
+REPEAT cursor.down n=1 at=0.200
+VHOLD 11.210 a list opens
+VHOLD 11.250 timer
+VHOLD timer none
+VHOLD 11.400 s up
+# 5 the help's last line (fps's defaults): none yet; buttons under the help (they do nothing there) and a key, as
+# the page takes them; keys with no character by name (F1, ⌦, 英数) or number (Help: キー番号 114; I2c); the Esc that
+# closed it; the ? that opened it is not counted (nor when the help, closed by a click, is opened again). The button 4
+# is chat.talk's in fps's defaults since I7 (03 15.10), so the page takes it as chat.talk
+VHOLD scene last
+VHOLD 20.000 ? down
+TAP app.help
+VHOLD help 最後に受けた入力: まだありません
+VHOLD 21.000 mouse4 down
+VHOLD help 最後に受けた入力: マウスのボタン 4 → chat.talk
+VHOLD 21.100 mouse4 up
+VHOLD 22.000 mouse5 down
+VHOLD help 最後に受けた入力: マウスのボタン 5 → history.back
+VHOLD 22.100 mouse5 up
+VHOLD doc same=true
+VHOLD 23.000 j down
+TAP overlay.down
+VHOLD help 最後に受けた入力: j → cursor.down
+VHOLD 23.200 F1 down
+VHOLD help 最後に受けた入力: F1 → なし
+VHOLD 23.300 ⌦ down
+VHOLD help 最後に受けた入力: ⌦ → なし
+VHOLD 23.400 英数 down
+VHOLD help 最後に受けた入力: 英数 → なし
+VHOLD 23.500 help key down
+VHOLD help 最後に受けた入力: キー番号 114 → なし
+VHOLD 24.000 esc down
+TAP overlay.close
+VHOLD help closed
+VHOLD 25.000 ? down
+TAP app.help
+VHOLD help 最後に受けた入力: Esc → なし
+VHOLD help closed by a click
+VHOLD 26.000 ? down
+TAP app.help
+VHOLD help 最後に受けた入力: Esc → なし
+# 6 I2c: the wheel's press begun off the tab strip (chat.talk on mouse3 here, chat.addPlace's mouse3 taken off: I9b)
+# and let go over it ends at the key input
+VHOLD scene strip
+VHOLD 30.000 mouse3 down (off the strip)
+HOLD down chat.talk
+VHOLD strip at the release=yes
+VHOLD 30.100 mouse3 up (over the strip)
+HOLD up chat.talk
+# 7 I2c: a field with a text being composed (marked text, put there directly) keeps ↓ and Return: no TAP. I2d: t
+# pressed on the page, then the list with a field opened and a text composed there: t's release still ends chat.talk
+VHOLD scene marked
+VHOLD 31.000 t down
+HOLD down chat.talk
+VHOLD marked=yes
+VHOLD 31.050 t up (marked)
+HOLD up chat.talk
+VHOLD marked=yes
+VHOLD 31.100 down (marked)
+VHOLD 31.150 down up
+VHOLD marked=yes
+VHOLD 31.200 return (marked)
+VHOLD 31.250 return up
+VHOLD window end

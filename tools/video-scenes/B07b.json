@@ -1,0 +1,15 @@
+{
+ "name": "B07b",
+ "launch": "B",
+ "case": "none",
+ "appearance": "light",
+ "end": 1.0,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "settle"},
+  {"t": 1.2, "do": "click", "x": 1100, "y": 880},
+  {"t": 1.4, "do": "settle"},
+  {"t": 1.5, "do": "move", "x": 1500, "y": 900}
+ ],
+ "steps": []
+}

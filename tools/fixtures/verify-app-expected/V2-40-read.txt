@@ -1,0 +1,9 @@
+# 09 V2-40 read (I4, I4b): a path outside the repository, a review in an app's slot and a project that is not an object are dropped;
+# the repository's page, a file git does not track, is read but does not open (a beep, the welcome page); the worktree's page opens
+PLACES enter project=repo/ gone=local-note.txt
+PLACES read=ok keymap=fps projects=repo/,wt-places/,second/
+PLACES r0: project=repo/ head='repo/ ▾  repo  J' page=はじめに tab=0 tabs=0 app=repo beeps=1 enters=1 mode=tree navApp=-
+PLACES enter project=wt-places/ page=file
+PLACES r1: project=wt-places/ head='wt-places/ ▾  J' page=web/src/helpers/EmailNormalizer.ts:7 tab=1 tabs=1 app=wt-places beeps=1 enters=2 mode=tree navApp=-
+PLACES enter project=repo/ page=none
+PLACES r2: project=repo/ head='repo/ ▾  repo  J' page=はじめに tab=0 tabs=1 app=repo beeps=1 enters=3 mode=tree navApp=-

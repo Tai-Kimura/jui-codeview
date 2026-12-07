@@ -1,0 +1,645 @@
+{
+  "format": "jsonui-verify-record",
+  "version": 1,
+  "kind": "mutation",
+  "screen": "register",
+  "platform": "ios",
+  "tool": {
+    "name": "jsonui-test",
+    "version": "0.0.0"
+  },
+  "run": {
+    "at": "2026-12-02T01:20:00Z",
+    "durationMs": 1200000,
+    "command": [
+      "jsonui-test",
+      "verify",
+      "mutate",
+      "register",
+      "--platform",
+      "ios"
+    ],
+    "exit": 0
+  },
+  "inputs": {
+    "hash": "",
+    "files": [
+      {
+        "path": "docs/screens/json/register.spec.json",
+        "role": "spec",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Sources/VerifyApp/ApiClient.swift",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Sources/VerifyApp/EmailNormalizer.swift",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Sources/VerifyApp/PasswordStrength.swift",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Sources/VerifyApp/RegisterUseCase.swift",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Sources/VerifyApp/UserRepository.swift",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Tests/Generated/JsonuiBranchRuntime.swift",
+        "role": "runtime",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Tests/Generated/RegisterBranchHarness.swift",
+        "role": "harness",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Tests/Generated/RegisterBranchesTest.swift",
+        "role": "generated-test",
+        "sha256": ""
+      },
+      {
+        "path": "ios/Tests/Unit/PasswordStrengthContractTests.swift",
+        "role": "unit-test",
+        "sha256": ""
+      },
+      {
+        "path": "tests/mocks/generated/members/createUser.mock.json",
+        "role": "mock",
+        "sha256": ""
+      },
+      {
+        "path": "tests/mocks/generated/sessions/postLogout.mock.json",
+        "role": "mock",
+        "sha256": ""
+      }
+    ]
+  },
+  "complete": true,
+  "mutants": [
+    {
+      "id": "ad0dc39f959882fb02be14c25a0a50e2c79a42be",
+      "path": "ios/Sources/VerifyApp/PasswordStrength.swift",
+      "line": 5,
+      "column": 12,
+      "endLine": 5,
+      "endColumn": 23,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "guard_off",
+      "before": "value == \"\"",
+      "after": "false",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "empty_is_none"
+        }
+      ]
+    },
+    {
+      "id": "1938065fbc96278c9d8d0c1a595f133b665d9f93",
+      "path": "ios/Sources/VerifyApp/PasswordStrength.swift",
+      "line": 8,
+      "column": 12,
+      "endLine": 8,
+      "endColumn": 33,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "cond_negate",
+      "before": "hasDigit && hasSymbol",
+      "after": "!(hasDigit && hasSymbol)",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "alnum_symbol_is_strong"
+        }
+      ]
+    },
+    {
+      "id": "bda611ac7547a5da6e1cf1e0ab239bdadc89cd65",
+      "path": "ios/Sources/VerifyApp/PasswordStrength.swift",
+      "line": 8,
+      "column": 12,
+      "endLine": 8,
+      "endColumn": 33,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "logic_swap",
+      "before": "hasDigit && hasSymbol",
+      "after": "hasDigit || hasSymbol",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "alnum_is_medium"
+        }
+      ]
+    },
+    {
+      "id": "9b86c5670b08df0c03bdf666d45be86dddc79441",
+      "path": "ios/Sources/VerifyApp/PasswordStrength.swift",
+      "line": 9,
+      "column": 12,
+      "endLine": 9,
+      "endColumn": 20,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "cond_negate",
+      "before": "hasDigit",
+      "after": "!(hasDigit)",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "letters_only_is_weak"
+        }
+      ]
+    },
+    {
+      "id": "bfbc97d3e49df2514d93c5534661d0ccae841138",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 45,
+      "column": 12,
+      "endLine": 45,
+      "endColumn": 28,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "rel_swap",
+      "before": "data.email == \"\"",
+      "after": "data.email != \"\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "8e09bd3ab874462dcf6341cc8ab7a87b4558ed91",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 49,
+      "column": 12,
+      "endLine": 49,
+      "endColumn": 43,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "rel_swap",
+      "before": "data.passwordStrength == \"weak\"",
+      "after": "data.passwordStrength != \"weak\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "ed60ccb4a53763c176a3ba943343a0e19f108232",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 53,
+      "column": 12,
+      "endLine": 53,
+      "endColumn": 29,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "guard_off",
+      "before": "data.isSubmitting",
+      "after": "false",
+      "status": "survived",
+      "killedBy": []
+    },
+    {
+      "id": "beb82144b711dfeec080a4808c6bdf8d98edf635",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 58,
+      "column": 17,
+      "endLine": 58,
+      "endColumn": 37,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "call_drop",
+      "before": "navigate(\"complete\")",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 4,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "420fe4c5567e62a04918369d6695df92908ef92a",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 62,
+      "column": 30,
+      "endLine": 62,
+      "endColumn": 33,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "409",
+      "after": "410",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 5,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "522b73e0dce6db12c8f9ca5e6ddbbcd0daa21b5f",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 66,
+      "column": 50,
+      "endLine": 66,
+      "endColumn": 59,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "\"visible\"",
+      "after": "\"gone\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 6,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "21066831d659abc6d81b92984ea38d00a35be8d2",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 69,
+      "column": 44,
+      "endLine": 69,
+      "endColumn": 53,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "\"visible\"",
+      "after": "\"gone\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 7,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "a6ea25546ae24908868ebfcc678442c1259c8672",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 77,
+      "column": 9,
+      "endLine": 77,
+      "endColumn": 27,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "field_drop",
+      "before": "data.email = email",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 4,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "f79f0d2e2683c57bab4aa07dcd2e18aca6b62959",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 78,
+      "column": 12,
+      "endLine": 78,
+      "endColumn": 23,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "rel_swap",
+      "before": "email == \"\"",
+      "after": "email != \"\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "46c87b006fd10a9f7347ffacf79269f39bf9ea4d",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 80,
+      "column": 19,
+      "endLine": 80,
+      "endColumn": 39,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "cond_negate",
+      "before": "!email.contains(\"@\")",
+      "after": "!(!email.contains(\"@\"))",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "2fb556db48972a067540590dab991e7f82c73786",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 83,
+      "column": 13,
+      "endLine": 83,
+      "endColumn": 33,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "field_drop",
+      "before": "data.emailError = \"\"",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 3,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "1b2b7fb44d74bc7a35a9e90a8edc3a98f77979e0",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 91,
+      "column": 12,
+      "endLine": 91,
+      "endColumn": 30,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "rel_swap",
+      "before": "strength == \"weak\"",
+      "after": "strength != \"weak\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "e244ebcb8ab94de1e00a622fadfb7dee1aa05e77",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 93,
+      "column": 19,
+      "endLine": 93,
+      "endColumn": 39,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "rel_swap",
+      "before": "strength == \"medium\"",
+      "after": "strength != \"medium\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "1e51831a2f9e295e5bb233e1e05b7bd57d4b5a1d",
+      "path": "ios/Sources/VerifyApp/RegisterViewModel.swift",
+      "line": 96,
+      "column": 13,
+      "endLine": 96,
+      "endColumn": 37,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "field_drop",
+      "before": "data.strengthTone = \"ok\"",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 3,
+          "also": null
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "method": "onSubmit",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "bfbc97d3e49df2514d93c5534661d0ccae841138",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "8e09bd3ab874462dcf6341cc8ab7a87b4558ed91",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 3,
+      "also": null,
+      "detected": "no",
+      "killer": null,
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 4,
+      "also": null,
+      "detected": "yes",
+      "killer": "beb82144b711dfeec080a4808c6bdf8d98edf635",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 5,
+      "also": null,
+      "detected": "yes",
+      "killer": "420fe4c5567e62a04918369d6695df92908ef92a",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 6,
+      "also": null,
+      "detected": "yes",
+      "killer": "522b73e0dce6db12c8f9ca5e6ddbbcd0daa21b5f",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 7,
+      "also": null,
+      "detected": "yes",
+      "killer": "21066831d659abc6d81b92984ea38d00a35be8d2",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "f79f0d2e2683c57bab4aa07dcd2e18aca6b62959",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "46c87b006fd10a9f7347ffacf79269f39bf9ea4d",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 3,
+      "also": null,
+      "detected": "yes",
+      "killer": "2fb556db48972a067540590dab991e7f82c73786",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 4,
+      "also": null,
+      "detected": "yes",
+      "killer": "a6ea25546ae24908868ebfcc678442c1259c8672",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "1b2b7fb44d74bc7a35a9e90a8edc3a98f77979e0",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "e244ebcb8ab94de1e00a622fadfb7dee1aa05e77",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 3,
+      "also": null,
+      "detected": "yes",
+      "killer": "1e51831a2f9e295e5bb233e1e05b7bd57d4b5a1d",
+      "mutantsTried": 1
+    }
+  ],
+  "unit": [
+    {
+      "target": "PasswordStrength",
+      "case": "empty_is_none",
+      "detected": "yes",
+      "killer": "ad0dc39f959882fb02be14c25a0a50e2c79a42be",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "letters_only_is_weak",
+      "detected": "yes",
+      "killer": "9b86c5670b08df0c03bdf666d45be86dddc79441",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "alnum_is_medium",
+      "detected": "yes",
+      "killer": "bda611ac7547a5da6e1cf1e0ab239bdadc89cd65",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "alnum_symbol_is_strong",
+      "detected": "yes",
+      "killer": "1938065fbc96278c9d8d0c1a595f133b665d9f93",
+      "mutantsTried": 1
+    }
+  ]
+}

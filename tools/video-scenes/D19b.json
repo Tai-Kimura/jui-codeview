@@ -1,0 +1,26 @@
+{
+ "name": "D19b",
+ "launch": "D",
+ "appearance": "dark",
+ "edits": ["two", "six"],
+ "end": 2.183,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "move", "x": 660, "y": 370},
+  {"t": 0.5, "do": "scroll", "lines": 3, "mods": ["cmd"]},
+  {"t": 0.65, "do": "scroll", "lines": 3, "mods": ["cmd"]},
+  {"t": 0.8, "do": "scroll", "lines": 3, "mods": ["cmd"]},
+  {"t": 0.95, "do": "scroll", "lines": 3, "mods": ["cmd"]},
+  {"t": 1.1, "do": "scroll", "lines": 3, "mods": ["cmd"]},
+  {"t": 1.25, "do": "scroll", "lines": 3, "mods": ["cmd"]},
+  {"t": 1.4, "do": "scroll", "lines": 3, "mods": ["cmd"]},
+  {"t": 1.55, "do": "scroll", "lines": 3, "mods": ["cmd"]},
+  {"t": 1.7, "do": "scroll", "lines": 3, "mods": ["cmd"]}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "key", "key": "m", "mods": ["shift"]},
+  {"t": 0.396, "do": "move", "x": 855, "y": 462, "dur": 0.15},
+  {"t": 0.796, "do": "click", "x": 855, "y": 462},
+  {"t": 1.091, "do": "key", "key": "m", "mods": ["shift"]}
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "name": "B06d",
+ "launch": "B",
+ "case": "home",
+ "appearance": "light",
+ "end": 2.6,
+ "prep": [
+  {"t": 0, "do": "key", "key": "o"},
+  {"t": 0.1, "do": "realWait", "s": 0.3},
+  {"t": 0.3, "do": "text", "text": "home.spec.json"},
+  {"t": 0.4, "do": "realWait", "s": 0.3},
+  {"t": 0.6, "do": "key", "key": "return"},
+  {"t": 0.8, "do": "settle"},
+  {"t": 1.2, "do": "settle"},
+  {"t": 1.4, "do": "key", "key": "g"},
+  {"t": 1.6, "do": "settle"},
+  {"t": 1.7, "do": "realWait", "s": 0.3},
+  {"t": 2.0, "do": "key", "key": "x"},
+  {"t": 2.2, "do": "settle"},
+  {"t": 2.4, "do": "click", "x": 1310, "y": 351},
+  {"t": 2.6, "do": "realWait", "s": 0.3},
+  {"t": 3.0, "do": "click", "x": 1100.0, "y": 880.0},
+  {"t": 3.2, "do": "settle"},
+  {"t": 3.3, "do": "move", "x": 1500.0, "y": 900.0}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "move", "x": 900, "y": 600},
+  {"t": 0.3, "do": "move", "x": 583, "y": 827, "dur": 0.4},
+  {"t": 0.8, "do": "click", "x": 583, "y": 827},
+  {"t": 1.8, "do": "click", "x": 583, "y": 827}
+ ]
+}

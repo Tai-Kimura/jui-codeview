@@ -1,0 +1,8 @@
+# exact: VINCOMPLETE VRETRYDUE VNOTICE VSCREEN
+VINCOMPLETE screen=register model=0 failed=1 kept=0 n=1 wait=30 records=0 tags=0
+VNOTICE warn '構成図を作れません: git からの読み取りに失敗しました（ls-tree、時間切れ）。自動で読み直します。g で閉じます。'
+VSCREEN app=<app> screen=register none
+VRETRYDUE screen=register when=before due=0
+VRETRYDUE screen=register when=after due=1
+VINCOMPLETE screen=register model=0 failed=0 kept=0 n=0 wait=0 records=0 tags=0
+VSCREEN app=<app> screen=register none

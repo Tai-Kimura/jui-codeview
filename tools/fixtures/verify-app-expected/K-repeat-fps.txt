@@ -1,0 +1,43 @@
+# 03 11.2 T18 22 (I 3.6): keys.json's "repeat", one launch each (the phase repeat): its name, VERIFY keymap's lines,
+# the speed in effect (KEYTIMING), stderr's KEYMAP lines (the file's place as <keys>). Each item in its range is taken
+# (fastAfter 10, the upper bound, too); one bad-repeat for each item that is not (a number out of range, a string,
+# true) and each name not known (by name: Delay before speed), which keeps its default; the repeat's problems come
+# before the bindings'; a repeat that is not an object is one bad-repeat; classic (the scenario's default) takes none
+# and says so once. A value not taken is shown as written (a number in its shortest form, else its JSON form);
+# a repeat that is not an object has no key field (-), as the preset's that is not a string. Written from the handoff's 1.4 and the approved proposal 10. 完全に一致
+repeat-good
+VERIFY keymap: read=ok
+KEYTIMING delay=0.3 rate=10 fastRate=50 fastAfter=0.5
+KEYMAP read=ok path=<keys>
+KEYMAP preset=fps from=keys.json
+repeat-bad
+VERIFY keymap: read=ok
+VERIFY keymap problem=bad-repeat id=repeat.delay chord=0.01 text='keys.json の repeat の delay「0.01」は使えません。0.05〜2 秒の数で書いてください。delay は既定の 0.2 秒のままにしています。'
+VERIFY keymap problem=bad-repeat id=repeat.rate chord="20" text='keys.json の repeat の rate「"20"」は使えません。1 秒あたりの回数（1〜100）で書いてください。rate は既定の 20 回のままにしています。'
+VERIFY keymap problem=bad-repeat id=repeat.fastRate chord=true text='keys.json の repeat の fastRate「true」は使えません。1 秒あたりの回数（1〜200）で書いてください。fastRate は既定の 40 回のままにしています。'
+VERIFY keymap problem=bad-repeat id=repeat.Delay chord=- text='keys.json の repeat に「Delay」という項目はありません。この指定は使っていません。'
+VERIFY keymap problem=bad-repeat id=repeat.speed chord=- text='keys.json の repeat に「speed」という項目はありません。この指定は使っていません。'
+VERIFY keymap problem=unknown-id id=board.toogle chord=- text='「board.toogle」という操作はありません。この指定は使っていません。'
+KEYTIMING delay=0.2 rate=20 fastRate=40 fastAfter=10
+KEYMAP read=ok path=<keys>
+KEYMAP preset=fps from=keys.json
+KEYMAP problem=bad-repeat id=repeat.delay chord=0.01 keys.json の repeat の delay「0.01」は使えません。0.05〜2 秒の数で書いてください。delay は既定の 0.2 秒のままにしています。
+KEYMAP problem=bad-repeat id=repeat.rate chord="20" keys.json の repeat の rate「"20"」は使えません。1 秒あたりの回数（1〜100）で書いてください。rate は既定の 20 回のままにしています。
+KEYMAP problem=bad-repeat id=repeat.fastRate chord=true keys.json の repeat の fastRate「true」は使えません。1 秒あたりの回数（1〜200）で書いてください。fastRate は既定の 40 回のままにしています。
+KEYMAP problem=bad-repeat id=repeat.Delay chord=- keys.json の repeat に「Delay」という項目はありません。この指定は使っていません。
+KEYMAP problem=bad-repeat id=repeat.speed chord=- keys.json の repeat に「speed」という項目はありません。この指定は使っていません。
+KEYMAP problem=unknown-id id=board.toogle chord=- 「board.toogle」という操作はありません。この指定は使っていません。
+repeat-notobject
+VERIFY keymap: read=ok
+VERIFY keymap problem=bad-repeat id=repeat chord=- text='keys.json の repeat が { } で囲んだ形になっていません。繰り返しの速さは既定のままにしています。'
+KEYTIMING delay=0.2 rate=20 fastRate=40 fastAfter=1
+KEYMAP read=ok path=<keys>
+KEYMAP preset=fps from=keys.json
+KEYMAP problem=bad-repeat id=repeat chord=- keys.json の repeat が { } で囲んだ形になっていません。繰り返しの速さは既定のままにしています。
+repeat-classic
+VERIFY keymap: read=ok
+VERIFY keymap problem=repeat-classic id=repeat chord=- text='keys.json の repeat は fps の配置だけで効きます。classic では OS の繰り返しを使っています。'
+KEYTIMING delay=0.2 rate=20 fastRate=40 fastAfter=1
+KEYMAP read=ok path=<keys>
+KEYMAP preset=classic from=scenario
+KEYMAP problem=repeat-classic id=repeat chord=- keys.json の repeat は fps の配置だけで効きます。classic では OS の繰り返しを使っています。

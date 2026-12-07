@@ -1,0 +1,14 @@
+{
+  "metadata": { "name": "register", "displayName": "会員登録" },
+  "branchContracts": {
+    "methods": {
+      "onSubmit": {
+        "branches": [
+          { "when": { "data.email": "" }, "then": { "data.emailError": "required" } },
+          { "when": { "api.createUser": "success" }, "then": { "navigate": "home" } },
+          { "when": { "api.createUser": "error_409" }, "then": { "data.emailError": "already_used" } }
+        ]
+      }
+    }
+  }
+}

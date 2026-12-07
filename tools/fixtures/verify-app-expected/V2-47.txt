@@ -1,0 +1,12 @@
+# 09 V6-41 (later-d D3), written by hand. The screens in the step's order: app_contracts, home, login, profile,
+# profile/profile_form, profile/profile_header, register, settings (the two profile/ entries are sub specs of profile).
+# The list's profile/profile_header row opens profile's board: the tab is named after profile and the list's row is
+# profile's. From profile, K goes to login, then home; J comes back to login, profile (its tab again), and past the two
+# sub specs to register.
+VSTEP 0-start title=register 構成図 list=register shown=docs/screens/json/register.spec.json tabs=1
+VSTEP 1-sub title=profile 構成図 list=profile shown=docs/screens/json/profile.spec.json tabs=2
+VSTEP 2-K title=login 構成図 list=login shown=docs/screens/json/login.spec.json tabs=3
+VSTEP 3-K title=home 構成図 list=home shown=docs/screens/json/home.spec.json tabs=4
+VSTEP 4-J title=login 構成図 list=login shown=docs/screens/json/login.spec.json tabs=4
+VSTEP 5-J title=profile 構成図 list=profile shown=docs/screens/json/profile.spec.json tabs=4
+VSTEP 6-J title=register 構成図 list=register shown=docs/screens/json/register.spec.json tabs=4

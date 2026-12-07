@@ -1,0 +1,6 @@
+# 09 V2-37 (11 5m) 3: case none の register の構成図（記録が無く、赤の部品が 1 つも無い）。選択を外して Space: 警告音
+VATTN preset=fps
+VATTN reds= folded=0
+VATTN board sel=- n=0/0 wrap=0 beep=1
+@count * 1 VATTN board …
+@count * 0 VERIFY timeout

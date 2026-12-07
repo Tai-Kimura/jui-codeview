@@ -1,0 +1,645 @@
+{
+  "format": "jsonui-verify-record",
+  "version": 1,
+  "kind": "mutation",
+  "screen": "register",
+  "platform": "web",
+  "tool": {
+    "name": "jsonui-test",
+    "version": "0.0.0"
+  },
+  "run": {
+    "at": "2026-12-02T01:20:00Z",
+    "durationMs": 48000,
+    "command": [
+      "jsonui-test",
+      "verify",
+      "mutate",
+      "register",
+      "--platform",
+      "web"
+    ],
+    "exit": 0
+  },
+  "inputs": {
+    "hash": "",
+    "files": [
+      {
+        "path": "docs/screens/json/register.spec.json",
+        "role": "spec",
+        "sha256": ""
+      },
+      {
+        "path": "tests/mocks/generated/members/createUser.mock.json",
+        "role": "mock",
+        "sha256": ""
+      },
+      {
+        "path": "tests/mocks/generated/sessions/postLogout.mock.json",
+        "role": "mock",
+        "sha256": ""
+      },
+      {
+        "path": "web/src/api/ApiClient.ts",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "web/src/helpers/EmailNormalizer.ts",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "web/src/helpers/PasswordStrength.ts",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "web/src/repositories/UserRepository.ts",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "web/src/usecases/RegisterUseCase.ts",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "web/src/viewmodels/RegisterViewModel.ts",
+        "role": "implementation",
+        "sha256": ""
+      },
+      {
+        "path": "web/tests/unit/branch-harness/register.ts",
+        "role": "harness",
+        "sha256": ""
+      },
+      {
+        "path": "web/tests/unit/contracts/PasswordStrength.contract.test.ts",
+        "role": "unit-test",
+        "sha256": ""
+      },
+      {
+        "path": "web/tests/unit/generated/jsonui-branch-runtime.ts",
+        "role": "runtime",
+        "sha256": ""
+      },
+      {
+        "path": "web/tests/unit/generated/register.branches.test.ts",
+        "role": "generated-test",
+        "sha256": ""
+      }
+    ]
+  },
+  "complete": true,
+  "mutants": [
+    {
+      "id": "b103c6831aff28faf7cb56e2c7cdaad78f95f675",
+      "path": "web/src/helpers/PasswordStrength.ts",
+      "line": 6,
+      "column": 9,
+      "endLine": 6,
+      "endColumn": 21,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "guard_off",
+      "before": "value === \"\"",
+      "after": "false",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "empty_is_none"
+        }
+      ]
+    },
+    {
+      "id": "7e4ae107a964f7295c76b93bcd688b3d70a23a8f",
+      "path": "web/src/helpers/PasswordStrength.ts",
+      "line": 9,
+      "column": 9,
+      "endLine": 9,
+      "endColumn": 30,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "cond_negate",
+      "before": "hasDigit && hasSymbol",
+      "after": "!(hasDigit && hasSymbol)",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "alnum_symbol_is_strong"
+        }
+      ]
+    },
+    {
+      "id": "33d6947abd90c7a587fbede5d1ec4382d9eef3c4",
+      "path": "web/src/helpers/PasswordStrength.ts",
+      "line": 9,
+      "column": 9,
+      "endLine": 9,
+      "endColumn": 30,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "logic_swap",
+      "before": "hasDigit && hasSymbol",
+      "after": "hasDigit || hasSymbol",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "alnum_is_medium"
+        }
+      ]
+    },
+    {
+      "id": "4397e0e5b152428256e7a46418c1001eff3372ff",
+      "path": "web/src/helpers/PasswordStrength.ts",
+      "line": 10,
+      "column": 9,
+      "endLine": 10,
+      "endColumn": 17,
+      "owner": {
+        "kind": "helper",
+        "name": "PasswordStrength"
+      },
+      "operator": "cond_negate",
+      "before": "hasDigit",
+      "after": "!(hasDigit)",
+      "status": "killed",
+      "killedBy": [
+        {
+          "target": "PasswordStrength",
+          "case": "letters_only_is_weak"
+        }
+      ]
+    },
+    {
+      "id": "a6d6621d91ee5003d3e45f9efdbd41370a26d377",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 27,
+      "column": 9,
+      "endLine": 27,
+      "endColumn": 31,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "rel_swap",
+      "before": "this.data.email === \"\"",
+      "after": "this.data.email !== \"\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "94b847044d6637383acf3b9fd577829f2a5700f5",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 31,
+      "column": 9,
+      "endLine": 31,
+      "endColumn": 46,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "rel_swap",
+      "before": "this.data.passwordStrength === \"weak\"",
+      "after": "this.data.passwordStrength !== \"weak\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "c233773f19389eca4caab2bb3035b6f35b9bb343",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 35,
+      "column": 9,
+      "endLine": 35,
+      "endColumn": 31,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "guard_off",
+      "before": "this.data.isSubmitting",
+      "after": "false",
+      "status": "survived",
+      "killedBy": []
+    },
+    {
+      "id": "229f00f1c98b04a7725e7277feee77b5c87d3ef3",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 39,
+      "column": 7,
+      "endLine": 39,
+      "endColumn": 33,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "call_drop",
+      "before": "this.navigate(\"complete\");",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 4,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "8e90aaf80c40abe382dd15495ef8c7cbe4a5b856",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 43,
+      "column": 22,
+      "endLine": 43,
+      "endColumn": 25,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "409",
+      "after": "410",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 5,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "c44cadf9d1ad2c9a887d6cb30d27364e93d763cf",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 47,
+      "column": 43,
+      "endLine": 47,
+      "endColumn": 52,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "\"visible\"",
+      "after": "\"gone\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 6,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "85fbc41e8f167f0af7ef1b437eaefb6c4495c205",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 50,
+      "column": 37,
+      "endLine": 50,
+      "endColumn": 46,
+      "owner": {
+        "kind": "method",
+        "name": "onSubmit"
+      },
+      "operator": "literal",
+      "before": "\"visible\"",
+      "after": "\"gone\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onSubmit",
+          "branch": 7,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "1378ff948252808473956ea61af026254691a03d",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 57,
+      "column": 5,
+      "endLine": 57,
+      "endColumn": 29,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "field_drop",
+      "before": "this.data.email = email;",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 4,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "442bfecc197fdc4185185d58085abd739b01c190",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 58,
+      "column": 9,
+      "endLine": 58,
+      "endColumn": 21,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "rel_swap",
+      "before": "email === \"\"",
+      "after": "email !== \"\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "d3de10ee9e101912a0efb6b6fbb57af1c6515d78",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 60,
+      "column": 16,
+      "endLine": 60,
+      "endColumn": 36,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "cond_negate",
+      "before": "!email.includes(\"@\")",
+      "after": "!(!email.includes(\"@\"))",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "cb40f4e3df3313c1deb02d2f007430f599c5d633",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 63,
+      "column": 7,
+      "endLine": 63,
+      "endColumn": 33,
+      "owner": {
+        "kind": "method",
+        "name": "onEmailChanged"
+      },
+      "operator": "field_drop",
+      "before": "this.data.emailError = \"\";",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onEmailChanged",
+          "branch": 3,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "38b300f3e1ed7670f91bd07468f9d316d5acd127",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 71,
+      "column": 9,
+      "endLine": 71,
+      "endColumn": 28,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "rel_swap",
+      "before": "strength === \"weak\"",
+      "after": "strength !== \"weak\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 1,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "ddb0c29296ec8980e56ae0323b2836c5602298eb",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 73,
+      "column": 16,
+      "endLine": 73,
+      "endColumn": 37,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "rel_swap",
+      "before": "strength === \"medium\"",
+      "after": "strength !== \"medium\"",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 2,
+          "also": null
+        }
+      ]
+    },
+    {
+      "id": "135371f1e4bddd7394e710cf45bb5d7c6233e851",
+      "path": "web/src/viewmodels/RegisterViewModel.ts",
+      "line": 76,
+      "column": 7,
+      "endLine": 76,
+      "endColumn": 37,
+      "owner": {
+        "kind": "method",
+        "name": "onPasswordChanged"
+      },
+      "operator": "field_drop",
+      "before": "this.data.strengthTone = \"ok\";",
+      "after": "",
+      "status": "killed",
+      "killedBy": [
+        {
+          "method": "onPasswordChanged",
+          "branch": 3,
+          "also": null
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "method": "onSubmit",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "a6d6621d91ee5003d3e45f9efdbd41370a26d377",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "94b847044d6637383acf3b9fd577829f2a5700f5",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 3,
+      "also": null,
+      "detected": "no",
+      "killer": null,
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 4,
+      "also": null,
+      "detected": "yes",
+      "killer": "229f00f1c98b04a7725e7277feee77b5c87d3ef3",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 5,
+      "also": null,
+      "detected": "yes",
+      "killer": "8e90aaf80c40abe382dd15495ef8c7cbe4a5b856",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 6,
+      "also": null,
+      "detected": "yes",
+      "killer": "c44cadf9d1ad2c9a887d6cb30d27364e93d763cf",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onSubmit",
+      "branch": 7,
+      "also": null,
+      "detected": "yes",
+      "killer": "85fbc41e8f167f0af7ef1b437eaefb6c4495c205",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "442bfecc197fdc4185185d58085abd739b01c190",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "d3de10ee9e101912a0efb6b6fbb57af1c6515d78",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 3,
+      "also": null,
+      "detected": "yes",
+      "killer": "cb40f4e3df3313c1deb02d2f007430f599c5d633",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onEmailChanged",
+      "branch": 4,
+      "also": null,
+      "detected": "yes",
+      "killer": "1378ff948252808473956ea61af026254691a03d",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 1,
+      "also": null,
+      "detected": "yes",
+      "killer": "38b300f3e1ed7670f91bd07468f9d316d5acd127",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 2,
+      "also": null,
+      "detected": "yes",
+      "killer": "ddb0c29296ec8980e56ae0323b2836c5602298eb",
+      "mutantsTried": 1
+    },
+    {
+      "method": "onPasswordChanged",
+      "branch": 3,
+      "also": null,
+      "detected": "yes",
+      "killer": "135371f1e4bddd7394e710cf45bb5d7c6233e851",
+      "mutantsTried": 1
+    }
+  ],
+  "unit": [
+    {
+      "target": "PasswordStrength",
+      "case": "empty_is_none",
+      "detected": "yes",
+      "killer": "b103c6831aff28faf7cb56e2c7cdaad78f95f675",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "letters_only_is_weak",
+      "detected": "yes",
+      "killer": "4397e0e5b152428256e7a46418c1001eff3372ff",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "alnum_is_medium",
+      "detected": "yes",
+      "killer": "33d6947abd90c7a587fbede5d1ec4382d9eef3c4",
+      "mutantsTried": 1
+    },
+    {
+      "target": "PasswordStrength",
+      "case": "alnum_symbol_is_strong",
+      "detected": "yes",
+      "killer": "7e4ae107a964f7295c76b93bcd688b3d70a23a8f",
+      "mutantsTried": 1
+    }
+  ]
+}

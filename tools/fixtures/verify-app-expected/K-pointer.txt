@@ -1,0 +1,40 @@
+# 03 11.2 T18 14: VKEYMAP pointer — pointer.jump を cmd+opt+click、pointer.zoom を cmd+shift+wheel（⇧ は使えないので既定のまま）、pointer.panel を opt+rightclick にした入力。
+# 余分な修飾も合い、⌘クリックでは何も起きず、⌥⌘クリックは b と同じ。構成図にホイールを渡すと、⌘ 付きだけが拡大し、拡大が当たった後に左端から渡す ⌘ 付きの横だけの回しは送るだけ（16 pt）。続けて、phase を CGEvent の欄に入れたトラックパッドの動き（量はピクセル。got= はビューが受け取った phase／慣性の phase と量）: ⌘ の動きは上で 1 段拡大し、途中で横になっても拡大のまま（x は動かない）、慣性では拡大しない。端数 0.9 を置いてから次の動きを始めると端数が消え、0.2 段では大きさが変わらない。その動きの端数（0.2）が残ったまま逆向きのホイールを 1 目盛り回すと、すぐ 1 段戻り、端数も消える（began の無い ⌘ の changed(上 9) では大きさが変わらない）。拡大の動きの行き先を残したまま構成図を閉じると（g）、spec のページでは changed(下 10) が縦に 10 pt 送る。どのイベントも構成図の見えている所の真ん中（p）に届く（at=p）。pointer.panel は、右ボタンか ⌃ 付きの左ボタンで、⌥ を含むときだけ合う（11 の 5k）。? の一覧の右クリックの行は、この入力のキー（⌥右クリック）で探す。その括弧は「⌃⌥クリックも。Esc で戻る」（⌃クリックの代わりは、キーの修飾に ⌃ を足し、ラベルの順で ⌃ を ⌥ の前に書く）。順に現れる
+VERIFY keymap: read=ok
+VERIFY keymap problem=pointer-mods id=pointer.zoom chord=cmd+shift+wheel text='pointer.zoom の「cmd+shift+wheel」は、マウスでは効かない修飾キー（⌃、ホイールでの ⇧）を含むので使えません。pointer.zoom は既定のままにしています。'
+KEYTABLE pointer.jump scope=pointer keys='cmd+opt+click'
+KEYTABLE pointer.zoom scope=pointer keys='cmd+wheel'
+KEYTABLE pointer.panel scope=pointer keys='opt+rightclick'
+VERIFY pointer match flags=cmd -> false
+VERIFY pointer match flags=cmd+opt -> true
+VERIFY pointer match flags=cmd+opt+shift -> true
+VERIFY pointer panel type=right flags=- -> false
+VERIFY pointer panel type=right flags=opt -> true
+VERIFY pointer panel type=right flags=cmd+opt -> true
+VERIFY pointer panel type=left flags=opt -> false
+VERIFY pointer panel type=left flags=ctrl+opt -> true
+VERIFY KEYMAP-pointer-0: page=board …
+VERIFY KEYMAP-pointer-1-b: page=file … overlay=bind …
+VERIFY KEYMAP-pointer-2-back: page=board … overlay=- …
+VERIFY pointer hit=same
+VERIFY KEYMAP-pointer-3-cmdclick: page=board … overlay=- …
+VERIFY pointer hit=same
+VERIFY KEYMAP-pointer-4-optcmdclick: page=file … overlay=bind …
+KEYTEXT help#08 b	バインディングへ（⌥⌘クリック）
+KEYTEXT help#21 ⌥右クリック	構成図: 選択はそのままで、その部品の実装と検証を出す（⌃⌥クリックも。Esc で戻る）
+VERIFY pointer wheel flags=- zoom=100 -> 100 at=p
+VERIFY pointer wheel flags=cmd zoom=100 -> 110 at=p
+VERIFY pointer zoomed 110
+VERIFY pointer wheel flags=cmd+sideways zoom=110 -> 110 x=0.0 -> 16.0 at=p
+VERIFY pointer wheel flags=cmd+began zoom=110 -> 110 x=16.0 -> 16.0 at=p got=began/- precise=1 dx=0.0 dy=0.0
+VERIFY pointer wheel flags=cmd+changed zoom=110 -> 120 x=16.0 -> 16.0 at=p got=changed/- precise=1 dx=0.0 dy=10.0
+VERIFY pointer wheel flags=cmd+changed-sideways zoom=120 -> 120 x=16.0 -> 16.0 at=p got=changed/- precise=1 dx=5.0 dy=0.0
+VERIFY pointer wheel flags=cmd+ended zoom=120 -> 120 x=16.0 -> 16.0 at=p got=ended/- precise=1 dx=0.0 dy=0.0
+VERIFY pointer wheel flags=cmd+momentum-began zoom=120 -> 120 x=16.0 -> 16.0 at=p got=-/began precise=1 dx=0.0 dy=10.0
+VERIFY pointer wheel flags=cmd+momentum-ended zoom=120 -> 120 x=16.0 -> 16.0 at=p got=-/ended precise=1 dx=0.0 dy=0.0
+VERIFY pointer wheel flags=cmd+began zoom=120 -> 120 x=16.0 -> 16.0 at=p got=began/- precise=1 dx=0.0 dy=0.0
+VERIFY pointer wheel flags=cmd+changed zoom=120 -> 120 x=16.0 -> 16.0 at=p got=changed/- precise=1 dx=0.0 dy=2.0
+VERIFY pointer wheel flags=cmd+down zoom=120 -> 110 at=p
+VERIFY pointer wheel flags=cmd+changed-after-notch zoom=110 -> 110 x=16.0 -> 16.0 at=p got=changed/- precise=1 dx=0.0 dy=9.0
+VERIFY pointer wheel flags=changed-off-board zoom=110 -> 110 x=0.0 -> 0.0 at=p got=changed/- precise=1 dx=0.0 dy=-10.0
+VERIFY pointer off-board moved=10.0

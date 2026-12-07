@@ -1,0 +1,28 @@
+# I3e（03 の 15.3、09 の V2-39 の VFILES-agents）: 1 つのセッションの本体（main）とサブエージェント（a39）が同じ web/vitest.config.mjs を書いた日の変更の一覧。上が a39 の区画（vitest.config.mjs・package.json）、下が main の区画（vitest.config.mjs・.gitignore）。2 つの vitest.config.mjs の行は種類もパスも同じ（of= は選んでいる行の上のエージェント）。その下に、起動の前に末尾へ 1 行足した vitest.config.mjs の git の行（I3g）
+VFILES LA-rows rows=5 'change:vitest.config.mjs|change:package.json|change:vitest.config.mjs|change:.gitignore|gitFile:vitest.config.mjs'
+# main の行から s で main の vitest.config.mjs に止まって開く（2 つのエージェントの同じ 1 行目の足しはまとめられず、時系列の steps のページ）。一覧を作り直した後の s は、main の区画のその行から次の .gitignore へ進む（上の a39 の区画からではない）
+VFILES LA-stop sel=change:vitest.config.mjs of=main tabs=1 tab=steps:vitest.config.mjs pending=0
+VFILES LA-rebuild sel=- of=- tabs=1 tab=steps:vitest.config.mjs pending=0
+VFILES LA-next sel=change:.gitignore of=main tabs=1 tab=steps:vitest.config.mjs pending=1
+VFILES LA-next-stop sel=change:.gitignore of=main tabs=1 tab=net:.gitignore pending=0
+# w で main の vitest.config.mjs に戻り、止まる前に作り直す。止まりはその行のページを開き、選び直す行も main の行
+VFILES LA-up-rebuild sel=- of=- tabs=1 tab=net:.gitignore pending=1
+VFILES LA-up-stop sel=change:vitest.config.mjs of=main tabs=1 tab=steps:vitest.config.mjs pending=0
+# I3f: main の .gitignore を選んでおいて、main の vitest.config.mjs の行をクリックする（窓へ押し、一覧の選択の変化（onSelect）、行の動作（onActivate））。どちらもそのファイルの steps のページを同じタブに開き、一覧を合わせる時も、選んでいる同じパスの変更の行（main の行）は動かさない（上の a39 の行へ飛ばない）。↓ は main の行から .gitignore へ進み、クリックで前の送りは終わっているので、止まりで新しいタブに開く
+VFILES LA-click-sel sel=change:vitest.config.mjs of=main tabs=1 tab=steps:vitest.config.mjs pending=0
+VFILES LA-click sel=change:vitest.config.mjs of=main tabs=1 tab=steps:vitest.config.mjs pending=0
+VFILES LA-click-down sel=change:.gitignore of=main tabs=1 tab=steps:vitest.config.mjs pending=1
+VFILES LA-click-stop sel=change:.gitignore of=main tabs=2 tab=net:.gitignore pending=0
+# I3g: vitest.config.mjs の git の行を選ぶと、git の差分がそのファイルの差分のタブ（steps のページのタブ）に入り、一覧はその行のまま（seen= は選んでいる行が一覧の見える所にあるか）
+VFILES LK-git sel=gitFile:vitest.config.mjs of=- tabs=2 tab=git:vitest.config.mjs seen=1
+# ファイルのタブ（差分ではないので一覧はそのまま）。窓を低くして一覧の一番上へ送ると、git の行は見えない所。⇧D で回って git の差分のタブに戻ると、行はそのままで真ん中に寄り、見える
+VFILES LK-file sel=gitFile:vitest.config.mjs of=- tabs=3 tab=.gitignore seen=1
+VFILES LK-top sel=gitFile:vitest.config.mjs of=- tabs=3 tab=.gitignore seen=0
+VFILES LK-back sel=gitFile:vitest.config.mjs of=- tabs=3 tab=git:vitest.config.mjs seen=1
+# 同じタブに AI の差分（右の欄の AI の編集の行）: git の行はもう今のページを出していないので、一覧はそのファイルの最初の AI の変更の行（上の a39 の行）へ
+VFILES LK-ai sel=change:vitest.config.mjs of=a39 tabs=3 tab=steps:vitest.config.mjs seen=1
+# I3h: git の行を選び直し（そのタブに git の差分）、そのタブを閉じる（最後に見たファイルのタブが出て、一覧はそのまま）。main の .gitignore を選んでおいて、閉じた git の差分を開き直すと、選んでいる行はそのページを出していないので、一覧はそれを出している最初の行（git の行）へ。同じパスの最初の行（上の a39 の行）ではない
+VFILES LR-git sel=gitFile:vitest.config.mjs of=- tabs=3 tab=git:vitest.config.mjs seen=1
+VFILES LR-close sel=gitFile:vitest.config.mjs of=- tabs=2 tab=.gitignore seen=1
+VFILES LR-sel sel=change:.gitignore of=main tabs=2 tab=.gitignore seen=1
+VFILES LR-reopen sel=gitFile:vitest.config.mjs of=- tabs=3 tab=git:vitest.config.mjs seen=1

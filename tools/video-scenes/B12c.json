@@ -1,0 +1,24 @@
+{
+ "name": "B12c",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 2.0,
+ "prep": [
+  {"t": 0, "do": "key", "key": "o"},
+  {"t": 0.1, "do": "realWait", "s": 0.3},
+  {"t": 0.3, "do": "text", "text": "register.spec.json"},
+  {"t": 0.4, "do": "realWait", "s": 0.3},
+  {"t": 0.6, "do": "key", "key": "return"},
+  {"t": 0.8, "do": "settle"},
+  {"t": 1.2, "do": "settle"},
+  {"t": 1.3, "do": "realWait", "s": 0.3},
+  {"t": 1.6, "do": "click", "x": 1395, "y": 318},
+  {"t": 1.8, "do": "settle"}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "key", "key": "b"},
+  {"t": 0.5, "do": "move", "x": 734, "y": 388, "dur": 0.3},
+  {"t": 1.0, "do": "click", "x": 734, "y": 388, "mods": ["cmd"]}
+ ]
+}

@@ -1,0 +1,10 @@
+# 09 V2-23: partial, VPART (onPasswordChanged, V_SHORT=1, V_ROWS=1,2,3) — rows of a mutation run cut short
+@block VPART-row-1
+VDUMP row 1 kind=branch state=unmeasured … caption='未計測: 検出' …
+VDUMP panel … mutation='…Web: 未計測（未実行。ミューテーションテストが途中で打ち切られた）…'
+@block VPART-row-2
+VDUMP row 2 kind=branch state=unmeasured … caption='未計測: 検出' …
+VDUMP panel … mutation='…Web: 未計測（未実行。ミューテーションテストが途中で打ち切られた）…'
+@block VPART-row-3
+VDUMP row 3 kind=branch state=unmeasured … caption='未計測: 検出' …
+VDUMP panel … mutation='…Web: 未計測（未実行。ミューテーションテストが途中で打ち切られた）…'

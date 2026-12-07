@@ -1,0 +1,16 @@
+VGF board-nil page=failed text='構成図を作れません: git からの読み取りに失敗しました（cat-file、時間切れ）。自動で読み直します。g で閉じます。' retryKey=1 n=1 notice=- items=1
+VGF tick board-nil-before builds=0
+VGF board-nil-before page=failed text='構成図を作れません: git からの読み取りに失敗しました（cat-file、時間切れ）。自動で読み直します。g で閉じます。' retryKey=1 n=1 notice=- items=1
+VGF tick board-nil-after builds=1
+VGF board-nil-after page=board retryKey=0 n=0 notice=- items=1
+VGF board-incomplete page=board retryKey=0 n=1 notice='git からの読み取りに失敗しました（rev-parse、時間切れ）。図の一部が欠けている可能性があります。自動で読み直します。' items=1
+VGF tick board-incomplete-before builds=0
+VGF board-incomplete-before page=board retryKey=0 n=1 notice='git からの読み取りに失敗しました（rev-parse、時間切れ）。図の一部が欠けている可能性があります。自動で読み直します。' items=1
+VGF tick board-incomplete-after builds=1
+VGF board-incomplete-after page=board retryKey=0 n=2 notice='git からの読み取りに失敗しました（rev-parse、時間切れ）。図の一部が欠けている可能性があります。自動で読み直します。' items=1
+VGF same loads=1
+VGF board-whole page=board retryKey=0 n=0 notice=- items=1
+VGF part page=part retryKey=0 n=0 notice=- items=1
+VGF part-nil page=failed text='部品の詳細を作れません: git からの読み取りに失敗しました（cat-file、時間切れ）。自動で読み直します。' retryKey=1 n=1 notice=- items=1
+VGF gone part=EmailNormalizer
+VGF part-gone page=failed text='この部品を表示できません: git からの読み取りに失敗しました（rev-parse、時間切れ）。自動で読み直します。g で構成図へ。' retryKey=1 n=2 notice=- items=1

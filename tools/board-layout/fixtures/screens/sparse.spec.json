@@ -1,0 +1,31 @@
+{
+  "type": "screen_spec",
+  "version": "1.0",
+  "metadata": { "name": "Sparse", "displayName": "一覧と共有", "description": "線の少ない画面", "layoutFile": "sparse" },
+  "structure": { "components": [], "layout": { "root": "sparse_root", "children": [] } },
+  "dataFlow": {
+    "viewModel": { "methods": [
+      { "name": "onOpen", "description": "一覧を開く。SparseListUseCase を呼ぶ。" },
+      { "name": "onSelect", "description": "行を選ぶ。" },
+      { "name": "onPing", "description": "つながるかを確かめる。GET /sparse/ping を直接呼ぶ。" },
+      { "name": "onSort", "description": "並べ替える。" },
+      { "name": "onShare", "description": "共有する。SparseShareUseCase を呼ぶ。" },
+      { "name": "onClose", "description": "閉じる。" } ] },
+    "useCases": [
+      { "name": "SparseListUseCase", "description": "一覧の取得", "repositories": ["SparseRepository"], "methods": [{ "name": "loadList" }] },
+      { "name": "SparseShareUseCase", "description": "共有", "methods": [{ "name": "share" }] } ],
+    "repositories": [ { "name": "SparseRepository", "description": "一覧と疎通", "methods": [
+      { "name": "fetchList", "endpoint": "GET /sparse/list" },
+      { "name": "ping", "endpoint": "GET /sparse/ping" } ] } ]
+  },
+  "branchContracts": {
+    "methods": {
+      "onOpen": { "branches": [ { "when": {}, "then": { "transition": "list" } } ] },
+      "onSelect": { "branches": [ { "when": {}, "then": { "transition": "detail" } } ] },
+      "onPing": { "branches": [ { "when": {}, "then": { "data.pingVisibility": "visible" } } ] },
+      "onSort": { "branches": [ { "when": {}, "then": { "data.sortOrder": "name" } } ] },
+      "onShare": { "branches": [ { "when": {}, "then": { "transition": "share" } } ] },
+      "onClose": { "branches": [ { "when": {}, "then": { "transition": "back" } } ] }
+    }
+  }
+}

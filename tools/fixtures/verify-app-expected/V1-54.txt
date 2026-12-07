@@ -1,0 +1,7 @@
+# exact: VINCOMPLETE VNOTICE VSCREEN VPLAT
+VINCOMPLETE screen=register model=1 failed=0 kept=1 n=0 wait=0 records=0 tags=0
+VNOTICE info '検証の記録がありません。「検出」と「最新」は未計測です。記録は jsonui-test verify run で作成します（検出は jsonui-test verify mutate）。'
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=9 none=0 total=31 verified=5 ineffective=0 excluded=2 unspecified=0 unmeasured=24 broken=0
+VPLAT ios run=missing hash=- changed=0 api=missing mutation=missing complete=0 tests=found passed=0 failed=0 total=0
+VPLAT android run=missing hash=- changed=0 api=missing mutation=missing complete=0 tests=found passed=0 failed=0 total=0
+VPLAT web run=missing hash=- changed=0 api=missing mutation=missing complete=0 tests=found passed=0 failed=0 total=0

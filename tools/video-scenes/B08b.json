@@ -1,0 +1,20 @@
+{
+ "name": "B08b",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 5.0,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "settle"},
+  {"t": 1.2, "do": "click", "x": 1100, "y": 880},
+  {"t": 1.4, "do": "settle"},
+  {"t": 1.5, "do": "move", "x": 1500, "y": 900}
+ ],
+ "steps": [
+  {"t": 0.1, "do": "move", "x": 660.0, "y": 370.0, "dur": 0.2},
+  {"t": 0.3, "do": "click", "x": 660.0, "y": 370.0},
+  {"t": 1.2, "do": "key", "key": "f"},
+  {"t": 3.8, "do": "key", "key": "f"}
+ ]
+}

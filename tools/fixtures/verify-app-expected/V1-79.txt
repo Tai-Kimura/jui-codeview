@@ -1,0 +1,5 @@
+# exact: VINCOMPLETE VSTALE
+VINCOMPLETE screen=register model=1 failed=0 kept=1 n=0 wait=0 records=1 tags=<n>
+VPART … tag=changed …
+VSTALE screen=register when=before stale=1
+VINCOMPLETE screen=register model=1 failed=0 kept=1 n=0 wait=0 records=1 tags=0

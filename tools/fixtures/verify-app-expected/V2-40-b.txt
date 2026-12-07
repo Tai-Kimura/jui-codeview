@@ -1,0 +1,26 @@
+# 09 V2-40 b (I4, I4b): the same state folder again: the last file at start; two presses in a row pass the worktree over (never loaded);
+# the worktree's load overtaken by a loaded project enters nothing when it comes back; the worktree's last file gone (a beep, the welcome
+# page); a link left at the temp file's name is removed, not written through; an untracked file's message page is not kept; a page
+# opened before the switch is due drops the switch; the current project picked again in the list keeps the caret
+PLACES enter project=repo/ page=file
+PLACES read=ok keymap=fps projects=repo/,wt-places/,second/
+PLACES b0: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=1 app=repo beeps=0 enters=1 mode=tree navApp=-
+PLACES enter project=second/ page=file
+PLACES b1-second: project=second/ head='second/ ▾  second  J' page=second/notes.txt:3 tab=1 tabs=2 app=second beeps=0 enters=2 mode=tree navApp=-
+PLACES enter project=second/ page=file
+PLACES b2-overtaken: project=second/ head='second/ ▾  second  J' page=second/notes.txt:3 tab=1 tabs=2 app=second beeps=0 enters=3 mode=tree navApp=-
+PLACES enter project=wt-places/ gone=web/src/viewmodels/RegisterViewModel.ts
+PLACES b3-gone: project=wt-places/ head='wt-places/ ▾  J' page=はじめに tab=0 tabs=2 app=wt-places beeps=1 enters=4 mode=tree navApp=-
+PLACES enter project=repo/ page=file
+PLACES b4-repo: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=2 app=repo beeps=1 enters=5 mode=tree navApp=-
+PLACES b4-link: decoy=kept places=file tmp=gone
+PLACES b5-untracked: project=repo/ head='repo/ ▾  repo  J' page=local-note.txt:0 tab=1 tabs=3 app=repo beeps=1 enters=5 mode=tree navApp=-
+PLACES enter project=wt-places/ page=none
+PLACES b6-wt: project=wt-places/ head='wt-places/ ▾  J' page=はじめに tab=0 tabs=3 app=wt-places beeps=1 enters=6 mode=tree navApp=-
+PLACES enter project=repo/ page=file
+PLACES b7-repo: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=3 app=repo beeps=1 enters=7 mode=tree navApp=-
+PLACES b8-pending: project=repo/ head='wt-places/ ▾  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=3 app=repo beeps=1 enters=7 mode=tree navApp=-
+PLACES b8-opened: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/ApiClient.swift:5 tab=1 tabs=4 app=repo beeps=1 enters=7 mode=tree navApp=-
+PLACES b8-due: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/ApiClient.swift:5 tab=1 tabs=4 app=repo beeps=1 enters=7 mode=tree navApp=-
+PLACES b9-moved: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/ApiClient.swift:9 tab=1 tabs=4 app=repo beeps=1 enters=7 mode=tree navApp=-
+PLACES b9-again: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/ApiClient.swift:9 tab=1 tabs=4 app=repo beeps=1 enters=7 mode=tree navApp=-

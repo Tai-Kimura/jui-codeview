@@ -1,0 +1,2 @@
+# 03 15.4: リポジトリ（作業木）のフォルダの名前が web。一番上のアプリは web、web/ のアプリは名前がぶつかるので web/web
+VAPPS .=web web=web/web

@@ -1,0 +1,262 @@
+# 11 5n: VFREE, all, keys.json with the preset fps (board.freeLook is ⌥ alone), dark and light alike, line for line.
+# Each step: panel= the part the right pane shows (the pointer's, else H's right-clicked one, else the selection),
+# peek= the part under the pointer, sel= the selection, head= the pane's heading, band= the band's notice.
+# A = VERIFY.method (vm:onSubmit), B = passThrough (uc:RegisterUseCase), C = helper (helper:PasswordStrength),
+# D = api (api:POST:/members, right-clicked), E = noTests (helper:EmailNormalizer)
+# A move that begins it is followed by the context it was done in ("done in", the window's lastCtxs; I11c)
+VFREE start canvas=focused key=⌥
+VFREE 0 panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 1. ⌥ pressed: it waits; 0.1 s later the pointer moves onto B: it begins there (before 0.2 s), B in the pane
+VFREE 1-press panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 1-move HOLD down board.freeLook
+VFREE 1-move done in page.code.board
+VFREE 1-move panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+# 2. onto C: C; onto nothing: C stays (7.5)
+VFREE 2-c panel=helper:PasswordStrength peek=helper:PasswordStrength sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 2-nothing panel=helper:PasswordStrength peek=helper:PasswordStrength sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+# 3. ⌥ let go: the selection's pane again, its scroll as it was before ⌥ (7.6)
+VFREE 3-release HOLD up board.freeLook
+VFREE 3-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 3-scroll moved=1 back=1
+# 3b. held 0.2 s with the pointer over nothing: it begins, no part passed over yet: peek=-, the pane as before
+VFREE 3b-held HOLD down board.freeLook
+VFREE 3b-held panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=⌥ を離すと戻る
+VFREE 3b-release HOLD up board.freeLook
+VFREE 3b-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 4. D right-clicked (H); ⌥ held 0.2 s with the pointer on E: E; let go: D again (H's part is not written over)
+VFREE 4-right panel=api:POST:/members peek=- sel=vm:onSubmit head=右クリックした部品 band=-
+VFREE 4-held HOLD down board.freeLook
+VFREE 4-held panel=helper:EmailNormalizer peek=helper:EmailNormalizer sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 4-release HOLD up board.freeLook
+VFREE 4-release panel=api:POST:/members peek=- sel=vm:onSubmit head=右クリックした部品 band=-
+VFREE 4-esc panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 5. ⌥, then R 0.1 s later: the wait is cancelled (otherKey) and ⌥R acts (column.both); it never begins, also at
+# 0.5 s; ⌥R again puts the columns back
+VFREE 5-press waits=1
+VFREE 5-r HOLD cancel board.freeLook reason=otherKey
+VFREE 5-r TAP column.both
+VFREE 5-r waits=0
+VFREE 5-r panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 5-tick panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 5-r2 HOLD cancel board.freeLook reason=otherKey
+VFREE 5-r2 TAP column.both
+VFREE 5-r2 panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 5b. ⌥, then J (no action there; ⌥3 is session.assign3 since I5): the wait ends (waits 1 → 0; its HOLD cancel line is the window's, written over by
+# the canvas's turn), nothing acts, and it never begins
+VFREE 5b-press waits=1
+VFREE 5b-3 waits=0
+VFREE 5b-3 panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 6. B shown, the window resigns: it ends (I2: a held action that sends nothing goes up), the pane as before
+VFREE 6-move HOLD down board.freeLook
+VFREE 6-move done in page.code.board
+VFREE 6-move panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 6-away HOLD up board.freeLook
+VFREE 6-away panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 7. B shown, a click on C: it ends, C selected and in the pane; the pointer on B again (⌥ still held) shows nothing
+VFREE 7-move HOLD down board.freeLook
+VFREE 7-move done in page.code.board
+VFREE 7-move panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 7-click panel=helper:PasswordStrength peek=- sel=helper:PasswordStrength head=選択中の部品 band=-
+VFREE 7-again panel=helper:PasswordStrength peek=- sel=helper:PasswordStrength head=選択中の部品 band=-
+VFREE 7-release HOLD up board.freeLook
+VFREE 7-release panel=helper:PasswordStrength peek=- sel=helper:PasswordStrength head=選択中の部品 band=-
+# 8. a file's page: ⌥ held 0.3 s: no wait, no line of the key input, nothing shown
+VFREE 8 page=other
+VFREE 8-press waits=0
+VFREE 8-code panel=- peek=- sel=- head=- band=-
+# 9. back on the board, A selected, related to A only: a part it hides (where it was, nothing there now)
+VFREE 9 page=board
+VFREE 9 related=1 hidden=register.json
+# on A itself: A under the pointer (its own outline, no blue frame); then B; over the hidden part: B stays
+VFREE 9-a HOLD down board.freeLook
+VFREE 9-a done in page.code.board
+VFREE 9-a panel=vm:onSubmit peek=vm:onSubmit sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 9-b panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 9-hidden panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 9-release HOLD up board.freeLook
+VFREE 9-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 10. B shown, another page: it ends; back on the board with ⌥ still held, a move shows nothing
+VFREE 10-move HOLD down board.freeLook
+VFREE 10-move done in page.code.board
+VFREE 10-move panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 10-file panel=- peek=- sel=- head=- band=-
+VFREE 10-back panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 10-release HOLD up board.freeLook
+VFREE 10-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# I11b (the review's fixes). 11. A selected, its pane scrolled; ⌥ and the part the related-only filter of A hides
+# (the screen's part, register.json: id screen) under the pointer; the related-only button clicked with ⌥ held hides
+# it (peek=-, the selection's pane); let go: its scroll is given back all the same (a part was shown in this press)
+VFREE 11-move HOLD down board.freeLook
+VFREE 11-move done in page.code.board
+VFREE 11-move panel=screen peek=screen sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 11-related panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=⌥ を離すと戻る
+VFREE 11-release HOLD up board.freeLook
+VFREE 11-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 11-scroll moved=1 back=1
+# 12. the pointer over B on the board, moved on A's page over a place where the board has nothing, back by [:
+# ⌥ held 0.2 s without a move shows nothing (not B, the board's old point); a menu opened forgets the point; so
+# does a file's page and back
+VFREE 12 page=part
+VFREE 12-held HOLD down board.freeLook
+VFREE 12-held panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=⌥ を離すと戻る
+VFREE 12-release HOLD up board.freeLook
+VFREE 12-menu HOLD down board.freeLook
+VFREE 12-menu panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=⌥ を離すと戻る
+VFREE 12-release2 HOLD up board.freeLook
+VFREE 12-file HOLD down board.freeLook
+VFREE 12-file panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=⌥ を離すと戻る
+VFREE 12-release3 HOLD up board.freeLook
+# 13. board.freeLook on a pair's key (keys "board.freeLook": ["f"]; f short is board.relatedOnly): held 0.25 s it
+# begins as LONG, B under the pointer; let go: back
+VFREE 13 key=f
+VFREE 13-long LONG board.freeLook
+VFREE 13-long panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=f を離すと戻る
+VFREE 13-up HOLD up board.freeLook
+VFREE 13-up panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 14. on the mouse's button 4: pressed, it begins with C under the pointer; moved with the button held
+# (otherMouseDragged) onto B: B; let go: back
+VFREE 14-down HOLD down board.freeLook
+VFREE 14-down panel=helper:PasswordStrength peek=helper:PasswordStrength sel=vm:onSubmit head=ポインタの下の部品 band=マウスのボタン 4 を離すと戻る
+VFREE 14-drag panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=マウスのボタン 4 を離すと戻る
+# 14b. (I11d) the button held, a drag over the right pane (off the canvas's visible part): not the canvas's, B stays
+# and the pointer's point is not written
+VFREE 14-off inside=0
+VFREE 14-off panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=マウスのボタン 4 を離すと戻る
+VFREE 14-off pointer=kept
+VFREE 14-up HOLD up board.freeLook
+VFREE 14-up panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 15. ⌥, the pointer 2 pt from where it was at the press: not begun; ⌥R: cancelled and done, ⌥R again (the columns
+# back); B measured again (the columns moved it), ⌥ pressed over it, the pointer 5 pt on: it begins; let go
+VFREE 15-2pt panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 15-r HOLD cancel board.freeLook reason=otherKey
+VFREE 15-r TAP column.both
+VFREE 15-r2 TAP column.both
+VFREE 15-r2 panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 15-5pt HOLD down board.freeLook
+VFREE 15-5pt done in page.code.board
+VFREE 15-5pt panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 15-release2 HOLD up board.freeLook
+VFREE 15-release2 panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 16. ⌥ alone of another action (classic, chat.talk on opt made real in memory; no board.freeLook): a move does not
+# begin it (it still waits), at 0.2 s it begins (nothing done), the pane stays; let go
+VFREE 16-move waits=1
+VFREE 16-held HOLD down chat.talk
+VFREE 16-held panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 16-release HOLD up chat.talk
+# 17. ⌥, then the left list made the first responder before 0.2 s (the controller's focus stays code, as after a
+# click there): the key input begins it at 0.2 s, the board does not (I11c: the key input's context, not the focus)
+VFREE 17 responder=nav focus=code
+VFREE 17-held HOLD down board.freeLook
+VFREE 17-held panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 17-release HOLD up board.freeLook
+# 17b. the other way (I11c): the controller's focus at the list, the figure the first responder: ⌥ held 0.2 s begins
+VFREE 17 responder=canvas focus=nav
+VFREE 17b-held HOLD down board.freeLook
+VFREE 17b-held panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 17b-release HOLD up board.freeLook
+VFREE 17b-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 18. B shown, the help comes up: a move under it onto C leaves the pane; closed and let go: back
+VFREE 18-b HOLD down board.freeLook
+VFREE 18-b done in page.code.board
+VFREE 18-b panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 18 list=help
+VFREE 18-c panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 18-release HOLD up board.freeLook
+VFREE 18-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 19. (I11c) board.freeLook on two buttons (4 and 7), the pane scrolled, B under the pointer: 4 begins; 7 while it is
+# held does nothing more (what 4 remembered stays); a drag onto C with both held comes through the window (I11d); 7
+# let go ends it, the scroll given back; 4 let go does nothing
+VFREE 19-down4 HOLD down board.freeLook
+VFREE 19-down4 panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=マウスのボタン 4 を離すと戻る
+VFREE 19-down7 HOLD down board.freeLook
+VFREE 19-down7 panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=マウスのボタン 4 を離すと戻る
+VFREE 19-drag panel=helper:PasswordStrength peek=helper:PasswordStrength sel=vm:onSubmit head=ポインタの下の部品 band=マウスのボタン 4 を離すと戻る
+VFREE 19-up7 HOLD up board.freeLook
+VFREE 19-up7 panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 19-up4 HOLD up board.freeLook
+VFREE 19-scroll moved=1 back=1
+# 19b. (I11d) board.freeLook on ⌥ and button 4: 4 begins it with B under the pointer; ⌥, then R before 0.2 s: ⌥'s
+# wait is cancelled and ⌥R done, what 4 began goes on (B); ⌥R again puts the columns back; 4 let go ends it
+VFREE 19b-down4 HOLD down board.freeLook
+VFREE 19b-down4 panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 19b-press waits=1
+VFREE 19b-r HOLD cancel board.freeLook reason=otherKey
+VFREE 19b-r TAP column.both
+VFREE 19b-r waits=0
+VFREE 19b-r panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 19b-r2 HOLD cancel board.freeLook reason=otherKey
+VFREE 19b-r2 TAP column.both
+VFREE 19b-r2 panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 19b-up4 HOLD up board.freeLook
+VFREE 19b-up4 panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# 20. (I11c) no point at the press (a file's page and back by [, not moved since): the wait's first move (onto B) is
+# where it is measured from and does not begin it; 2 pt on, still waiting; 5 pt from the first: it begins; let go
+VFREE 20-first waits=1
+VFREE 20-first panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 20-2pt waits=1
+VFREE 20-5pt HOLD down board.freeLook
+VFREE 20-5pt done in page.code.board
+VFREE 20-5pt panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 20-release HOLD up board.freeLook
+VFREE 20-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+# I11b. ⇧W ⇧S's run waits on its own clock, moved by hand: opens+= the runs' opens since the scene began, beeps+= the
+# step's beeps, run= a run left, page= board or another page, row= the list's row (a screen's name: the list shows
+# the screens on a board)
+# 21. file.next on the button 6 (a tap), held on the board; ⌥ meanwhile, then dragged with the button held: the drag
+# comes to the board (dragsToBoard: a tap's button too), it begins on B and follows onto C; let go, back. Nothing opens
+VFREE 21-down6 TAP file.next
+VFREE 21-down6 opens+=0 beeps+=0 run=1 page=board row=settings
+VFREE 21-press waits=1
+VFREE 21-drag HOLD down board.freeLook
+VFREE 21-drag panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 21-drag2 panel=helper:PasswordStrength peek=helper:PasswordStrength sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 21-release HOLD up board.freeLook
+VFREE 21-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 21-up6 opens+=0 beeps+=0 run=1 page=board row=settings
+# 22. file.next and board.freeLook on the button 6 (a pair on the board), the list on the board's row: tapped, the
+# list steps at the release; pressed again and held, the stop (0.15 s) and the next open nothing, board.freeLook
+# begins at 0.25 s (LONG, B); let go: it ends (HOLD up) and what the list stopped on opens at once (the stop came
+# while held); back to the board by [
+VFREE 22-up TAP file.next
+VFREE 22-tap opens+=0 beeps+=0 run=1 page=board row=settings
+VFREE 22-stop opens+=0 beeps+=0 run=1 page=board row=settings
+VFREE 22-long LONG board.freeLook
+VFREE 22-long panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=マウスのボタン 6 を離すと戻る
+VFREE 22-stop2 opens+=0 beeps+=0 run=1 page=board row=settings
+VFREE 22-up2 HOLD up board.freeLook
+VFREE 22-up2 opens+=1 beeps+=0 run=1 page=other row=settings
+VFREE 22-back opens+=1 beeps+=0 run=0 page=board row=register
+# 22b. the pair's wait ended by another press (⌥J, no action there; ⌥3 is session.assign3 since I5) as its tap: the list steps (no TAP line: ⌥J goes
+# on to the canvas, whose decisions replace the window's, as in 5b); the button still down is a tap not let go yet:
+# the stop opens nothing while it is held; let go, what the list stopped on opens at once; back to the board by [
+VFREE 22b-3 opens+=0 beeps+=0 run=1 page=board row=settings
+VFREE 22b-stop opens+=0 beeps+=0 run=1 page=board row=settings
+VFREE 22b-up opens+=1 beeps+=0 run=1 page=other row=settings
+VFREE 22b-back opens+=1 beeps+=0 run=0 page=board row=register
+# 22c. (I11e) the same pair, the list from the screen home: tapped, the list steps (login); pressed again, the stop
+# comes while held and opens nothing; let go before 0.25 s (a short press): its TAP steps the list once more
+# (profile), nothing opens at the release; the new stop (0.15 s) opens it; back to the board by [
+VFREE 22c-home opens+=0 beeps+=0 run=0 page=board row=home
+VFREE 22c-up TAP file.next
+VFREE 22c-tap opens+=0 beeps+=0 run=1 page=board row=login
+VFREE 22c-stop opens+=0 beeps+=0 run=1 page=board row=login
+VFREE 22c-up2 TAP file.next
+VFREE 22c-up2 opens+=0 beeps+=0 run=1 page=board row=profile
+VFREE 22c-stop2 opens+=1 beeps+=0 run=1 page=other row=profile
+VFREE 22c-back opens+=1 beeps+=0 run=0 page=board row=register
+# 23. (I11e) file.next on the button 6, pressed while the help is up: the key input takes it for nothing and keeps it
+# until its release (dropped: button=1); the help closed, ⌥ held, then dragged with the button held: the drag comes
+# to the board, it begins on B and follows onto C; let go, back; the button's release ends it (button=0)
+VFREE 23 list=help
+VFREE 23-down6 button=1
+VFREE 23-down6 opens+=0 beeps+=0 run=0 page=board row=register
+VFREE 23-closed list=-
+VFREE 23-press waits=1
+VFREE 23-drag HOLD down board.freeLook
+VFREE 23-drag panel=uc:RegisterUseCase peek=uc:RegisterUseCase sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 23-drag2 panel=helper:PasswordStrength peek=helper:PasswordStrength sel=vm:onSubmit head=ポインタの下の部品 band=⌥ を離すと戻る
+VFREE 23-release HOLD up board.freeLook
+VFREE 23-release panel=vm:onSubmit peek=- sel=vm:onSubmit head=選択中の部品 band=-
+VFREE 23-up6 button=0
+VFREE 23-up6 opens+=0 beeps+=0 run=0 page=board row=register
+VFREE misses=0

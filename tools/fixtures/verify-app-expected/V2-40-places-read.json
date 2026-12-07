@@ -1,0 +1,10 @@
+{
+  "format": "jui-codeview-places",
+  "version": 1,
+  "projects": {
+    "<wt>": {
+      "page": { "view": "file", "path": "web/src/helpers/EmailNormalizer.ts", "line": 7 },
+      "apps": { ".": { "view": "file", "path": "web/src/helpers/EmailNormalizer.ts", "line": 7 } }
+    }
+  }
+}

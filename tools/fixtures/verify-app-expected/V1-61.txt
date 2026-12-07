@@ -1,0 +1,4 @@
+# exact: VINCOMPLETE VSTALE VSCREEN
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=33 verified=28 ineffective=1 excluded=2 unspecified=2 unmeasured=0 broken=0
+VSTALE screen=register stale=1
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=33 verified=28 ineffective=1 excluded=2 unspecified=2 unmeasured=0 broken=0

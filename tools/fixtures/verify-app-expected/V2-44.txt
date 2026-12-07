@@ -1,0 +1,61 @@
+# I10 (03 15.9, 09 V2-44): VFEED の行（手で書いた期待。暗い・明るいとも同じ）
+VFEED empty rows="" place=none corner=top-right status="" flash=- flashes=0 pending=0 button=0 at=-
+VFEED three rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=- flashes=3 pending=0 button=0 at=rail-top
+VFEED to-nav-bottom dragging at=other
+VFEED to-nav-bottom rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=nav-bottom corner=bottom-left status="" flash=- flashes=3 pending=0 button=0 at=nav-bottom
+VFEED to-nav-top dragging at=other
+VFEED to-nav-top rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=nav-top corner=top-left status="" flash=- flashes=3 pending=0 button=0 at=nav-top
+VFEED to-rail-bottom dragging at=other
+VFEED to-rail-bottom rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-bottom corner=bottom-right status="" flash=- flashes=3 pending=0 button=0 at=rail-bottom
+VFEED to-rail-top dragging at=other
+VFEED to-rail-top rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=- flashes=3 pending=0 button=0 at=rail-top
+# 選んだ列が隠れると反対の列の同じ端。覚える隅はそのまま
+VFEED rail-hidden rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=nav-top corner=top-right status="" flash=- flashes=3 pending=0 button=0 at=nav-top
+VFEED rail-shown rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=- flashes=3 pending=0 button=0 at=rail-top
+VFEED to-nav-bottom2 dragging at=other
+VFEED to-nav-bottom2 rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=nav-bottom corner=bottom-left status="" flash=- flashes=3 pending=0 button=0 at=nav-bottom
+VFEED nav-hidden rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-bottom corner=bottom-left status="" flash=- flashes=3 pending=0 button=0 at=rail-bottom
+# 両方を隠すとステータスバーに一番新しい 1 行
+VFEED both-hidden rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=status corner=bottom-left status="■ 3 · 画面の作業 届かなかった" flash=- flashes=3 pending=0 button=0 at=-
+VFEED both-shown rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=nav-bottom corner=bottom-left status="" flash=- flashes=3 pending=0 button=0 at=nav-bottom
+VFEED chat-open above=1 at=nav-bottom
+VFEED back-rail-top dragging at=other
+VFEED back-rail-top rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=- flashes=3 pending=0 button=0 at=rail-top
+VFEED click hit=feed place=none
+VFEED overlay under-scrim=1 under-list=1
+VFEED escape rows="3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=- flashes=3 pending=0 button=0 at=rail-top
+# ×・「通知」・feed.toggle。閉じている間はためず、出し直すと「まだ通知はありません」
+VFEED x rows="" place=closed corner=top-right status="" flash=- flashes=3 pending=0 button=1 at=-
+VFEED closed-event rows="" place=closed corner=top-right status="" flash=- flashes=4 pending=0 button=1 at=-
+VFEED button rows="まだ通知はありません@1.00" place=rail-top corner=top-right status="" flash=- flashes=4 pending=0 button=0 at=rail-top
+VFEED toggle-off rows="" place=closed corner=top-right status="" flash=- flashes=5 pending=0 button=1 at=-
+VFEED toggle-on rows="まだ通知はありません@1.00" place=rail-top corner=top-right status="" flash=- flashes=5 pending=0 button=0 at=rail-top
+# 時計: 6 秒は濃いまま、1 秒で薄れる。ポインタを置いた間は止まり、離すと残りから
+VFEED t6 rows="2 · 別の作業 許可待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=- flashes=7 pending=0 button=0 at=rail-top
+VFEED t6.5 rows="2 · 別の作業 許可待ち@1.00 | 1 · 会員登録の修正 作業が終わった@0.50" place=rail-top corner=top-right status="" flash=- flashes=7 pending=0 button=0 at=rail-top
+VFEED hover-5s rows="2 · 別の作業 許可待ち@1.00 | 1 · 会員登録の修正 作業が終わった@0.50" place=rail-top corner=top-right status="" flash=- flashes=7 pending=0 button=0 at=rail-top
+VFEED hover-off rows="2 · 別の作業 許可待ち@1.00 | 1 · 会員登録の修正 作業が終わった@0.50" place=rail-top corner=top-right status="" flash=- flashes=7 pending=0 button=0 at=rail-top
+VFEED t+0.25 rows="2 · 別の作業 許可待ち@1.00 | 1 · 会員登録の修正 作業が終わった@0.25" place=rail-top corner=top-right status="" flash=- flashes=7 pending=0 button=0 at=rail-top
+VFEED t+0.5 rows="2 · 別の作業 許可待ち@1.00" place=rail-top corner=top-right status="" flash=- flashes=7 pending=0 button=0 at=rail-top
+VFEED t+3 rows="2 · 別の作業 許可待ち@0.50" place=rail-top corner=top-right status="" flash=- flashes=7 pending=0 button=0 at=rail-top
+VFEED t+3.5 rows="" place=none corner=top-right status="" flash=- flashes=7 pending=0 button=0 at=-
+# 4 行、5 つ目で一番古いものが外れる
+VFEED four rows="4 · とても長い名前の作業でこの列の幅には入らないので後ろが切られるはずの作業 受け取れない@1.00 | 3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00 | 1 · 会員登録の修正 作業が終わった@1.00" place=rail-top corner=top-right status="" flash=- flashes=11 pending=0 button=0 at=rail-top
+VFEED five rows="5 · 五つ目の作業 セッションが終了@1.00 | 4 · とても長い名前の作業でこの列の幅には入らないので後ろが切られるはずの作業 受け取れない@1.00 | 3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00" place=rail-top corner=top-right status="" flash=- flashes=12 pending=0 button=0 at=rail-top
+VFEED end-nav-top dragging at=other
+VFEED end-nav-top rows="5 · 五つ目の作業 セッションが終了@1.00 | 4 · とても長い名前の作業でこの列の幅には入らないので後ろが切られるはずの作業 受け取れない@1.00 | 3 · 画面の作業 届かなかった@1.00 | 2 · 別の作業 回答待ち@1.00" place=nav-top corner=top-left status="" flash=- flashes=12 pending=0 button=0 at=nav-top
+VFEED end rows="" place=closed corner=top-left status="" flash=- flashes=12 pending=0 button=1 at=-
+# I10b (1): ポインタを動かさずに列が縮む・隠れる・動くと、止まりが解ける（mouseExited は来ない）
+VFEED hover-lower paused=1 hidden=0
+VFEED hover-shrunk paused=0 hidden=0
+VFEED hover-one paused=1 hidden=0
+VFEED hover-gone paused=0 hidden=1
+VFEED hover-head paused=1 hidden=0
+VFEED hover-dragged paused=0 hidden=0
+VFEED hover-cols paused=1 hidden=0
+VFEED hover-both-hidden paused=0 hidden=1
+# I10b (3): 頭の中ほど（「通知」の上）の押しは掴み手へ
+VFEED head-hit=handle
+VFEED end2-nav-top dragging at=other
+VFEED end2-nav-top rows="1 · 会員登録の修正 作業が終わった@1.00" place=nav-top corner=top-left status="" flash=- flashes=15 pending=0 button=0 at=nav-top
+VFEED end2 rows="" place=closed corner=top-left status="" flash=- flashes=15 pending=0 button=1 at=-

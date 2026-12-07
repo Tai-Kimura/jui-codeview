@@ -1,0 +1,216 @@
+# 09 V2-39（03 の 15.3、I3）: VFILES — fps の配置（--keys の preset fps）で、⇧W・⇧S で左の一覧のファイルを送り、0.15 秒止まった時に 1 つのタブを使い回して開く。⇧A・⇧D はタブを回る。⌘⇧T は閉じたタブを逆の順に 10 個まで開き直す。
+# 手で書いた。時計はシナリオが手で進める（0.149 秒では開かず、0.150 秒で開く）。reuse は使い回しのタブの番号（タブの列の順、0 から）、back は戻るの履歴の長さ（送りは、最初に開いた時に 1 回積む）、closed は覚えている閉じたタブの数。
+# 書き換えは 3 つ（web の EmailNormalizer.ts・ios の PasswordStrength.swift・web の vitest.config.mjs の末尾に 1 行。変更の一覧の git の行）と、追跡していない根の draft.txt（中身は draft text 7）。
+# はじめに（タブではない。showTransient）: ⌘W で閉じても覚えない。⌘⇧T は警告音だけ
+VFILES W-start mode=tree sel=- tabs=0 tab=はじめに reuse=- pending=0 focus=nav beeps=0 back=0 closed=0 line=0 strip=''
+VFILES W-close mode=tree sel=- tabs=0 tab= reuse=- pending=0 focus=nav beeps=0 back=0 closed=0 line=0 strip=''
+VFILES W-reopen mode=tree sel=- tabs=0 tab= reuse=- pending=0 focus=nav beeps=1 back=0 closed=0 line=0 strip=''
+# ツリー: ios の 6 つ、web の api、web の 2 つ、根の 2 つが見えているファイルの行（閉じたフォルダの中は入らない）
+VFILES T-rows rows=11 'file:ApiClient.swift|file:EmailNormalizer.swift|file:PasswordStrength.swift|file:RegisterUseCase.swift|file:RegisterViewModel.swift|file:UserRepository.swift|file:ApiClient.ts|file:package.json|file:vitest.config.mjs|file:.gitignore|file:jui.config.json'
+VFILES T-start mode=tree sel=file:ApiClient.swift tabs=1 tab=ApiClient.ts reuse=- pending=0 focus=nav beeps=1 back=0 closed=0 line=1 strip='ApiClient.ts'
+# 最初のファイルの行で ⇧W: 警告音だけ（送りも始まらない）
+VFILES T-W-top mode=tree sel=file:ApiClient.swift tabs=1 tab=ApiClient.ts reuse=- pending=0 focus=nav beeps=2 back=0 closed=0 line=1 strip='ApiClient.ts'
+# ⇧S: 一覧だけが動く（戻るは、まだ積まない）
+VFILES T-S mode=tree sel=file:EmailNormalizer.swift tabs=1 tab=ApiClient.ts reuse=- pending=1 focus=nav beeps=2 back=0 closed=0 line=1 strip='ApiClient.ts'
+VFILES T-0.149 mode=tree sel=file:EmailNormalizer.swift tabs=1 tab=ApiClient.ts reuse=- pending=1 focus=nav beeps=2 back=0 closed=0 line=1 strip='ApiClient.ts'
+# 0.15 秒: 最初に開く。戻るに、送る前のページを 1 回積む
+VFILES T-0.150 mode=tree sel=file:EmailNormalizer.swift tabs=2 tab=EmailNormalizer.swift reuse=1 pending=0 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|EmailNormalizer.swift'
+# 続けて押し続ける（I2 の受け口。fps の繰り返しは CodeView が刻み、OS の繰り返しは何もしない）: 押している間は、0.15 秒止まっても開かない（開く番だけを覚え、止まりの時計をもう一度待つ。I2i）
+VFILES T-S2 mode=tree sel=file:PasswordStrength.swift tabs=2 tab=EmailNormalizer.swift reuse=1 pending=1 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|EmailNormalizer.swift'
+# 繰り返しでは一覧だけが動き、離した時に止まった所を同じタブに 1 回開く（数は増えない、戻るも増えない）
+VFILES T-held1 mode=tree sel=file:RegisterUseCase.swift tabs=2 tab=EmailNormalizer.swift reuse=1 pending=1 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|EmailNormalizer.swift'
+VFILES T-held2 mode=tree sel=file:RegisterViewModel.swift tabs=2 tab=EmailNormalizer.swift reuse=1 pending=1 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|EmailNormalizer.swift'
+VFILES T-held-stop mode=tree sel=file:RegisterViewModel.swift tabs=2 tab=RegisterViewModel.swift reuse=1 pending=0 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|RegisterViewModel.swift'
+# 軽く続けて叩く（0.08 秒おきに 3 回。どれも繰り返しの前に離す）: 離した時には開かず、一覧だけが動く。最後の 1 回の後に 0.15 秒止まって、1 回だけ開く（I2i）
+VFILES T-tap1 mode=tree sel=file:UserRepository.swift tabs=2 tab=RegisterViewModel.swift reuse=1 pending=1 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|RegisterViewModel.swift'
+VFILES T-tap2 mode=tree sel=file:ApiClient.ts tabs=2 tab=RegisterViewModel.swift reuse=1 pending=1 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|RegisterViewModel.swift'
+VFILES T-tap3 mode=tree sel=file:package.json tabs=2 tab=RegisterViewModel.swift reuse=1 pending=1 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|RegisterViewModel.swift'
+VFILES T-tap-stop mode=tree sel=file:package.json tabs=2 tab=package.json reuse=1 pending=0 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|package.json'
+# 一覧を押し続けの止まった行（RegisterViewModel.swift）に戻して、次へ
+VFILES T-shift-down mode=tree sel=file:UserRepository.swift tabs=2 tab=UserRepository.swift reuse=1 pending=0 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|UserRepository.swift'
+# 自分のタブがあるファイル（web の ApiClient.ts）: そのタブへ替わり、使い回しのタブはそのまま
+VFILES T-open-tab mode=tree sel=file:ApiClient.ts tabs=2 tab=ApiClient.ts reuse=1 pending=0 focus=nav beeps=2 back=1 closed=0 line=1 strip='ApiClient.ts|UserRepository.swift'
+# 8 つの上限: いちばん前に見た使い回しのタブではなく、ApiClient.ts が閉じる。上限で閉じたタブは覚えない（closed=0）
+VFILES T-limit mode=tree sel=file:RegisterViewModel.ts tabs=8 tab=RegisterViewModel.ts reuse=0 pending=0 focus=nav beeps=2 back=1 closed=0 line=1 strip='UserRepository.swift|ApiClientContractTests.swift|PasswordStrengthContractTests.swift|EmailNormalizer.ts|PasswordStrength.ts|UserRepository.ts|RegisterUseCase.ts|RegisterViewModel.ts'
+VFILES T-after-limit mode=tree sel=file:EmailNormalizer.swift tabs=8 tab=EmailNormalizer.swift reuse=0 pending=0 focus=nav beeps=2 back=1 closed=0 line=1 strip='EmailNormalizer.swift|ApiClientContractTests.swift|…'
+# フォーカスはコードのまま
+VFILES T-focus-code mode=tree sel=file:PasswordStrength.swift tabs=8 tab=PasswordStrength.swift reuse=0 pending=0 focus=code beeps=2 back=1 closed=0 line=1 strip='PasswordStrength.swift|…'
+# 止まる前のほかのキー（r）: 止まった行を先に開いてから、送りが終わる（使い回しのタブが普通のタブに）
+VFILES T-other-key mode=tree sel=file:RegisterUseCase.swift tabs=8 tab=RegisterUseCase.swift reuse=- pending=0 focus=code beeps=2 back=1 closed=0 line=1 strip='RegisterUseCase.swift|…'
+# 新しい送り: 新しいタブ（前の送りのタブは残る）、戻るに 1 回
+VFILES T-new-run mode=tree sel=file:RegisterViewModel.swift tabs=8 tab=RegisterViewModel.swift reuse=7 pending=0 focus=code beeps=2 back=2 closed=0 line=1 strip='RegisterUseCase.swift|…|RegisterViewModel.swift'
+# e: 止まった行を使い回しのタブに開き、普通のタブにしてコードへ。e はもう出ているページを開き直さず、戻るにも積まない
+VFILES T-e mode=tree sel=file:UserRepository.swift tabs=8 tab=UserRepository.swift reuse=- pending=0 focus=code beeps=2 back=2 closed=0 line=1 strip='RegisterUseCase.swift|…|UserRepository.swift'
+VFILES T-after-e mode=tree sel=file:ApiClientContractTests.swift tabs=8 tab=ApiClientContractTests.swift reuse=7 pending=0 focus=nav beeps=2 back=3 closed=0 line=1 strip='…|UserRepository.swift|ApiClientContractTests.swift'
+# マウスのボタン: 送りが終わり、まだ開いていない行は開かない
+VFILES T-mouse-pending mode=tree sel=file:PasswordStrengthContractTests.swift tabs=8 tab=ApiClientContractTests.swift reuse=7 pending=1 focus=nav beeps=2 back=3 closed=0 line=1 strip='…'
+VFILES T-mouse mode=tree sel=file:PasswordStrengthContractTests.swift tabs=8 tab=ApiClientContractTests.swift reuse=- pending=0 focus=nav beeps=2 back=3 closed=0 line=1 strip='…'
+# 最後のファイルの行で ⇧S: 警告音（反対の端へ回らない）
+VFILES T-S-bottom mode=tree sel=file:jui.config.json tabs=8 tab=ApiClientContractTests.swift reuse=- pending=0 focus=nav beeps=3 back=3 closed=0 line=1 strip='…'
+VFILES T-S-root mode=tree sel=file:.gitignore tabs=8 tab=.gitignore reuse=7 pending=0 focus=nav beeps=3 back=4 closed=0 line=1 strip='…|.gitignore'
+# 画面の一覧（x）: 画面の順（⇧J・⇧K と同じ）。画面の既定の表示（spec）で開く
+VFILES X-rows rows=8 'app_contracts|home|login|profile|profile/profile_form|profile/profile_header|register|settings'
+VFILES X-start mode=screens sel=screen:app_contracts tabs=8 tab=.gitignore reuse=- pending=0 focus=nav beeps=3 back=4 closed=0 line=1 strip='…'
+VFILES X-W-top mode=screens sel=screen:app_contracts tabs=8 tab=.gitignore reuse=- pending=0 focus=nav beeps=4 back=4 closed=0 line=1 strip='…'
+VFILES X-S mode=screens sel=screen:home tabs=8 tab=spec:home.spec.json reuse=7 pending=0 focus=nav beeps=4 back=5 closed=0 line=4 strip='…|spec:home.spec.json'
+# ⇧S を押したまま: 0.15 秒止まっても開かない
+VFILES X-S2 mode=screens sel=screen:login tabs=8 tab=spec:home.spec.json reuse=7 pending=1 focus=nav beeps=4 back=5 closed=0 line=4 strip='…|spec:home.spec.json'
+# 押し続けて最後の画面へ（5 つ進み、残りの 3 回は警告音）。離した時に開く
+VFILES X-held-end mode=screens sel=screen:settings tabs=8 tab=spec:home.spec.json reuse=7 pending=1 focus=nav beeps=7 back=5 closed=0 line=4 strip='…|spec:home.spec.json'
+VFILES X-end-open mode=screens sel=screen:settings tabs=8 tab=spec:settings.spec.json reuse=7 pending=0 focus=nav beeps=7 back=5 closed=0 line=4 strip='…|spec:settings.spec.json'
+# 変更の一覧（c）: git の行。何も選んでいない時、⇧S は最初の行から、⇧W は最後の行から。送りの途中で一覧を作り直す（行は新しい物になり、選択は外れる）と、次の ⇧S は止まった行（種類とパスで探し直す）の次へ
+VFILES C-rows rows=3 'gitFile:PasswordStrength.swift|gitFile:EmailNormalizer.ts|gitFile:vitest.config.mjs'
+VFILES C-start mode=changes sel=- tabs=8 tab=spec:settings.spec.json reuse=- pending=0 focus=nav beeps=7 back=5 closed=0 line=4 strip='…'
+VFILES C-S mode=changes sel=gitFile:PasswordStrength.swift tabs=8 tab=git:PasswordStrength.swift reuse=7 pending=0 focus=nav beeps=7 back=6 closed=0 line=0 strip='…|git:PasswordStrength.swift'
+VFILES C-rebuild mode=changes sel=- tabs=8 tab=git:PasswordStrength.swift reuse=7 pending=0 focus=nav beeps=7 back=6 closed=0 line=0 strip='…|git:PasswordStrength.swift'
+VFILES C-S2 mode=changes sel=gitFile:EmailNormalizer.ts tabs=8 tab=git:EmailNormalizer.ts reuse=7 pending=0 focus=nav beeps=7 back=6 closed=0 line=0 strip='…|git:EmailNormalizer.ts'
+VFILES C-S3 mode=changes sel=gitFile:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=7 pending=0 focus=nav beeps=7 back=6 closed=0 line=0 strip='…|git:vitest.config.mjs'
+VFILES C-S-end mode=changes sel=gitFile:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=7 pending=0 focus=nav beeps=8 back=6 closed=0 line=0 strip='…'
+VFILES C-W-none mode=changes sel=gitFile:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=7 pending=1 focus=nav beeps=8 back=6 closed=0 line=0 strip='…'
+VFILES C-W-open mode=changes sel=gitFile:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=7 pending=0 focus=nav beeps=8 back=6 closed=0 line=0 strip='…'
+# ⇧A・⇧D: 端では反対の端へ（⇧← ⇧→、⌃⇧Tab ⌃Tab も）。タブを替えても戻るは増えない
+VFILES D-last mode=tree sel=file:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=8 back=6 closed=0 line=0 strip='RegisterUseCase.swift|RegisterUseCase.ts|RegisterViewModel.ts|UserRepository.swift|ApiClientContractTests.swift|.gitignore|spec:settings.spec.json|git:vitest.config.mjs'
+VFILES D-round mode=tree sel=file:RegisterUseCase.swift tabs=8 tab=RegisterUseCase.swift reuse=- pending=0 focus=nav beeps=8 back=6 closed=0 line=1 strip='…'
+VFILES A-round mode=tree sel=file:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=8 back=6 closed=0 line=0 strip='…'
+VFILES A-shift-left mode=tree sel=file:settings.spec.json tabs=8 tab=spec:settings.spec.json reuse=- pending=0 focus=nav beeps=8 back=6 closed=0 line=4 strip='…'
+VFILES D-shift-right mode=tree sel=file:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=8 back=6 closed=0 line=0 strip='…'
+VFILES D-ctrl-tab mode=tree sel=file:RegisterUseCase.swift tabs=8 tab=RegisterUseCase.swift reuse=- pending=0 focus=nav beeps=8 back=6 closed=0 line=1 strip='…'
+VFILES A-ctrl-shift-tab mode=tree sel=file:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=8 back=6 closed=0 line=0 strip='…'
+# ⌘W で 8 つ、開いて閉じるのを 3 つ（最後の RegisterViewModel.swift はカーソルを 12 行目に）: 覚えるのは新しい 10 個
+VFILES R-close1 mode=tree sel=file:vitest.config.mjs tabs=7 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=8 back=6 closed=1 line=0 strip='RegisterUseCase.ts|…'
+VFILES R-closed-all mode=tree sel=… tabs=0 tab= reuse=- pending=0 focus=nav beeps=8 back=6 closed=8 line=0 strip=''
+VFILES R-line mode=tree sel=file:RegisterViewModel.swift tabs=1 tab=RegisterViewModel.swift reuse=- pending=0 focus=nav beeps=8 back=6 closed=10 line=12 strip='RegisterViewModel.swift'
+VFILES R-closed11 mode=tree sel=file:RegisterViewModel.swift tabs=0 tab= reuse=- pending=0 focus=nav beeps=8 back=6 closed=10 line=0 strip=''
+# ⌘⇧T: 閉じた順の逆に、位置も戻して（12 行目、spec の項目の行、差分の表示の行）。開くたびに戻るに 1 回。最初に閉じた RegisterUseCase.swift は 11 個目なので出ない
+VFILES R-reopen1 mode=tree sel=file:RegisterViewModel.swift tabs=1 tab=RegisterViewModel.swift reuse=- pending=0 focus=nav beeps=8 back=6 closed=9 line=12 strip='RegisterViewModel.swift'
+VFILES R-reopen2 mode=tree sel=file:PasswordStrength.swift tabs=2 tab=PasswordStrength.swift reuse=- pending=0 focus=nav beeps=8 back=7 closed=8 line=1 strip='RegisterViewModel.swift|PasswordStrength.swift'
+VFILES R-reopen3 mode=tree sel=file:EmailNormalizer.swift tabs=3 tab=EmailNormalizer.swift reuse=- pending=0 focus=nav beeps=8 back=8 closed=7 line=1 strip='RegisterViewModel.swift|PasswordStrength.swift|EmailNormalizer.swift'
+VFILES R-reopen4 mode=tree sel=file:RegisterUseCase.ts tabs=4 tab=RegisterUseCase.ts reuse=- pending=0 focus=nav beeps=8 back=9 closed=6 line=1 strip='…'
+VFILES R-reopen5 mode=tree sel=file:RegisterViewModel.ts tabs=5 tab=RegisterViewModel.ts reuse=- pending=0 focus=nav beeps=8 back=10 closed=5 line=1 strip='…'
+VFILES R-reopen6 mode=tree sel=file:UserRepository.swift tabs=6 tab=UserRepository.swift reuse=- pending=0 focus=nav beeps=8 back=11 closed=4 line=1 strip='…'
+VFILES R-reopen7 mode=tree sel=file:ApiClientContractTests.swift tabs=7 tab=ApiClientContractTests.swift reuse=- pending=0 focus=nav beeps=8 back=12 closed=3 line=1 strip='…'
+VFILES R-reopen8 mode=tree sel=file:.gitignore tabs=8 tab=.gitignore reuse=- pending=0 focus=nav beeps=8 back=13 closed=2 line=1 strip='…'
+# 9 つ目からは 8 つの上限で古いタブが閉じる（覚えない: closed は 1 ずつ減るだけ）
+VFILES R-reopen9 mode=tree sel=file:settings.spec.json tabs=8 tab=spec:settings.spec.json reuse=- pending=0 focus=nav beeps=8 back=14 closed=1 line=4 strip='PasswordStrength.swift|…|spec:settings.spec.json'
+VFILES R-reopen10 mode=tree sel=file:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=8 back=15 closed=0 line=0 strip='EmailNormalizer.swift|…|git:vitest.config.mjs'
+# 11 回目: 残りが無いので警告音、何も変わらない
+VFILES R-reopen11 mode=tree sel=file:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=9 back=15 closed=0 line=0 strip='EmailNormalizer.swift|…|git:vitest.config.mjs'
+# ⌘⇧T は今開ける一番新しい物を開き、それだけを外す。無くなったプロジェクトのタブ（ここで一覧に入れる）は残り、それだけになると警告音で一覧はそのまま
+VFILES R2-close mode=tree sel=file:settings.spec.json tabs=7 tab=spec:settings.spec.json reuse=- pending=0 focus=nav beeps=9 back=15 closed=1 line=4 strip='…'
+VFILES R2-gone mode=tree sel=file:settings.spec.json tabs=7 tab=spec:settings.spec.json reuse=- pending=0 focus=nav beeps=9 back=15 closed=2 line=4 strip='…'
+VFILES R2-reopen mode=tree sel=file:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=9 back=16 closed=1 line=0 strip='…|git:vitest.config.mjs'
+VFILES R2-none mode=tree sel=file:vitest.config.mjs tabs=8 tab=git:vitest.config.mjs reuse=- pending=0 focus=nav beeps=10 back=16 closed=1 line=0 strip='…|git:vitest.config.mjs'
+# 追跡していないファイルの行は、ファイルでなく知らせを開く。そのタブからは戻るに積まず、⌘W で閉じても覚えず、⌘⇧T でも中身を読まない
+VFILES U-open mode=tree sel=untracked:draft.txt tabs=8 tab=draft.txt reuse=- pending=0 focus=nav beeps=10 back=16 closed=1 line=0 strip='…|draft.txt'
+VFILES U-back mode=tree sel=file:jui.config.json tabs=8 tab=jui.config.json reuse=- pending=0 focus=nav beeps=10 back=16 closed=1 line=1 strip='…|draft.txt|jui.config.json'
+VFILES U-tab mode=tree sel=untracked:draft.txt tabs=8 tab=draft.txt reuse=- pending=0 focus=nav beeps=10 back=16 closed=1 line=0 strip='…|draft.txt|jui.config.json'
+VFILES U-close mode=tree sel=file:jui.config.json tabs=7 tab=jui.config.json reuse=- pending=0 focus=nav beeps=10 back=16 closed=1 line=1 strip='…|jui.config.json'
+VFILES U-reopen mode=tree sel=file:jui.config.json tabs=7 tab=jui.config.json reuse=- pending=0 focus=nav beeps=11 back=16 closed=1 line=1 strip='…|jui.config.json'
+VFILES U-read read=0
+# 構成図のタブを閉じて ⌘⇧T: 今のプロジェクトのページとして開き直す（閉じたタブの位置にプロジェクトが入るので、別のプロジェクトのページを断る openPage を通る）。開くたびに戻るに 1 回
+# 図ができた時は最初の部品（onRefresh）が選ばれている。そこで onSearchChanged の部品（vm:onSearchChanged）を選んでから閉じる。開き直すと、図ができた後で同じ部品が選ばれている（閉じたタブの位置の anchor。最初の部品には戻らない）
+VFILES B-open mode=tree sel=… tabs=8 tab=board:home.spec.json reuse=- pending=0 focus=… beeps=11 back=17 closed=1 line=… strip='…|board:home.spec.json'
+VFILES B-loaded tab=board:home.spec.json part=vm:onRefresh
+VFILES B-sel tab=board:home.spec.json part=vm:onSearchChanged
+VFILES B-close mode=tree sel=… tabs=7 tab=jui.config.json reuse=- pending=0 focus=… beeps=11 back=17 closed=2 line=… strip='…|jui.config.json'
+VFILES B-reopen mode=tree sel=… tabs=8 tab=board:home.spec.json reuse=- pending=0 focus=… beeps=11 back=18 closed=1 line=… strip='…|board:home.spec.json'
+VFILES B-reopen-sel tab=board:home.spec.json part=vm:onSearchChanged
+# 押し続け（I2i）: ⇧W・⇧S を押している間は何も開かない（止まりの時計が来ても、開く番を覚えるだけ）。離した時に 1 回開く。画面の一覧（x）で、最初か最後の画面から。opens・beeps・back は、ここからの数
+# H1: 既定の速さで ⇧S を 1 秒。0.15 秒でも開かない。最後の画面の後の 11 回は警告音。離した時に 1 回だけ開く（送りの最初に開くので、戻るに 1 回）
+VFILES H1-0.15 sel=screen:home tab=board:home.spec.json pending=1 opens=0 beeps=+0 back=+0
+VFILES H1-1s sel=screen:settings tab=board:home.spec.json pending=1 opens=0 beeps=+11 back=+0
+VFILES H1-up sel=screen:settings tab=spec:settings.spec.json pending=0 opens=1 beeps=+11 back=+1
+# H2: keys.json の repeat で 1 秒に 2 回に下げる。繰り返しの間に止まりが来ても開かず、離した時に 1 回
+VFILES H2-timing delay=0.2 rate=2 fastRate=2 fastAfter=1
+VFILES H2-0.4 sel=screen:login tab=spec:settings.spec.json pending=1 opens=1 beeps=+11 back=+1
+VFILES H2-1.1 sel=screen:profile tab=spec:settings.spec.json pending=1 opens=1 beeps=+11 back=+1
+VFILES H2-up sel=screen:profile tab=spec:profile.spec.json pending=0 opens=2 beeps=+11 back=+1
+# H3: ⇧S を押したまま t（chat.talk）を押す: 押している間の操作の押しで続きが終わり、その場で開く（I7 で chat.talk が本物になった）。⇧S を離しても、もう開かない
+VFILES H3-held sel=screen:home tab=spec:home.spec.json pending=0 opens=3 beeps=+11 back=+1
+VFILES H3-up sel=screen:home tab=spec:home.spec.json pending=0 opens=3 beeps=+11 back=+1
+# H4: ⇧W を最後の画面から繰り返しまで押し続ける: 開かず、離した時にすぐ開く（H3 の続きは t の押しで終わったので、H4 の送りは新しい送りとして戻るに 1 回足す）
+VFILES H4-held sel=screen:profile/profile_header tab=spec:home.spec.json pending=1 opens=3 beeps=+11 back=+1
+VFILES H4-up sel=screen:profile/profile_header tab=spec:profile_header.spec.json pending=0 opens=4 beeps=+11 back=+2
+# ボタン（I2j）。opens・back はマウスの押しで H4 の送りを終えた後からの数、last2 はタブの列の最後の 2 つ
+# M: keys.json で mouse6 にも file.next を付け、1 秒空けて 2 回押す（どちらもすぐ離し、止まりで開く）。送りのボタンの押しは送りを終えないので、1 つの送りで同じタブ、戻るは 1 回
+VFILES M1 sel=screen:home tab=spec:home.spec.json pending=0 opens=1 back=+1 last2='spec:home.spec.json|spec:profile_header.spec.json'
+VFILES M2 sel=screen:login tab=spec:login.spec.json pending=0 opens=2 back=+1 last2='spec:profile_header.spec.json|spec:login.spec.json'
+# K: 送りの途中（一覧が動いて、まだ開いていない）に fps のボタン 5（history.back）。窓が先に送りを開かずに終え、その後に戻るが働く（M1 の前のページへ）
+VFILES K-moved sel=screen:profile tab=spec:login.spec.json pending=1 opens=2 back=+1 last2='spec:profile_header.spec.json|spec:login.spec.json'
+VFILES K-back sel=screen:profile/profile_header tab=spec:profile_header.spec.json pending=0 opens=2 back=+0 last2='spec:profile_header.spec.json|spec:login.spec.json'
+# M3・M4（I2k）: keys.json で mouse7 にも file.prev を付ける。K で戻ったページから ⇧W で新しい送り（止まりで開き、戻るに 1 回）、その途中で mouse7 を押す。送りは続き、同じタブで、戻るは 1 回のまま。opens・back は M3 の前からの数
+VFILES M3 sel=screen:profile/profile_form tab=spec:profile_form.spec.json pending=0 opens=1 back=+1 last2='spec:login.spec.json|spec:profile_form.spec.json'
+VFILES M4 sel=screen:profile tab=spec:profile.spec.json pending=0 opens=2 back=+1 last2='spec:login.spec.json|spec:profile.spec.json'
+# I3b: 左の一覧にフォーカスがある時の ↑↓（k j、fps の w s）も ⇧W・⇧S と同じ送り。キーは窓に渡し（軽く叩く時は押しと離し）、止まりの時計は手で進める。opens・back は L-start からの数
+# classic（KeyMap.apply で作る）。タブを全部閉じ、web の ApiClient.ts を 1 つ開き、一覧は ios の ApiClient.swift
+VFILES L-start sel=file:ApiClient.swift tabs=1 tab=ApiClient.ts reuse=- pending=0 opens=0 back=+0
+# L1: ↓ ↓ j を 0.08 秒あけて叩く。一覧は 3 行進み、止まるまで開かない。止まりで 1 回開く（新しいタブが使い回しのタブ）。戻るは 1 回
+VFILES L1-taps sel=file:RegisterUseCase.swift tabs=1 tab=ApiClient.ts reuse=- pending=1 opens=0 back=+0
+VFILES L1-0.149 sel=file:RegisterUseCase.swift tabs=1 tab=ApiClient.ts reuse=- pending=1 opens=0 back=+0
+VFILES L1-stop sel=file:RegisterUseCase.swift tabs=2 tab=RegisterUseCase.swift reuse=1 pending=0 opens=1 back=+1
+# L2: ↓ を押し続ける（OS の繰り返し）。押している間に止まりが来ても開かない。離すとすぐ開く（同じタブ、戻るは 1 回のまま）
+VFILES L2-held-stop sel=file:RegisterViewModel.swift tabs=2 tab=RegisterUseCase.swift reuse=1 pending=1 opens=1 back=+1
+VFILES L2-held sel=file:UserRepository.swift tabs=2 tab=RegisterUseCase.swift reuse=1 pending=1 opens=1 back=+1
+VFILES L2-up sel=file:UserRepository.swift tabs=2 tab=UserRepository.swift reuse=1 pending=0 opens=2 back=+1
+# L5: フォルダの行（ios/Tests）に止まる。何も開かず、タブは前のファイルのまま。送りは続く（k でファイルへ戻ると同じタブ）
+VFILES L5-folder sel=dir:Tests tabs=2 tab=UserRepository.swift reuse=1 pending=0 opens=2 back=+1
+VFILES L5-back sel=file:UserRepository.swift tabs=2 tab=UserRepository.swift reuse=1 pending=0 opens=3 back=+1
+# 追跡していないファイルの行: 知らせを送りのタブで開く
+VFILES L-untracked sel=untracked:draft.txt tabs=2 tab=draft.txt reuse=1 pending=0 opens=4 back=+1
+# L7: 止まる前に Return。送りのタブで開き、そのタブは普通のタブになる（フォーカスはコードへ）。次の ↓ は新しい送りで、新しいタブ
+VFILES L7-return sel=file:.gitignore tabs=2 tab=.gitignore reuse=- pending=0 opens=5 back=+1
+VFILES L7-new sel=file:jui.config.json tabs=3 tab=jui.config.json reuse=2 pending=0 opens=6 back=+2
+# L6: 送りの途中で行をクリック。止まる前の行（.gitignore）は開かず、クリックした行がすぐ開き、送りは終わる。クリックは一覧の選択の変化と行の動作で 2 回開くが、戻るには 1 つ（I4h。行の動作の時は、そのファイルのページがもう出ているので積まない）。次の ↑ は新しい送りで、新しいタブ
+VFILES L6-moved sel=file:.gitignore tabs=3 tab=jui.config.json reuse=2 pending=1 opens=6 back=+2
+VFILES L6-click sel=file:vitest.config.mjs tabs=4 tab=vitest.config.mjs reuse=- pending=0 opens=6 back=+3
+VFILES L6-next sel=file:package.json tabs=5 tab=package.json reuse=4 pending=0 opens=7 back=+4
+# L4: 画面の一覧（classic の s）。画面の行に止まるとチェーンだけを替える（開かず、戻るにも積まない）。通り過ぎた画面では替えない。押している間の止まりでは替えず、離すと替える。chains は L-start からの数
+VFILES L4-first sel=screen:app_contracts tab=package.json pending=0 opens=7 chains=1 chain=app_contracts
+VFILES L4-taps sel=screen:login tab=package.json pending=1 opens=7 chains=1 chain=app_contracts
+VFILES L4-stop sel=screen:login tab=package.json pending=0 opens=7 chains=2 chain=login
+VFILES L4-held sel=screen:profile tab=package.json pending=1 opens=7 chains=2 chain=login
+VFILES L4-up sel=screen:profile tab=package.json pending=0 opens=7 chains=3 chain=profile
+# fps（keys.json）。タブを全部閉じ直して同じ所から。s ↓ j を叩き、止まりで新しいタブ
+VFILES L1f-start sel=file:ApiClient.swift tabs=1 tab=ApiClient.ts reuse=- pending=0 opens=7 back=+4
+VFILES L1f sel=file:RegisterUseCase.swift tabs=2 tab=RegisterUseCase.swift reuse=1 pending=0 opens=8 back=+5
+# LM: keys.json で mouse6 にも cursor.down を付け、送りの途中で押す。送りは続き、同じタブ
+VFILES LM-pressed sel=file:RegisterViewModel.swift tabs=2 tab=RegisterUseCase.swift reuse=1 pending=1 opens=8 back=+5
+VFILES LM sel=file:RegisterViewModel.swift tabs=2 tab=RegisterViewModel.swift reuse=1 pending=0 opens=9 back=+5
+# L3: ↓ で動いた後に ⇧S。同じ送りで同じタブ、戻るは増えない
+VFILES L3-moved sel=file:RegisterUseCase.swift tabs=2 tab=RegisterViewModel.swift reuse=1 pending=1 opens=9 back=+5
+VFILES L3 sel=file:RegisterUseCase.swift tabs=2 tab=RegisterUseCase.swift reuse=1 pending=0 opens=10 back=+5
+# L7（fps）: 止まる前に e。送りのタブで開いて普通のタブになる。次の s は新しいタブ
+VFILES L7f-e sel=file:PasswordStrength.swift tabs=2 tab=PasswordStrength.swift reuse=- pending=0 opens=11 back=+5
+VFILES L7f-new sel=file:RegisterUseCase.swift tabs=3 tab=RegisterUseCase.swift reuse=2 pending=0 opens=12 back=+6
+# 別のプロジェクトのタブが前（ここで作った別のプロジェクトの id の文書）: s は送りにせず、行をその場で開く（前のページは別のプロジェクトの戻るに積む）。今のプロジェクトのタブが前になった次の s は送り
+VFILES L-foreign-front sel=file:RegisterUseCase.swift tabs=4 tab=jui.config.json reuse=2 pending=0 opens=12 back=+6
+VFILES L-foreign sel=file:RegisterViewModel.swift tabs=5 tab=RegisterViewModel.swift reuse=- pending=0 opens=12 back=+6
+VFILES L-foreign-next sel=file:UserRepository.swift tabs=6 tab=UserRepository.swift reuse=5 pending=0 opens=13 back=+7
+# 変更の一覧が送りの途中で作り直された時（rebuildNav。行は新しくなり、選択は外れる）: 次の s は止まった行を種類とパスで探し直してそこから続く。パスの無い行（グループ）は探さず、開かずに送りを終え、s は一覧の選択（無いので最初の行）から新しい送りとして動く
+VFILES L-C-moved sel=gitFile:EmailNormalizer.ts tabs=6 tab=UserRepository.swift reuse=- pending=1 opens=13 back=+7
+VFILES L-C-rebuild sel=- tabs=6 tab=UserRepository.swift reuse=- pending=1 opens=13 back=+7
+VFILES L-C-next sel=gitFile:vitest.config.mjs tabs=7 tab=git:vitest.config.mjs reuse=6 pending=0 opens=14 back=+8
+VFILES L-C-norel sel=group:- tabs=7 tab=git:vitest.config.mjs reuse=6 pending=1 opens=14 back=+8
+VFILES L-C-norel-next sel=header:- tabs=7 tab=git:vitest.config.mjs reuse=- pending=1 opens=14 back=+8
+VFILES L-C-norel-stop sel=header:- tabs=7 tab=git:vitest.config.mjs reuse=- pending=0 opens=14 back=+8
+# I3c: ⇧S・⇧W も、送りがパスの無い行（見出し）に止まっている時に一覧が作り直されたら、探し直さずに送りを終え（reuse=-）、一覧の今の選択（作り直しの後は無し: ⇧S は最初のファイル、⇧W は最後のファイル）から新しい送りになる。止まりで新しいタブに開く。数はここから
+VFILES L-CS-open sel=gitFile:EmailNormalizer.ts tabs=2 tab=git:EmailNormalizer.ts reuse=1 pending=0 opens=1 back=+1
+VFILES L-CS-header sel=header:- tabs=2 tab=git:EmailNormalizer.ts reuse=1 pending=0 opens=1 back=+1
+VFILES L-CS-rebuild sel=- tabs=2 tab=git:EmailNormalizer.ts reuse=1 pending=0 opens=1 back=+1
+VFILES L-CS sel=gitFile:PasswordStrength.swift tabs=2 tab=git:EmailNormalizer.ts reuse=- pending=1 opens=1 back=+1
+VFILES L-CS-stop sel=gitFile:PasswordStrength.swift tabs=3 tab=git:PasswordStrength.swift reuse=2 pending=0 opens=2 back=+2
+VFILES L-CW-header sel=header:- tabs=3 tab=git:PasswordStrength.swift reuse=2 pending=0 opens=2 back=+2
+VFILES L-CW sel=gitFile:vitest.config.mjs tabs=3 tab=git:PasswordStrength.swift reuse=- pending=1 opens=2 back=+2
+VFILES L-CW-stop sel=gitFile:vitest.config.mjs tabs=4 tab=git:vitest.config.mjs reuse=3 pending=0 opens=3 back=+3
+# I3c（仕様の 5.2）: 画面の一覧で ↓ の後、止まる前に ⇧S。止まりは最後に一覧を動かした ⇧S のもので、画面の spec を開く（チェーンだけの止まりにはならない）。数はここから
+VFILES LS-moved sel=screen:home tabs=4 tab=git:vitest.config.mjs reuse=- pending=1 opens=0 back=+0 chains=0
+VFILES LS sel=screen:home tabs=5 tab=spec:home.spec.json reuse=4 pending=0 opens=1 back=+1 chains=0 chain=home
+# I3c（仕様の 5.3）: 新しい送りで ↓ が画面の行に止まるとチェーンだけを替え（開いた数にも戻るにも数えない）、続く ⇧S の画面がその送りの最初に開いた物（opens=1・戻るは +1・新しいタブ）。数はここから
+VFILES LT-chain sel=screen:profile tabs=5 tab=spec:home.spec.json reuse=- pending=0 opens=0 back=+0 chains=1 chain=profile
+VFILES LT-open sel=screen:profile/profile_form tabs=6 tab=spec:profile_form.spec.json reuse=5 pending=0 opens=1 back=+1 chains=1 chain=profile/profile_form
+# I3e: チェーンだけの止まりの後も同じ送りが続く。⇧S で A（profile）を新しいタブに開き（戻るは +1）、↓ で B（profile_form）に止まってチェーンだけを替え、⇧S の C（profile_header）は同じタブに入る（戻るは +1 のまま、タブの数も同じ）。数はここから
+VFILES LU-A sel=screen:profile tabs=7 tab=spec:profile.spec.json reuse=6 pending=0 opens=1 back=+1 chains=0 chain=profile
+VFILES LU-B sel=screen:profile/profile_form tabs=7 tab=spec:profile.spec.json reuse=6 pending=0 opens=1 back=+1 chains=1 chain=profile/profile_form
+VFILES LU-C sel=screen:profile/profile_header tabs=7 tab=spec:profile_header.spec.json reuse=6 pending=0 opens=2 back=+1 chains=1 chain=profile/profile_header
+@count * 0 VERIFY timeout
+@count * 0 VFILES skipped…

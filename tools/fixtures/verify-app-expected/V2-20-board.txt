@@ -1,0 +1,3 @@
+# 09 V2-20: unspec3, VBOARD — EmailNormalizer's unspecified branches counted per platform (the frame caption uses the
+# same count text as the box's lower tier, vUnspecCounts)
+VERIFY T2-noTests: … caption='検証なし: どのテストでも実行されない分岐がある（iOS 2・Android 2・Web 2）' …

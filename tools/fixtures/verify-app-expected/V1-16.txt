@@ -1,0 +1,4 @@
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=33 verified=26 ineffective=1 excluded=2 unspecified=2 unmeasured=1 broken=1
+VPART screen col=0 kind=screen verify=tests.screen rows=5 v=3 i=0 x=0 s=0 u=1 b=1 declared=1 tag=- name="register.json" label="会員登録"
+VROW screen s:register#created kind=uiCase state=unmeasured items=---- ios=passed android=passed web=skipped tag=- why="Web: 結果がない"
+VROW screen s:register#busy kind=uiCase state=broken items=---- ios=passed android=passed web=failed tag=- why="Web: 失敗"

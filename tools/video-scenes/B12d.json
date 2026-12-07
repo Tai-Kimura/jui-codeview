@@ -1,0 +1,29 @@
+{
+ "name": "B12d",
+ "launch": "R2",
+ "appearance": "light",
+ "end": 2.0,
+ "edits": ["rev-ps1", "rev-ps2"],
+ "prep": [
+  {"t": 0, "do": "key", "key": "c"},
+  {"t": 0.2, "do": "settle"},
+  {"t": 0.3, "do": "realWait", "s": 0.5},
+  {"t": 0.6, "do": "key", "key": "s"},
+  {"t": 0.75, "do": "key", "key": "s"},
+  {"t": 0.9, "do": "key", "key": "s"},
+  {"t": 1.05, "do": "key", "key": "s"},
+  {"t": 1.2, "do": "key", "key": "s"},
+  {"t": 1.35, "do": "key", "key": "s"},
+  {"t": 1.5, "do": "key", "key": "s"},
+  {"t": 1.65, "do": "key", "key": "s"},
+  {"t": 1.8, "do": "key", "key": "s"},
+  {"t": 1.95, "do": "key", "key": "s"},
+  {"t": 2.1, "do": "key", "key": "s"},
+  {"t": 2.25, "do": "key", "key": "s"},
+  {"t": 2.5, "do": "realWait", "s": 0.3}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "key", "key": "e"},
+  {"t": 1.0, "do": "key", "key": "v"}
+ ]
+}

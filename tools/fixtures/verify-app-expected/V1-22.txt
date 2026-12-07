@@ -1,0 +1,20 @@
+VSTALE screen=register stale=1
+VSCREEN app=<app> screen=register record=register spec=<specs>/register.spec.json subs=0 platforms=ios,android,web parts=10 none=1 total=33 verified=24 ineffective=1 excluded=2 unspecified=2 unmeasured=4 broken=0
+VPLAT ios run=fresh hash=<hash7.register.ios> changed=0 api=stale mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPLAT android run=fresh hash=<hash7.register.android> changed=0 api=stale mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPLAT web run=fresh hash=<hash7.register.web> changed=0 api=stale mutation=fresh complete=1 tests=found passed=14 failed=0 total=14
+VPART screen col=0 kind=screen verify=tests.screen rows=5 v=5 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="register.json" label="会員登録"
+VPART vm:onSubmit col=1 kind=method verify=tests.branch rows=8 v=6 i=1 x=1 s=0 u=0 b=0 declared=1 tag=- name="onSubmit" label="登録の送信。RegisterUseCase を呼ぶ。"
+VPART vm:onEmailChanged col=1 kind=method verify=tests.branch rows=4 v=4 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="onEmailChanged" label="メール入力。EmailNormalizer で全角を半角に変換してから形式を確認する。"
+VPART vm:onPasswordChanged col=1 kind=method verify=tests.branch rows=3 v=3 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="onPasswordChanged" label="パスワード入力。PasswordStrength で強度を判定する。"
+VPART uc:RegisterUseCase col=2 kind=useCase verify=byCallers(vm:onSubmit) rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="RegisterUseCase" label="登録処理"
+VPART helper:PasswordStrength col=2 kind=helper verify=tests.unit rows=4 v=4 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="PasswordStrength" label=""
+VPART helper:EmailNormalizer col=2 kind=helper verify=none rows=0 v=0 i=0 x=0 s=2 u=0 b=0 declared=0 tag=- name="EmailNormalizer" label=""
+VPART repo:UserRepository col=3 kind=repository verify=byCallers(vm:onSubmit) rows=0 v=0 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="UserRepository" label="会員の作成"
+VPART api:POST:/members col=4 kind=api verify=tests.response rows=5 v=0 i=0 x=1 s=0 u=4 b=0 declared=1 tag=- name="POST /members" label="会員作成 API"
+VPART app:ApiClient col=5 kind=appWide verify=tests.appUnit rows=2 v=2 i=0 x=0 s=0 u=0 b=0 declared=1 tag=- name="ApiClient" label=""
+VROW api:POST:/members r:201 kind=response state=unmeasured items=---- tag=- why="OpenAPI の文書が記録と違う"
+VROW api:POST:/members r:409 kind=response state=unmeasured items=---- tag=- why="OpenAPI の文書が記録と違う"
+VROW api:POST:/members r:422 kind=response state=unmeasured items=---- tag=- why="OpenAPI の文書が記録と違う"
+VROW api:POST:/members r:500 kind=response state=excluded items=---- tag=- why="spec で除外（excludedOutcomes）"
+VROW api:POST:/members r:503 kind=response state=unmeasured items=---- tag=- why="OpenAPI の文書が記録と違う"

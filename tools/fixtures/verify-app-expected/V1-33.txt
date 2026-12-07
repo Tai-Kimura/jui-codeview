@@ -1,0 +1,22 @@
+# exact: VPROBE VGENFILE VUNITFILES
+VPROBE tree=disk
+VGENFILE ios state=found rel=ios/Tests/Generated/RegisterBranchesTest.swift candidates=ios/Tests/Generated/RegisterBranchesTest.swift
+VGENFILE android state=found rel=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt candidates=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt
+VGENFILE web state=found rel=web/tests/unit/generated/register.branches.test.ts candidates=web/tests/unit/generated/register.branches.test.ts
+VUNITFILES PasswordStrength ios files=ios/Tests/Unit/PasswordStrengthContractTests.swift
+VUNITFILES PasswordStrength android files=android/app/src/test/java/com/example/unittests/PasswordStrengthContractTest.kt
+VUNITFILES PasswordStrength web files=web/tests/unit/contracts/PasswordStrength.contract.test.ts
+VPROBE tree=disk
+VGENFILE ios state=found rel=ios/Tests/Generated/RegisterBranchesTest.swift candidates=ios/Tests/Generated/RegisterBranchesTest.swift
+VGENFILE android state=found rel=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt candidates=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt
+VGENFILE web state=missing rel=- candidates=web/tests/unit/generated/register.branches.test.ts
+VUNITFILES PasswordStrength ios files=ios/Tests/Unit/PasswordStrengthContractTests.swift
+VUNITFILES PasswordStrength android files=android/app/src/test/java/com/example/unittests/PasswordStrengthContractTest.kt
+VUNITFILES PasswordStrength web files=web/tests/unit/contracts/PasswordStrength.contract.test.ts
+VPROBE tree=disk
+VGENFILE ios state=found rel=ios/Tests/Generated/RegisterBranchesTest.swift candidates=ios/Tests/Generated/RegisterBranchesTest.swift
+VGENFILE android state=found rel=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt candidates=android/app/src/test/java/com/example/branchtests/RegisterBranchesTest.kt
+VGENFILE web state=found rel=web/tests/unit/generated2/register.branches.test.ts candidates=web/tests/unit/generated2/register.branches.test.ts
+VUNITFILES PasswordStrength ios files=ios/Tests/Unit/PasswordStrengthContractTests.swift
+VUNITFILES PasswordStrength android files=android/app/src/test/java/com/example/unittests/PasswordStrengthContractTest.kt
+VUNITFILES PasswordStrength web files=web/tests/unit/contracts/moved/PasswordStrength.contract.test.ts

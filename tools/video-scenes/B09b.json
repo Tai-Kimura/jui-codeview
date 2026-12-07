@@ -1,0 +1,16 @@
+{
+ "name": "B09b",
+ "launch": "B",
+ "case": "all",
+ "appearance": "light",
+ "end": 12.0,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.4, "do": "click", "x": 660, "y": 370}
+ ],
+ "steps": [
+  {"t": 0.0, "do": "key", "key": "e"},
+  {"t": 6.0, "do": "key", "key": "w"},
+  {"t": 6.6, "do": "key", "key": "w"}
+ ]
+}

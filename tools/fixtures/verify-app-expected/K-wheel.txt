@@ -1,0 +1,75 @@
+# 03 11.2 T18 16: SpecCanvas.wheelWay の表（03 5.3・3.5.7）。手で解いて書いた。
+# 見出しの行: 並び side（横に送れる）axis（並びごとに与える、前の動きが残した向き。並びの間では持ち越さない。v 縦・h 横・z 拡大・- 無し）。
+# 各行: 番号 種類（- は phase の無いマウスのホイール、begin・maybegin・change・end・cancel は phase の .began・.mayBegin・.changed・.ended・.cancelled、
+# mbegin・momentum・mend・mcancel は慣性の .began・.changed・.ended・.cancelled）zoom（そのイベントで構成図の pointer.zoom の修飾が押されているか）
+# dx dy -> 行き先 新しい向き（reset は zoomAcc を消す）。
+KEYWHEEL cmd-pad side=1 axis=h
+KEYWHEEL cmd-pad 1 begin zoom=1 dx=0 dy=0 -> none axis=- reset
+KEYWHEEL cmd-pad 2 change zoom=1 dx=0 dy=3 -> zoom axis=z
+KEYWHEEL cmd-pad 3 change zoom=1 dx=2 dy=0 -> zoom axis=z
+KEYWHEEL cmd-pad 4 change zoom=1 dx=1 dy=-2 -> zoom axis=z
+KEYWHEEL cmd-pad 5 end zoom=1 dx=0 dy=0 -> zoom axis=z
+KEYWHEEL cmd-pad 6 mbegin zoom=1 dx=0 dy=-2 -> none axis=z
+KEYWHEEL cmd-pad 7 momentum zoom=1 dx=0 dy=-1 -> none axis=z
+KEYWHEEL cmd-pad 8 mend zoom=1 dx=0 dy=0 -> none axis=-
+KEYWHEEL cmd-pad-sideways side=1 axis=-
+KEYWHEEL cmd-pad-sideways 1 maybegin zoom=1 dx=0 dy=0 -> none axis=- reset
+KEYWHEEL cmd-pad-sideways 2 begin zoom=1 dx=4 dy=1 -> horizontal axis=h reset
+KEYWHEEL cmd-pad-sideways 3 change zoom=1 dx=3 dy=2 -> horizontal axis=h
+KEYWHEEL cmd-pad-sideways 4 change zoom=1 dx=0 dy=5 -> horizontal axis=h
+KEYWHEEL cmd-pad-sideways 5 end zoom=1 dx=0 dy=0 -> horizontal axis=h
+KEYWHEEL cmd-after-sideways side=1 axis=h
+KEYWHEEL cmd-after-sideways 1 begin zoom=1 dx=0 dy=0 -> none axis=- reset
+KEYWHEEL cmd-after-sideways 2 change zoom=1 dx=0 dy=3 -> zoom axis=z
+KEYWHEEL cmd-after-sideways 3 change zoom=1 dx=3 dy=0 -> zoom axis=z
+KEYWHEEL cmd-let-go side=1 axis=-
+KEYWHEEL cmd-let-go 1 begin zoom=1 dx=0 dy=0 -> none axis=- reset
+KEYWHEEL cmd-let-go 2 change zoom=1 dx=0 dy=3 -> zoom axis=z
+KEYWHEEL cmd-let-go 3 change zoom=0 dx=0 dy=2 -> zoom axis=z
+KEYWHEEL cmd-let-go 4 change zoom=0 dx=2 dy=0 -> zoom axis=z
+KEYWHEEL cmd-let-go 5 end zoom=0 dx=0 dy=0 -> zoom axis=z
+KEYWHEEL cmd-let-go 6 mbegin zoom=0 dx=0 dy=2 -> none axis=z
+KEYWHEEL cmd-let-go 7 momentum zoom=0 dx=0 dy=1 -> none axis=z
+KEYWHEEL cmd-let-go 8 mend zoom=0 dx=0 dy=0 -> none axis=-
+KEYWHEEL pad side=1 axis=-
+KEYWHEEL pad 1 begin zoom=0 dx=0 dy=0 -> none axis=- reset
+KEYWHEEL pad 2 change zoom=0 dx=1 dy=6 -> vertical axis=v
+KEYWHEEL pad 3 change zoom=0 dx=3 dy=0 -> vertical axis=v
+KEYWHEEL pad 4 end zoom=0 dx=0 dy=0 -> vertical axis=v
+KEYWHEEL pad 5 mbegin zoom=0 dx=3 dy=1 -> vertical axis=v
+KEYWHEEL pad 6 momentum zoom=0 dx=2 dy=1 -> vertical axis=v
+KEYWHEEL pad 7 mend zoom=0 dx=0 dy=1 -> vertical axis=-
+KEYWHEEL pad 8 change zoom=0 dx=3 dy=0 -> horizontal axis=h
+KEYWHEEL pad-then-cmd side=1 axis=-
+KEYWHEEL pad-then-cmd 1 begin zoom=0 dx=0 dy=0 -> none axis=- reset
+KEYWHEEL pad-then-cmd 2 change zoom=0 dx=0 dy=4 -> vertical axis=v
+KEYWHEEL pad-then-cmd 3 change zoom=1 dx=0 dy=3 -> vertical axis=v
+KEYWHEEL pad-then-cmd 4 end zoom=1 dx=0 dy=0 -> vertical axis=v
+KEYWHEEL pad-then-cmd 5 mbegin zoom=1 dx=0 dy=3 -> vertical axis=v
+KEYWHEEL pad-then-cmd 6 momentum zoom=1 dx=0 dy=2 -> vertical axis=v
+KEYWHEEL pad-then-cmd 7 mend zoom=1 dx=0 dy=1 -> vertical axis=-
+KEYWHEEL pad-maybe side=1 axis=h
+KEYWHEEL pad-maybe 1 maybegin zoom=0 dx=0 dy=0 -> none axis=- reset
+KEYWHEEL pad-maybe 2 cancel zoom=0 dx=0 dy=0 -> none axis=-
+KEYWHEEL pad-cancel side=1 axis=-
+KEYWHEEL pad-cancel 1 begin zoom=0 dx=0 dy=2 -> vertical axis=v reset
+KEYWHEEL pad-cancel 2 momentum zoom=0 dx=3 dy=0 -> vertical axis=v
+KEYWHEEL pad-cancel 3 mcancel zoom=0 dx=0 dy=0 -> vertical axis=-
+KEYWHEEL pad-narrow side=0 axis=v
+KEYWHEEL pad-narrow 1 begin zoom=0 dx=5 dy=0 -> vertical axis=h reset
+KEYWHEEL pad-narrow 2 change zoom=0 dx=5 dy=1 -> vertical axis=h
+KEYWHEEL cmd-pad-narrow side=0 axis=-
+KEYWHEEL cmd-pad-narrow 1 begin zoom=1 dx=0 dy=0 -> vertical axis=- reset
+KEYWHEEL cmd-pad-narrow 2 change zoom=1 dx=0 dy=3 -> zoom axis=z
+KEYWHEEL cmd-pad-narrow 3 change zoom=1 dx=4 dy=0 -> zoom axis=z
+KEYWHEEL wheel side=1 axis=z
+KEYWHEEL wheel 1 - zoom=0 dx=0 dy=1 -> vertical axis=z
+KEYWHEEL wheel 2 - zoom=0 dx=1 dy=0 -> horizontal axis=z
+KEYWHEEL wheel 3 - zoom=0 dx=0 dy=0 -> vertical axis=z
+KEYWHEEL cmd-wheel side=1 axis=-
+KEYWHEEL cmd-wheel 1 - zoom=1 dx=0 dy=1 -> zoom axis=-
+KEYWHEEL cmd-wheel 2 - zoom=1 dx=-1 dy=0 -> horizontal axis=-
+KEYWHEEL cmd-wheel 3 - zoom=1 dx=1 dy=1 -> zoom axis=-
+KEYWHEEL cmd-wheel-narrow side=0 axis=-
+KEYWHEEL cmd-wheel-narrow 1 - zoom=1 dx=0 dy=-1 -> zoom axis=-
+KEYWHEEL cmd-wheel-narrow 2 - zoom=1 dx=-1 dy=0 -> vertical axis=-

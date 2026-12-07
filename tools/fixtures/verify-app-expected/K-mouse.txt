@@ -1,0 +1,28 @@
+# 03 11.2 T18 21 (I 3.5): the mouse's buttons in keys.json (fps), a files launch: VERIFY keymap's lines, then the
+# KEYTABLE lines of the ids written and of history.back. mouseN is mouse3 to mouse8 (Mouse6 reads as mouse6, ⇧ is kept);
+# mouse2 and mouse9 are not keys; a button on a window's action, the canvas's or a mouse action is bad-chord; mouse5
+# given to tab.close is taken from history.back (fps's default); board.freeLook (an action held, real since I11, of
+# the scope board) takes mouse4 with no problem, and chat.talk (global, fps's t T mouse4 since I7) keeps it: an
+# overlap across scopes is not told (03 3.5.6 3, D12; on the board board.freeLook is found first). No reserved case since I7 (I11b's line went with I11, I12, I6 and I7). Written from
+# I-fps-design 3.5
+# and the handoff's 1.5. 完全に一致
+VERIFY keymap: read=ok
+VERIFY keymap problem=bad-chord id=dialog.copy chord=mouse7 text='dialog.copy は窓の中の操作なので、マウスのボタン（「mouse7」）は書けません。窓が出ている間は、ボタンでは何もしません。dialog.copy は既定のままにしています。'
+VERIFY keymap problem=bad-chord id=overlay.close chord=mouse3 text='overlay.close は窓の中の操作なので、マウスのボタン（「mouse3」）は書けません。窓が出ている間は、ボタンでは何もしません。overlay.close は既定のままにしています。'
+VERIFY keymap problem=bad-chord id=canvas.pageDown chord=mouse5 text='canvas.pageDown はキーでだけ動く操作なので、マウスのボタン（「mouse5」）は書けません。canvas.pageDown は既定のままにしています。'
+VERIFY keymap problem=bad-chord id=jump.test chord=mouse2 text='jump.test の「mouse2」はキーとして読めません。jump.test は既定のキーのままにしています。'
+VERIFY keymap problem=bad-chord id=find.next chord=cmd+mouse9 text='find.next の「cmd+mouse9」はキーとして読めません。find.next は既定のキーのままにしています。'
+VERIFY keymap problem=bad-chord id=pointer.jump chord=mouse4 text='pointer.jump にはクリックの形（例: cmd+click）だけを書けます。「mouse4」は使えないので、既定のままにしています。'
+VERIFY keymap problem=conflict-default id=tab.close chord=mouse5 text='マウスのボタン 5 を tab.close に使うため、history.back から外しました。'
+KEYTABLE dialog.copy scope=dialog keys='y cmd+c'
+KEYTABLE overlay.close scope=overlay keys='escape q p' fixed='escape'
+KEYTABLE canvas.pageDown scope=canvas keys='pagedown'
+KEYTABLE jump.test scope=global keys='B'
+KEYTABLE history.back scope=global keys='[ cmd+['
+KEYTABLE history.forward scope=global keys='] mouse6'
+KEYTABLE find.next scope=global keys='n cmd+g'
+KEYTABLE tab.close scope=global keys='mouse5'
+KEYTABLE board.toggle scope=global keys='g shift+mouse8'
+KEYTABLE chat.talk scope=global keys='t T mouse4' hold
+KEYTABLE board.freeLook scope=board keys='mouse4' hold
+KEYTABLE pointer.jump scope=pointer keys='cmd+click'

@@ -1,0 +1,2 @@
+{"type": "user", "isMeta": true, "timestamp": "2026-12-04T00:00:10.000Z", "origin": {"kind": "channel", "server": "plugin:jui-viz:jui-viz"}, "message": {"role": "user", "content": "<channel source=\"plugin:jui-viz:jui-viz\" sender=\"jui_viz_page\">\n次の指示です。\n</channel>"}}
+{"type": "assistant", "isSidechain": false, "timestamp": "2026-12-04T00:00:11.000Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "次の指示への返事。ここは出してはいけない。"}]}}

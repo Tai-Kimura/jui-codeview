@@ -1,0 +1,3 @@
+# exact: VSTALE VGITCALLS
+VSTALE screen=register stale=0
+VGITCALLS screen=register n=0 failed=1

@@ -1,0 +1,22 @@
+{
+ "name": "D20a",
+ "launch": "D",
+ "appearance": "dark",
+ "edits": ["two", "six"],
+ "end": 6.548,
+ "prep": [
+  {"t": 0, "do": "board"},
+  {"t": 0.5, "do": "click", "x": 660, "y": 370},
+  {"t": 0.8, "do": "key", "key": "f"},
+  {"t": 1.2, "do": "click", "x": 1050, "y": 370, "button": 2}
+ ],
+ "steps": [
+  {"t": 0.546, "do": "key", "key": "escape"},
+  {"t": 1.637, "do": "key", "key": "escape"},
+  {"t": 2.728, "do": "key", "key": "escape"},
+  {"t": 4.365, "do": "key", "key": "?"},
+  {"t": 5.057, "do": "move", "x": 900, "y": 500, "dur": 0.3},
+  {"t": 5.457, "do": "down", "button": 4},
+  {"t": 5.537, "do": "up", "button": 4}
+ ]
+}

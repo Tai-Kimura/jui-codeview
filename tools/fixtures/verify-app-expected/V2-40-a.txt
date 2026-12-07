@@ -1,0 +1,53 @@
+# 09 V2-40 a (I4, 03 15.4): VPLACES from no places.json, the fps keys, the settle clock moved by hand. Every PLACES line, in order. A spec opens with its first item selected (metadata, line 4 in both specs). The worktree has one app: its heading has no app's name (I4b)
+PLACES enter project=repo/ page=none
+PLACES read=missing keymap=fps projects=repo/,wt-places/,second/
+PLACES a0: project=repo/ head='repo/ ▾  repo  J' page=はじめに tab=0 tabs=0 app=repo beeps=0 enters=1 mode=tree navApp=-
+PLACES a1: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=1 app=repo beeps=0 enters=1 mode=tree navApp=-
+PLACES a2-back: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=2 app=repo beeps=0 enters=1 mode=tree navApp=-
+PLACES a2-crumb: crumb='RegisterViewModel › init()'
+# ⇧⌘D: the heading at once (the project only), nothing loaded yet
+PLACES a3-pending: project=repo/ head='wt-places/ ▾  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=2 app=repo beeps=0 enters=1 mode=tree navApp=-
+PLACES enter project=wt-places/ page=none
+PLACES a4-wt: project=wt-places/ head='wt-places/ ▾  J' page=はじめに tab=0 tabs=2 app=wt-places beeps=0 enters=2 mode=tree navApp=-
+# later-c C2: the welcome page has no crumb (not the repository's page's)
+PLACES a4-crumb: crumb=''
+# [ in the worktree: its own history is empty (the repository's is not used)
+PLACES a5-wt-back: project=wt-places/ head='wt-places/ ▾  J' page=はじめに tab=0 tabs=2 app=wt-places beeps=0 enters=2 mode=tree navApp=-
+PLACES a6-wt-file: project=wt-places/ head='wt-places/ ▾  J' page=web/src/viewmodels/RegisterViewModel.ts:12 tab=1 tabs=3 app=wt-places beeps=0 enters=2 mode=tree navApp=-
+# ⇧⌘S with one app: a beep
+PLACES a7-one-app: project=wt-places/ head='wt-places/ ▾  J' page=web/src/viewmodels/RegisterViewModel.ts:12 tab=1 tabs=3 app=wt-places beeps=1 enters=2 mode=tree navApp=-
+PLACES enter project=repo/ page=file
+PLACES a8-repo: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=3 app=repo beeps=1 enters=3 mode=tree navApp=-
+# back in the repository: its page's crumb again
+PLACES a8-crumb: crumb='RegisterViewModel › init()'
+# ] and [ : the repository's history as it was left
+PLACES a9-fwd: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/ApiClient.swift:5 tab=1 tabs=3 app=repo beeps=1 enters=3 mode=tree navApp=-
+PLACES a9-back: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=3 app=repo beeps=1 enters=3 mode=tree navApp=-
+# ⇧⌘D twice in a row: the heading follows each press; 0.29 s after the last nothing loads, at 0.3 s the last only
+PLACES a10-row1: project=repo/ head='wt-places/ ▾  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=3 app=repo beeps=1 enters=3 mode=tree navApp=-
+PLACES a10-row2: project=repo/ head='second/ ▾  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=3 app=repo beeps=1 enters=3 mode=tree navApp=-
+PLACES a10-wait: project=repo/ head='second/ ▾  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=3 app=repo beeps=1 enters=3 mode=tree navApp=-
+PLACES enter project=second/ page=none
+# the second app's folder: that app is the current one
+PLACES a11-second: project=second/ head='second/ ▾  second  J' page=はじめに tab=0 tabs=3 app=second beeps=1 enters=4 mode=tree navApp=-
+# ⇧⌘S: folder name order (the top, then second), round at the end; the heading at once
+PLACES a12-app-pending: project=second/ head='second/ ▾  repo  J' page=はじめに tab=0 tabs=3 app=repo beeps=1 enters=4 mode=tree navApp=-
+PLACES app project=second/ app=. page=first
+PLACES a13-app-root: project=second/ head='second/ ▾  repo  J' page=docs/screens/json/app_contracts.spec.json:4 tab=1 tabs=4 app=repo beeps=1 enters=4 mode=tree navApp=-
+PLACES app project=second/ app=second page=first
+PLACES a14-app-second: project=second/ head='second/ ▾  second  J' page=second/docs/screens/json/start.spec.json:4 tab=1 tabs=5 app=second beeps=1 enters=4 mode=tree navApp=-
+PLACES a15-note: project=second/ head='second/ ▾  second  J' page=second/notes.txt:3 tab=1 tabs=6 app=second beeps=1 enters=4 mode=tree navApp=-
+# ⇧⌘S three times in a row: one load, the last app's last page
+PLACES a16-row1: project=second/ head='second/ ▾  repo  J' page=second/notes.txt:3 tab=1 tabs=6 app=repo beeps=1 enters=4 mode=tree navApp=-
+PLACES a16-row2: project=second/ head='second/ ▾  second  J' page=second/notes.txt:3 tab=1 tabs=6 app=second beeps=1 enters=4 mode=tree navApp=-
+PLACES a16-row3: project=second/ head='second/ ▾  repo  J' page=second/notes.txt:3 tab=1 tabs=6 app=repo beeps=1 enters=4 mode=tree navApp=-
+PLACES a16-wait: project=second/ head='second/ ▾  repo  J' page=second/notes.txt:3 tab=1 tabs=6 app=repo beeps=1 enters=4 mode=tree navApp=-
+PLACES app project=second/ app=. page=file
+PLACES a17-app-root: project=second/ head='second/ ▾  repo  J' page=docs/screens/json/app_contracts.spec.json:4 tab=1 tabs=6 app=repo beeps=1 enters=4 mode=tree navApp=-
+# the screens list: the app's row opened and selected
+PLACES app project=second/ app=second page=file
+PLACES a18-screens: project=second/ head='second/ ▾  second  J' page=second/notes.txt:3 tab=1 tabs=6 app=second beeps=1 enters=4 mode=screens navApp=second
+PLACES enter project=repo/ page=file
+PLACES a19-repo: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:40 tab=1 tabs=6 app=repo beeps=1 enters=5 mode=screens navApp=-
+# later-c C2 (review): every tab closed: the 「タブがない」 page has no crumb (it was the file's before)
+PLACES a20-notabs: crumb=''

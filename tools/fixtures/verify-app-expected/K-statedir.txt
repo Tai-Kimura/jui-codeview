@@ -1,0 +1,3 @@
+# 03 11.2 T18 12: VKEYMAP statedir — シナリオでは --keys が無ければ <state-dir>/keys.json を読まない。順に現れる
+VERIFY keymap: read=off
+VERIFY KEYMAP-statedir-1-g: page=board …

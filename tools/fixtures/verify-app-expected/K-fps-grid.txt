@@ -1,0 +1,385 @@
+# 03 11.2 T18 18: KEYGRID — keys.json の preset を fps にした起動（15.1）の格子。表（K-fps-table）の fps の既定を、classic と同じ合わせ方（3.5.4）で引いたもの。I3 の ⇧WASD・⇧↑↓←→・⌃Tab ⌃⇧Tab・⌘⇧T は、ページの 3 つの塊（none と、範囲のある board・review）に出る（⇧ 付きの英字は plain と shift、⌘⇧T は ⌘⇧ を含む 4 つ）。完全に一致
+# 依頼 G を取り込んで（main 8f62305 の取り込み）、page の文脈の 'C' に chat.toggle（plain・shift）が入り、チャットの欄の 2 つの文脈（page.chat.input・page.chat.box）を canvas の前に足した（classic と同じ）
+# I5 で、ページの文脈に数字（session.slotN。plain・shift）・⌥ 数字（session.assignN。opt・opt+shift）・q（session.previous）・Q（session.nextWaiting）・⌘Return と ⌘テンキーの Enter（chat.sendFromPage。⌘ を含む 8 つ）が入り、各文脈の bound は 60 増えた。チャットの入力欄の Return・テンキーの Enter は、plain が chat.sendLeave、⌘ を含む 8 つが chat.send（bound は 16 増えた）
+KEYGRID dialog escape plain=dialog.cancel shift=dialog.cancel opt=dialog.cancel opt+shift=dialog.cancel ctrl=dialog.cancel ctrl+shift=dialog.cancel ctrl+opt=dialog.cancel ctrl+opt+shift=dialog.cancel cmd=dialog.cancel cmd+shift=dialog.cancel cmd+opt=dialog.cancel cmd+opt+shift=dialog.cancel cmd+ctrl=dialog.cancel cmd+ctrl+shift=dialog.cancel cmd+ctrl+opt=dialog.cancel cmd+ctrl+opt+shift=dialog.cancel
+KEYGRID dialog return plain=dialog.press shift=dialog.press opt=dialog.press opt+shift=dialog.press ctrl=dialog.press ctrl+shift=dialog.press ctrl+opt=dialog.press ctrl+opt+shift=dialog.press cmd=dialog.primary cmd+shift=dialog.primary cmd+opt=dialog.primary cmd+opt+shift=dialog.primary cmd+ctrl=dialog.primary cmd+ctrl+shift=dialog.primary cmd+ctrl+opt=dialog.primary cmd+ctrl+opt+shift=dialog.primary
+KEYGRID dialog kpenter plain=dialog.press shift=dialog.press opt=dialog.press opt+shift=dialog.press ctrl=dialog.press ctrl+shift=dialog.press ctrl+opt=dialog.press ctrl+opt+shift=dialog.press cmd=dialog.primary cmd+shift=dialog.primary cmd+opt=dialog.primary cmd+opt+shift=dialog.primary cmd+ctrl=dialog.primary cmd+ctrl+shift=dialog.primary cmd+ctrl+opt=dialog.primary cmd+ctrl+opt+shift=dialog.primary
+KEYGRID dialog tab plain=dialog.next shift=dialog.prev opt=dialog.next opt+shift=dialog.prev ctrl=dialog.next ctrl+shift=dialog.prev ctrl+opt=dialog.next ctrl+opt+shift=dialog.prev cmd=dialog.next cmd+shift=dialog.prev cmd+opt=dialog.next cmd+opt+shift=dialog.prev cmd+ctrl=dialog.next cmd+ctrl+shift=dialog.prev cmd+ctrl+opt=dialog.next cmd+ctrl+opt+shift=dialog.prev
+KEYGRID dialog space plain=dialog.pageDown shift=dialog.pageDown opt=dialog.pageDown opt+shift=dialog.pageDown ctrl=dialog.pageDown ctrl+shift=dialog.pageDown ctrl+opt=dialog.pageDown ctrl+opt+shift=dialog.pageDown cmd=dialog.pageDown cmd+shift=dialog.pageDown cmd+opt=dialog.pageDown cmd+opt+shift=dialog.pageDown cmd+ctrl=dialog.pageDown cmd+ctrl+shift=dialog.pageDown cmd+ctrl+opt=dialog.pageDown cmd+ctrl+opt+shift=dialog.pageDown
+KEYGRID dialog up plain=dialog.up shift=dialog.up opt=dialog.up opt+shift=dialog.up ctrl=dialog.up ctrl+shift=dialog.up ctrl+opt=dialog.up ctrl+opt+shift=dialog.up cmd=dialog.up cmd+shift=dialog.up cmd+opt=dialog.up cmd+opt+shift=dialog.up cmd+ctrl=dialog.up cmd+ctrl+shift=dialog.up cmd+ctrl+opt=dialog.up cmd+ctrl+opt+shift=dialog.up
+KEYGRID dialog down plain=dialog.down shift=dialog.down opt=dialog.down opt+shift=dialog.down ctrl=dialog.down ctrl+shift=dialog.down ctrl+opt=dialog.down ctrl+opt+shift=dialog.down cmd=dialog.down cmd+shift=dialog.down cmd+opt=dialog.down cmd+opt+shift=dialog.down cmd+ctrl=dialog.down cmd+ctrl+shift=dialog.down cmd+ctrl+opt=dialog.down cmd+ctrl+opt+shift=dialog.down
+KEYGRID dialog left plain=dialog.prev shift=dialog.prev opt=dialog.prev opt+shift=dialog.prev ctrl=dialog.prev ctrl+shift=dialog.prev ctrl+opt=dialog.prev ctrl+opt+shift=dialog.prev cmd=dialog.prev cmd+shift=dialog.prev cmd+opt=dialog.prev cmd+opt+shift=dialog.prev cmd+ctrl=dialog.prev cmd+ctrl+shift=dialog.prev cmd+ctrl+opt=dialog.prev cmd+ctrl+opt+shift=dialog.prev
+KEYGRID dialog right plain=dialog.next shift=dialog.next opt=dialog.next opt+shift=dialog.next ctrl=dialog.next ctrl+shift=dialog.next ctrl+opt=dialog.next ctrl+opt+shift=dialog.next cmd=dialog.next cmd+shift=dialog.next cmd+opt=dialog.next cmd+opt+shift=dialog.next cmd+ctrl=dialog.next cmd+ctrl+shift=dialog.next cmd+ctrl+opt=dialog.next cmd+ctrl+opt+shift=dialog.next
+KEYGRID dialog home plain=dialog.top shift=dialog.top opt=dialog.top opt+shift=dialog.top ctrl=dialog.top ctrl+shift=dialog.top ctrl+opt=dialog.top ctrl+opt+shift=dialog.top cmd=dialog.top cmd+shift=dialog.top cmd+opt=dialog.top cmd+opt+shift=dialog.top cmd+ctrl=dialog.top cmd+ctrl+shift=dialog.top cmd+ctrl+opt=dialog.top cmd+ctrl+opt+shift=dialog.top
+KEYGRID dialog end plain=dialog.bottom shift=dialog.bottom opt=dialog.bottom opt+shift=dialog.bottom ctrl=dialog.bottom ctrl+shift=dialog.bottom ctrl+opt=dialog.bottom ctrl+opt+shift=dialog.bottom cmd=dialog.bottom cmd+shift=dialog.bottom cmd+opt=dialog.bottom cmd+opt+shift=dialog.bottom cmd+ctrl=dialog.bottom cmd+ctrl+shift=dialog.bottom cmd+ctrl+opt=dialog.bottom cmd+ctrl+opt+shift=dialog.bottom
+KEYGRID dialog pageup plain=dialog.pageUp shift=dialog.pageUp opt=dialog.pageUp opt+shift=dialog.pageUp ctrl=dialog.pageUp ctrl+shift=dialog.pageUp ctrl+opt=dialog.pageUp ctrl+opt+shift=dialog.pageUp cmd=dialog.pageUp cmd+shift=dialog.pageUp cmd+opt=dialog.pageUp cmd+opt+shift=dialog.pageUp cmd+ctrl=dialog.pageUp cmd+ctrl+shift=dialog.pageUp cmd+ctrl+opt=dialog.pageUp cmd+ctrl+opt+shift=dialog.pageUp
+KEYGRID dialog pagedown plain=dialog.pageDown shift=dialog.pageDown opt=dialog.pageDown opt+shift=dialog.pageDown ctrl=dialog.pageDown ctrl+shift=dialog.pageDown ctrl+opt=dialog.pageDown ctrl+opt+shift=dialog.pageDown cmd=dialog.pageDown cmd+shift=dialog.pageDown cmd+opt=dialog.pageDown cmd+opt+shift=dialog.pageDown cmd+ctrl=dialog.pageDown cmd+ctrl+shift=dialog.pageDown cmd+ctrl+opt=dialog.pageDown cmd+ctrl+opt+shift=dialog.pageDown
+KEYGRID dialog 'C' cmd=dialog.copy cmd+shift=dialog.copy cmd+opt=dialog.copy cmd+opt+shift=dialog.copy cmd+ctrl=dialog.copy cmd+ctrl+shift=dialog.copy cmd+ctrl+opt=dialog.copy cmd+ctrl+opt+shift=dialog.copy
+KEYGRID dialog 'Q' cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID dialog 'c' plain=dialog.toggleCheck shift=dialog.toggleCheck opt=dialog.toggleCheck opt+shift=dialog.toggleCheck ctrl=dialog.toggleCheck ctrl+shift=dialog.toggleCheck ctrl+opt=dialog.toggleCheck ctrl+opt+shift=dialog.toggleCheck cmd=dialog.copy cmd+shift=dialog.copy cmd+opt=dialog.copy cmd+opt+shift=dialog.copy cmd+ctrl=dialog.copy cmd+ctrl+shift=dialog.copy cmd+ctrl+opt=dialog.copy cmd+ctrl+opt+shift=dialog.copy
+KEYGRID dialog 'j' plain=dialog.down shift=dialog.down opt=dialog.down opt+shift=dialog.down ctrl=dialog.down ctrl+shift=dialog.down ctrl+opt=dialog.down ctrl+opt+shift=dialog.down cmd=dialog.down cmd+shift=dialog.down cmd+opt=dialog.down cmd+opt+shift=dialog.down cmd+ctrl=dialog.down cmd+ctrl+shift=dialog.down cmd+ctrl+opt=dialog.down cmd+ctrl+opt+shift=dialog.down
+KEYGRID dialog 'k' plain=dialog.up shift=dialog.up opt=dialog.up opt+shift=dialog.up ctrl=dialog.up ctrl+shift=dialog.up ctrl+opt=dialog.up ctrl+opt+shift=dialog.up cmd=dialog.up cmd+shift=dialog.up cmd+opt=dialog.up cmd+opt+shift=dialog.up cmd+ctrl=dialog.up cmd+ctrl+shift=dialog.up cmd+ctrl+opt=dialog.up cmd+ctrl+opt+shift=dialog.up
+KEYGRID dialog 'p' plain=dialog.pickTarget shift=dialog.pickTarget opt=dialog.pickTarget opt+shift=dialog.pickTarget ctrl=dialog.pickTarget ctrl+shift=dialog.pickTarget ctrl+opt=dialog.pickTarget ctrl+opt+shift=dialog.pickTarget cmd=dialog.pickTarget cmd+shift=dialog.pickTarget cmd+opt=dialog.pickTarget cmd+opt+shift=dialog.pickTarget cmd+ctrl=dialog.pickTarget cmd+ctrl+shift=dialog.pickTarget cmd+ctrl+opt=dialog.pickTarget cmd+ctrl+opt+shift=dialog.pickTarget
+KEYGRID dialog 'q' cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID dialog 's' plain=dialog.down shift=dialog.down opt=dialog.down opt+shift=dialog.down ctrl=dialog.down ctrl+shift=dialog.down ctrl+opt=dialog.down ctrl+opt+shift=dialog.down cmd=dialog.down cmd+shift=dialog.down cmd+opt=dialog.down cmd+opt+shift=dialog.down cmd+ctrl=dialog.down cmd+ctrl+shift=dialog.down cmd+ctrl+opt=dialog.down cmd+ctrl+opt+shift=dialog.down
+KEYGRID dialog 'w' plain=dialog.up shift=dialog.up opt=dialog.up opt+shift=dialog.up ctrl=dialog.up ctrl+shift=dialog.up ctrl+opt=dialog.up ctrl+opt+shift=dialog.up cmd=dialog.up cmd+shift=dialog.up cmd+opt=dialog.up cmd+opt+shift=dialog.up cmd+ctrl=dialog.up cmd+ctrl+shift=dialog.up cmd+ctrl+opt=dialog.up cmd+ctrl+opt+shift=dialog.up
+KEYGRID dialog 'y' plain=dialog.copy shift=dialog.copy opt=dialog.copy opt+shift=dialog.copy ctrl=dialog.copy ctrl+shift=dialog.copy ctrl+opt=dialog.copy ctrl+opt+shift=dialog.copy cmd=dialog.copy cmd+shift=dialog.copy cmd+opt=dialog.copy cmd+opt+shift=dialog.copy cmd+ctrl=dialog.copy cmd+ctrl+shift=dialog.copy cmd+ctrl+opt=dialog.copy cmd+ctrl+opt+shift=dialog.copy
+KEYGRID sum dialog events=1824 bound=344
+KEYGRID dialog.executing 'Q' cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID dialog.executing 'q' cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID sum dialog.executing events=1824 bound=16
+KEYGRID overlay escape plain=overlay.close shift=overlay.close opt=overlay.close opt+shift=overlay.close ctrl=overlay.close ctrl+shift=overlay.close ctrl+opt=overlay.close ctrl+opt+shift=overlay.close cmd=overlay.close cmd+shift=overlay.close cmd+opt=overlay.close cmd+opt+shift=overlay.close cmd+ctrl=overlay.close cmd+ctrl+shift=overlay.close cmd+ctrl+opt=overlay.close cmd+ctrl+opt+shift=overlay.close
+KEYGRID overlay return plain=overlay.pick shift=overlay.pick opt=overlay.pick opt+shift=overlay.pick ctrl=overlay.pick ctrl+shift=overlay.pick ctrl+opt=overlay.pick ctrl+opt+shift=overlay.pick cmd=overlay.pick cmd+shift=overlay.pick cmd+opt=overlay.pick cmd+opt+shift=overlay.pick cmd+ctrl=overlay.pick cmd+ctrl+shift=overlay.pick cmd+ctrl+opt=overlay.pick cmd+ctrl+opt+shift=overlay.pick
+KEYGRID overlay kpenter plain=overlay.pick shift=overlay.pick opt=overlay.pick opt+shift=overlay.pick ctrl=overlay.pick ctrl+shift=overlay.pick ctrl+opt=overlay.pick ctrl+opt+shift=overlay.pick cmd=overlay.pick cmd+shift=overlay.pick cmd+opt=overlay.pick cmd+opt+shift=overlay.pick cmd+ctrl=overlay.pick cmd+ctrl+shift=overlay.pick cmd+ctrl+opt=overlay.pick cmd+ctrl+opt+shift=overlay.pick
+KEYGRID overlay up plain=overlay.up shift=overlay.up opt=overlay.up opt+shift=overlay.up ctrl=overlay.up ctrl+shift=overlay.up ctrl+opt=overlay.up ctrl+opt+shift=overlay.up cmd=overlay.up cmd+shift=overlay.up cmd+opt=overlay.up cmd+opt+shift=overlay.up cmd+ctrl=overlay.up cmd+ctrl+shift=overlay.up cmd+ctrl+opt=overlay.up cmd+ctrl+opt+shift=overlay.up
+KEYGRID overlay down plain=overlay.down shift=overlay.down opt=overlay.down opt+shift=overlay.down ctrl=overlay.down ctrl+shift=overlay.down ctrl+opt=overlay.down ctrl+opt+shift=overlay.down cmd=overlay.down cmd+shift=overlay.down cmd+opt=overlay.down cmd+opt+shift=overlay.down cmd+ctrl=overlay.down cmd+ctrl+shift=overlay.down cmd+ctrl+opt=overlay.down cmd+ctrl+opt+shift=overlay.down
+KEYGRID overlay '0' plain=overlay.slot10 shift=overlay.slot10 opt=overlay.assign10 opt+shift=overlay.assign10 ctrl=overlay.slot10 ctrl+shift=overlay.slot10 cmd=overlay.slot10 cmd+shift=overlay.slot10 cmd+ctrl=overlay.slot10 cmd+ctrl+shift=overlay.slot10
+KEYGRID overlay '1' plain=overlay.slot1 shift=overlay.slot1 opt=overlay.assign1 opt+shift=overlay.assign1 ctrl=overlay.slot1 ctrl+shift=overlay.slot1 cmd=overlay.slot1 cmd+shift=overlay.slot1 cmd+ctrl=overlay.slot1 cmd+ctrl+shift=overlay.slot1
+KEYGRID overlay '2' plain=overlay.slot2 shift=overlay.slot2 opt=overlay.assign2 opt+shift=overlay.assign2 ctrl=overlay.slot2 ctrl+shift=overlay.slot2 cmd=overlay.slot2 cmd+shift=overlay.slot2 cmd+ctrl=overlay.slot2 cmd+ctrl+shift=overlay.slot2
+KEYGRID overlay '3' plain=overlay.slot3 shift=overlay.slot3 opt=overlay.assign3 opt+shift=overlay.assign3 ctrl=overlay.slot3 ctrl+shift=overlay.slot3 cmd=overlay.slot3 cmd+shift=overlay.slot3 cmd+ctrl=overlay.slot3 cmd+ctrl+shift=overlay.slot3
+KEYGRID overlay '4' plain=overlay.slot4 shift=overlay.slot4 opt=overlay.assign4 opt+shift=overlay.assign4 ctrl=overlay.slot4 ctrl+shift=overlay.slot4 cmd=overlay.slot4 cmd+shift=overlay.slot4 cmd+ctrl=overlay.slot4 cmd+ctrl+shift=overlay.slot4
+KEYGRID overlay '5' plain=overlay.slot5 shift=overlay.slot5 opt=overlay.assign5 opt+shift=overlay.assign5 ctrl=overlay.slot5 ctrl+shift=overlay.slot5 cmd=overlay.slot5 cmd+shift=overlay.slot5 cmd+ctrl=overlay.slot5 cmd+ctrl+shift=overlay.slot5
+KEYGRID overlay '6' plain=overlay.slot6 shift=overlay.slot6 opt=overlay.assign6 opt+shift=overlay.assign6 ctrl=overlay.slot6 ctrl+shift=overlay.slot6 cmd=overlay.slot6 cmd+shift=overlay.slot6 cmd+ctrl=overlay.slot6 cmd+ctrl+shift=overlay.slot6
+KEYGRID overlay '7' plain=overlay.slot7 shift=overlay.slot7 opt=overlay.assign7 opt+shift=overlay.assign7 ctrl=overlay.slot7 ctrl+shift=overlay.slot7 cmd=overlay.slot7 cmd+shift=overlay.slot7 cmd+ctrl=overlay.slot7 cmd+ctrl+shift=overlay.slot7
+KEYGRID overlay '8' plain=overlay.slot8 shift=overlay.slot8 opt=overlay.assign8 opt+shift=overlay.assign8 ctrl=overlay.slot8 ctrl+shift=overlay.slot8 cmd=overlay.slot8 cmd+shift=overlay.slot8 cmd+ctrl=overlay.slot8 cmd+ctrl+shift=overlay.slot8
+KEYGRID overlay '9' plain=overlay.slot9 shift=overlay.slot9 opt=overlay.assign9 opt+shift=overlay.assign9 ctrl=overlay.slot9 ctrl+shift=overlay.slot9 cmd=overlay.slot9 cmd+shift=overlay.slot9 cmd+ctrl=overlay.slot9 cmd+ctrl+shift=overlay.slot9
+KEYGRID overlay 'A' cmd+shift=overlay.prevProject cmd+opt+shift=overlay.prevProject cmd+ctrl+shift=overlay.prevProject cmd+ctrl+opt+shift=overlay.prevProject
+KEYGRID overlay 'D' cmd+shift=overlay.nextProject cmd+opt+shift=overlay.nextProject cmd+ctrl+shift=overlay.nextProject cmd+ctrl+opt+shift=overlay.nextProject
+KEYGRID overlay 'a' cmd+shift=overlay.prevProject cmd+opt+shift=overlay.prevProject cmd+ctrl+shift=overlay.prevProject cmd+ctrl+opt+shift=overlay.prevProject
+KEYGRID overlay 'd' cmd+shift=overlay.nextProject cmd+opt+shift=overlay.nextProject cmd+ctrl+shift=overlay.nextProject cmd+ctrl+opt+shift=overlay.nextProject
+KEYGRID overlay 'e' plain=overlay.pick shift=overlay.pick opt=overlay.pick opt+shift=overlay.pick ctrl=overlay.pick ctrl+shift=overlay.pick ctrl+opt=overlay.pick ctrl+opt+shift=overlay.pick cmd=overlay.pick cmd+shift=overlay.pick cmd+opt=overlay.pick cmd+opt+shift=overlay.pick cmd+ctrl=overlay.pick cmd+ctrl+shift=overlay.pick cmd+ctrl+opt=overlay.pick cmd+ctrl+opt+shift=overlay.pick
+KEYGRID overlay 'j' plain=overlay.down shift=overlay.down opt=overlay.down opt+shift=overlay.down ctrl=overlay.down ctrl+shift=overlay.down ctrl+opt=overlay.down ctrl+opt+shift=overlay.down cmd=overlay.down cmd+shift=overlay.down cmd+opt=overlay.down cmd+opt+shift=overlay.down cmd+ctrl=overlay.down cmd+ctrl+shift=overlay.down cmd+ctrl+opt=overlay.down cmd+ctrl+opt+shift=overlay.down
+KEYGRID overlay 'k' plain=overlay.up shift=overlay.up opt=overlay.up opt+shift=overlay.up ctrl=overlay.up ctrl+shift=overlay.up ctrl+opt=overlay.up ctrl+opt+shift=overlay.up cmd=overlay.up cmd+shift=overlay.up cmd+opt=overlay.up cmd+opt+shift=overlay.up cmd+ctrl=overlay.up cmd+ctrl+shift=overlay.up cmd+ctrl+opt=overlay.up cmd+ctrl+opt+shift=overlay.up
+KEYGRID overlay 'l' plain=overlay.closeLegend shift=overlay.closeLegend opt=overlay.closeLegend opt+shift=overlay.closeLegend ctrl=overlay.closeLegend ctrl+shift=overlay.closeLegend ctrl+opt=overlay.closeLegend ctrl+opt+shift=overlay.closeLegend cmd=overlay.closeLegend cmd+shift=overlay.closeLegend cmd+opt=overlay.closeLegend cmd+opt+shift=overlay.closeLegend cmd+ctrl=overlay.closeLegend cmd+ctrl+shift=overlay.closeLegend cmd+ctrl+opt=overlay.closeLegend cmd+ctrl+opt+shift=overlay.closeLegend
+KEYGRID overlay 'p' plain=overlay.close shift=overlay.close opt=overlay.close opt+shift=overlay.close ctrl=overlay.close ctrl+shift=overlay.close ctrl+opt=overlay.close ctrl+opt+shift=overlay.close cmd=overlay.close cmd+shift=overlay.close cmd+opt=overlay.close cmd+opt+shift=overlay.close cmd+ctrl=overlay.close cmd+ctrl+shift=overlay.close cmd+ctrl+opt=overlay.close cmd+ctrl+opt+shift=overlay.close
+KEYGRID overlay 'q' plain=overlay.close shift=overlay.close opt=overlay.close opt+shift=overlay.close ctrl=overlay.close ctrl+shift=overlay.close ctrl+opt=overlay.close ctrl+opt+shift=overlay.close cmd=overlay.close cmd+shift=overlay.close cmd+opt=overlay.close cmd+opt+shift=overlay.close cmd+ctrl=overlay.close cmd+ctrl+shift=overlay.close cmd+ctrl+opt=overlay.close cmd+ctrl+opt+shift=overlay.close
+KEYGRID overlay 's' plain=overlay.down shift=overlay.down opt=overlay.down opt+shift=overlay.down ctrl=overlay.down ctrl+shift=overlay.down ctrl+opt=overlay.down ctrl+opt+shift=overlay.down cmd=overlay.down cmd+shift=overlay.down cmd+opt=overlay.down cmd+opt+shift=overlay.down cmd+ctrl=overlay.down cmd+ctrl+shift=overlay.down cmd+ctrl+opt=overlay.down cmd+ctrl+opt+shift=overlay.down
+KEYGRID overlay 'w' plain=overlay.up shift=overlay.up opt=overlay.up opt+shift=overlay.up ctrl=overlay.up ctrl+shift=overlay.up ctrl+opt=overlay.up ctrl+opt+shift=overlay.up cmd=overlay.up cmd+shift=overlay.up cmd+opt=overlay.up cmd+opt+shift=overlay.up cmd+ctrl=overlay.up cmd+ctrl+shift=overlay.up cmd+ctrl+opt=overlay.up cmd+ctrl+opt+shift=overlay.up
+KEYGRID overlay '{' plain=overlay.prevProject shift=overlay.prevProject opt=overlay.prevProject opt+shift=overlay.prevProject ctrl=overlay.prevProject ctrl+shift=overlay.prevProject ctrl+opt=overlay.prevProject ctrl+opt+shift=overlay.prevProject cmd=overlay.prevProject cmd+shift=overlay.prevProject cmd+opt=overlay.prevProject cmd+opt+shift=overlay.prevProject cmd+ctrl=overlay.prevProject cmd+ctrl+shift=overlay.prevProject cmd+ctrl+opt=overlay.prevProject cmd+ctrl+opt+shift=overlay.prevProject
+KEYGRID overlay '}' plain=overlay.nextProject shift=overlay.nextProject opt=overlay.nextProject opt+shift=overlay.nextProject ctrl=overlay.nextProject ctrl+shift=overlay.nextProject ctrl+opt=overlay.nextProject ctrl+opt+shift=overlay.nextProject cmd=overlay.nextProject cmd+shift=overlay.nextProject cmd+opt=overlay.nextProject cmd+opt+shift=overlay.nextProject cmd+ctrl=overlay.nextProject cmd+ctrl+shift=overlay.nextProject cmd+ctrl+opt=overlay.nextProject cmd+ctrl+opt+shift=overlay.nextProject
+KEYGRID sum overlay events=1824 bound=356
+KEYGRID overlay.typing escape plain=overlay.close shift=overlay.close opt=overlay.close opt+shift=overlay.close ctrl=overlay.close ctrl+shift=overlay.close ctrl+opt=overlay.close ctrl+opt+shift=overlay.close cmd=overlay.close cmd+shift=overlay.close cmd+opt=overlay.close cmd+opt+shift=overlay.close cmd+ctrl=overlay.close cmd+ctrl+shift=overlay.close cmd+ctrl+opt=overlay.close cmd+ctrl+opt+shift=overlay.close
+KEYGRID overlay.typing return plain=overlay.pick shift=overlay.pick opt=overlay.pick opt+shift=overlay.pick ctrl=overlay.pick ctrl+shift=overlay.pick ctrl+opt=overlay.pick ctrl+opt+shift=overlay.pick cmd=overlay.pick cmd+shift=overlay.pick cmd+opt=overlay.pick cmd+opt+shift=overlay.pick cmd+ctrl=overlay.pick cmd+ctrl+shift=overlay.pick cmd+ctrl+opt=overlay.pick cmd+ctrl+opt+shift=overlay.pick
+KEYGRID overlay.typing kpenter plain=overlay.pick shift=overlay.pick opt=overlay.pick opt+shift=overlay.pick ctrl=overlay.pick ctrl+shift=overlay.pick ctrl+opt=overlay.pick ctrl+opt+shift=overlay.pick cmd=overlay.pick cmd+shift=overlay.pick cmd+opt=overlay.pick cmd+opt+shift=overlay.pick cmd+ctrl=overlay.pick cmd+ctrl+shift=overlay.pick cmd+ctrl+opt=overlay.pick cmd+ctrl+opt+shift=overlay.pick
+KEYGRID overlay.typing up plain=overlay.up shift=overlay.up opt=overlay.up opt+shift=overlay.up ctrl=overlay.up ctrl+shift=overlay.up ctrl+opt=overlay.up ctrl+opt+shift=overlay.up cmd=overlay.up cmd+shift=overlay.up cmd+opt=overlay.up cmd+opt+shift=overlay.up cmd+ctrl=overlay.up cmd+ctrl+shift=overlay.up cmd+ctrl+opt=overlay.up cmd+ctrl+opt+shift=overlay.up
+KEYGRID overlay.typing down plain=overlay.down shift=overlay.down opt=overlay.down opt+shift=overlay.down ctrl=overlay.down ctrl+shift=overlay.down ctrl+opt=overlay.down ctrl+opt+shift=overlay.down cmd=overlay.down cmd+shift=overlay.down cmd+opt=overlay.down cmd+opt+shift=overlay.down cmd+ctrl=overlay.down cmd+ctrl+shift=overlay.down cmd+ctrl+opt=overlay.down cmd+ctrl+opt+shift=overlay.down
+KEYGRID overlay.typing 'A' cmd+shift=overlay.prevProject cmd+opt+shift=overlay.prevProject cmd+ctrl+shift=overlay.prevProject cmd+ctrl+opt+shift=overlay.prevProject
+KEYGRID overlay.typing 'D' cmd+shift=overlay.nextProject cmd+opt+shift=overlay.nextProject cmd+ctrl+shift=overlay.nextProject cmd+ctrl+opt+shift=overlay.nextProject
+KEYGRID overlay.typing 'a' cmd+shift=overlay.prevProject cmd+opt+shift=overlay.prevProject cmd+ctrl+shift=overlay.prevProject cmd+ctrl+opt+shift=overlay.prevProject
+KEYGRID overlay.typing 'd' cmd+shift=overlay.nextProject cmd+opt+shift=overlay.nextProject cmd+ctrl+shift=overlay.nextProject cmd+ctrl+opt+shift=overlay.nextProject
+KEYGRID overlay.typing 's' ctrl=overlay.down ctrl+shift=overlay.down ctrl+opt=overlay.down ctrl+opt+shift=overlay.down
+KEYGRID overlay.typing 'w' ctrl=overlay.up ctrl+shift=overlay.up ctrl+opt=overlay.up ctrl+opt+shift=overlay.up
+KEYGRID sum overlay.typing events=1824 bound=104
+KEYGRID page.nav.none return plain=item.open shift=item.open cmd=chat.sendFromPage cmd+shift=chat.sendFromPage cmd+opt=chat.sendFromPage cmd+opt+shift=chat.sendFromPage cmd+ctrl=chat.sendFromPage cmd+ctrl+shift=chat.sendFromPage cmd+ctrl+opt=chat.sendFromPage cmd+ctrl+opt+shift=chat.sendFromPage
+KEYGRID page.nav.none kpenter plain=item.open shift=item.open cmd=chat.sendFromPage cmd+shift=chat.sendFromPage cmd+opt=chat.sendFromPage cmd+opt+shift=chat.sendFromPage cmd+ctrl=chat.sendFromPage cmd+ctrl+shift=chat.sendFromPage cmd+ctrl+opt=chat.sendFromPage cmd+ctrl+opt+shift=chat.sendFromPage
+KEYGRID page.nav.none tab plain=focus.next shift=focus.prev ctrl=tab.next ctrl+shift=tab.prev ctrl+opt=tab.next ctrl+opt+shift=tab.prev
+KEYGRID page.nav.none space plain=attention.next shift=item.fold
+KEYGRID page.nav.none up plain=cursor.up shift=file.prev
+KEYGRID page.nav.none down plain=cursor.down shift=file.next
+KEYGRID page.nav.none left plain=cursor.left shift=tab.prev
+KEYGRID page.nav.none right plain=cursor.right shift=tab.next
+KEYGRID page.nav.none home plain=page.top shift=page.top
+KEYGRID page.nav.none end plain=page.bottom shift=page.bottom
+KEYGRID page.nav.none '$' plain=line.end shift=line.end
+KEYGRID page.nav.none '+' cmd=board.zoomIn cmd+shift=board.zoomIn cmd+opt=board.zoomIn cmd+opt+shift=board.zoomIn cmd+ctrl=board.zoomIn cmd+ctrl+shift=board.zoomIn cmd+ctrl+opt=board.zoomIn cmd+ctrl+opt+shift=board.zoomIn
+KEYGRID page.nav.none ',' plain=change.prev shift=change.prev
+KEYGRID page.nav.none '-' cmd=board.zoomOut cmd+shift=board.zoomOut cmd+opt=board.zoomOut cmd+opt+shift=board.zoomOut cmd+ctrl=board.zoomOut cmd+ctrl+shift=board.zoomOut cmd+ctrl+opt=board.zoomOut cmd+ctrl+opt+shift=board.zoomOut
+KEYGRID page.nav.none '.' plain=change.next shift=change.next
+KEYGRID page.nav.none '/' plain=find.open shift=find.open
+KEYGRID page.nav.none '0' plain=session.slot10 shift=session.slot10 opt=session.assign10 opt+shift=session.assign10 cmd=board.zoomReset cmd+shift=board.zoomReset cmd+opt=board.zoomFit cmd+opt+shift=board.zoomFit cmd+ctrl=board.zoomReset cmd+ctrl+shift=board.zoomReset cmd+ctrl+opt=board.zoomFit cmd+ctrl+opt+shift=board.zoomFit
+KEYGRID page.nav.none '1' plain=session.slot1 shift=session.slot1 opt=session.assign1 opt+shift=session.assign1 cmd=chain.slot1 cmd+shift=chain.slot1 cmd+opt=chain.slot1 cmd+opt+shift=chain.slot1 cmd+ctrl=chain.slot1 cmd+ctrl+shift=chain.slot1 cmd+ctrl+opt=chain.slot1 cmd+ctrl+opt+shift=chain.slot1
+KEYGRID page.nav.none '2' plain=session.slot2 shift=session.slot2 opt=session.assign2 opt+shift=session.assign2 cmd=chain.slot2 cmd+shift=chain.slot2 cmd+opt=chain.slot2 cmd+opt+shift=chain.slot2 cmd+ctrl=chain.slot2 cmd+ctrl+shift=chain.slot2 cmd+ctrl+opt=chain.slot2 cmd+ctrl+opt+shift=chain.slot2
+KEYGRID page.nav.none '3' plain=session.slot3 shift=session.slot3 opt=session.assign3 opt+shift=session.assign3 cmd=chain.slot3 cmd+shift=chain.slot3 cmd+opt=chain.slot3 cmd+opt+shift=chain.slot3 cmd+ctrl=chain.slot3 cmd+ctrl+shift=chain.slot3 cmd+ctrl+opt=chain.slot3 cmd+ctrl+opt+shift=chain.slot3
+KEYGRID page.nav.none '4' plain=session.slot4 shift=session.slot4 opt=session.assign4 opt+shift=session.assign4 cmd=chain.slot4 cmd+shift=chain.slot4 cmd+opt=chain.slot4 cmd+opt+shift=chain.slot4 cmd+ctrl=chain.slot4 cmd+ctrl+shift=chain.slot4 cmd+ctrl+opt=chain.slot4 cmd+ctrl+opt+shift=chain.slot4
+KEYGRID page.nav.none '5' plain=session.slot5 shift=session.slot5 opt=session.assign5 opt+shift=session.assign5 cmd=chain.slot5 cmd+shift=chain.slot5 cmd+opt=chain.slot5 cmd+opt+shift=chain.slot5 cmd+ctrl=chain.slot5 cmd+ctrl+shift=chain.slot5 cmd+ctrl+opt=chain.slot5 cmd+ctrl+opt+shift=chain.slot5
+KEYGRID page.nav.none '6' plain=session.slot6 shift=session.slot6 opt=session.assign6 opt+shift=session.assign6 cmd=chain.slot6 cmd+shift=chain.slot6 cmd+opt=chain.slot6 cmd+opt+shift=chain.slot6 cmd+ctrl=chain.slot6 cmd+ctrl+shift=chain.slot6 cmd+ctrl+opt=chain.slot6 cmd+ctrl+opt+shift=chain.slot6
+KEYGRID page.nav.none '7' plain=session.slot7 shift=session.slot7 opt=session.assign7 opt+shift=session.assign7 cmd=chain.slot7 cmd+shift=chain.slot7 cmd+opt=chain.slot7 cmd+opt+shift=chain.slot7 cmd+ctrl=chain.slot7 cmd+ctrl+shift=chain.slot7 cmd+ctrl+opt=chain.slot7 cmd+ctrl+opt+shift=chain.slot7
+KEYGRID page.nav.none '8' plain=session.slot8 shift=session.slot8 opt=session.assign8 opt+shift=session.assign8 cmd=chain.slot8 cmd+shift=chain.slot8 cmd+opt=chain.slot8 cmd+opt+shift=chain.slot8 cmd+ctrl=chain.slot8 cmd+ctrl+shift=chain.slot8 cmd+ctrl+opt=chain.slot8 cmd+ctrl+opt+shift=chain.slot8
+KEYGRID page.nav.none '9' plain=session.slot9 shift=session.slot9 opt=session.assign9 opt+shift=session.assign9 cmd=chain.slot9 cmd+shift=chain.slot9 cmd+opt=chain.slot9 cmd+opt+shift=chain.slot9 cmd+ctrl=chain.slot9 cmd+ctrl+shift=chain.slot9 cmd+ctrl+opt=chain.slot9 cmd+ctrl+opt+shift=chain.slot9
+KEYGRID page.nav.none ':' plain=goto.line shift=goto.line
+KEYGRID page.nav.none '<' plain=tag.prev shift=tag.prev
+KEYGRID page.nav.none '=' cmd=board.zoomIn cmd+shift=board.zoomIn cmd+opt=board.zoomIn cmd+opt+shift=board.zoomIn cmd+ctrl=board.zoomIn cmd+ctrl+shift=board.zoomIn cmd+ctrl+opt=board.zoomIn cmd+ctrl+opt+shift=board.zoomIn
+KEYGRID page.nav.none '>' plain=tag.next shift=tag.next
+KEYGRID page.nav.none '?' plain=app.help shift=app.help
+KEYGRID page.nav.none 'A' plain=tab.prev shift=tab.prev cmd+shift=project.prev cmd+opt+shift=project.prev cmd+ctrl+shift=project.prev cmd+ctrl+opt+shift=project.prev
+KEYGRID page.nav.none 'B' plain=jump.test shift=jump.test
+KEYGRID page.nav.none 'C' plain=chat.toggle shift=chat.toggle cmd+opt=location.copy cmd+opt+shift=location.copy cmd+ctrl+opt=location.copy cmd+ctrl+opt+shift=location.copy
+KEYGRID page.nav.none 'D' plain=tab.next shift=tab.next cmd+shift=project.next cmd+opt+shift=project.next cmd+ctrl+shift=project.next cmd+ctrl+opt+shift=project.next
+KEYGRID page.nav.none 'E' plain=item.open shift=item.open cmd+opt=editor.open cmd+opt+shift=editor.open cmd+ctrl+opt=editor.open cmd+ctrl+opt+shift=editor.open
+KEYGRID page.nav.none 'F' plain=board.changedOnly shift=board.changedOnly cmd=find.open cmd+shift=find.project cmd+opt=find.open cmd+opt+shift=find.project cmd+ctrl=find.open cmd+ctrl+shift=find.project cmd+ctrl+opt=find.open cmd+ctrl+opt+shift=find.project
+KEYGRID page.nav.none 'G' cmd=find.next cmd+shift=find.prev cmd+opt=find.next cmd+opt+shift=find.prev cmd+ctrl=find.next cmd+ctrl+shift=find.prev cmd+ctrl+opt=find.next cmd+ctrl+opt+shift=find.prev
+KEYGRID page.nav.none 'H' plain=board.scrollStart shift=board.scrollStart
+KEYGRID page.nav.none 'J' plain=screen.next shift=screen.next
+KEYGRID page.nav.none 'K' plain=screen.prev shift=screen.prev
+KEYGRID page.nav.none 'L' plain=board.scrollEnd shift=board.scrollEnd cmd=goto.line cmd+shift=goto.line cmd+opt=goto.line cmd+opt+shift=goto.line cmd+ctrl=goto.line cmd+ctrl+shift=goto.line cmd+ctrl+opt=goto.line cmd+ctrl+opt+shift=goto.line
+KEYGRID page.nav.none 'M' plain=board.map shift=board.map
+KEYGRID page.nav.none 'N' plain=find.prev shift=find.prev
+KEYGRID page.nav.none 'O' plain=session.follow shift=session.follow
+KEYGRID page.nav.none 'P' cmd=file.quickOpen cmd+shift=project.switcher cmd+opt=file.quickOpen cmd+opt+shift=project.switcher cmd+ctrl=file.quickOpen cmd+ctrl+shift=project.switcher cmd+ctrl+opt=file.quickOpen cmd+ctrl+opt+shift=project.switcher
+KEYGRID page.nav.none 'Q' plain=session.nextWaiting shift=session.nextWaiting cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.nav.none 'R' plain=column.nav shift=column.nav
+KEYGRID page.nav.none 'S' plain=file.next shift=file.next cmd+shift=app.next cmd+opt+shift=app.next cmd+ctrl+shift=app.next cmd+ctrl+opt+shift=app.next
+KEYGRID page.nav.none 'T' cmd+shift=tab.reopen cmd+opt+shift=tab.reopen cmd+ctrl+shift=tab.reopen cmd+ctrl+opt+shift=tab.reopen
+KEYGRID page.nav.none 'W' plain=file.prev shift=file.prev cmd=tab.close cmd+shift=app.prev cmd+opt=tab.close cmd+opt+shift=app.prev cmd+ctrl=tab.close cmd+ctrl+shift=app.prev cmd+ctrl+opt=tab.close cmd+ctrl+opt+shift=app.prev
+KEYGRID page.nav.none 'X' plain=mode.screens shift=mode.screens
+KEYGRID page.nav.none 'Y' plain=chat.addPlace shift=chat.addPlace
+KEYGRID page.nav.none 'Z' plain=mode.tree shift=mode.tree
+KEYGRID page.nav.none '[' plain=history.back shift=history.back cmd=history.back cmd+shift=history.back cmd+opt=history.back cmd+opt+shift=history.back cmd+ctrl=history.back cmd+ctrl+shift=history.back cmd+ctrl+opt=history.back cmd+ctrl+opt+shift=history.back
+KEYGRID page.nav.none ']' plain=history.forward shift=history.forward cmd=history.forward cmd+shift=history.forward cmd+opt=history.forward cmd+opt+shift=history.forward cmd+ctrl=history.forward cmd+ctrl+shift=history.forward cmd+ctrl+opt=history.forward cmd+ctrl+opt+shift=history.forward
+KEYGRID page.nav.none '^' plain=line.start shift=line.start
+KEYGRID page.nav.none 'a' plain=cursor.left shift=cursor.left cmd+shift=project.prev cmd+opt+shift=project.prev cmd+ctrl+shift=project.prev cmd+ctrl+opt+shift=project.prev
+KEYGRID page.nav.none 'b' plain=jump.binding shift=jump.binding
+KEYGRID page.nav.none 'c' plain=mode.changes shift=mode.changes cmd+opt=location.copy cmd+opt+shift=location.copy cmd+ctrl+opt=location.copy cmd+ctrl+opt+shift=location.copy
+KEYGRID page.nav.none 'd' plain=cursor.right shift=cursor.right cmd+shift=project.next cmd+opt+shift=project.next cmd+ctrl+shift=project.next cmd+ctrl+opt+shift=project.next
+KEYGRID page.nav.none 'e' plain=item.open shift=item.open opt=editor.open opt+shift=editor.open cmd+opt=editor.open cmd+opt+shift=editor.open cmd+ctrl+opt=editor.open cmd+ctrl+opt+shift=editor.open
+# 'f' は依頼 E（11 の 5i）の board.relatedOnly（fps の既定。I-fps-design 5.1）
+# I6（03 15.8）: overlay の文脈に 1〜9・0（overlay.slot1〜10。⌘⌃⇧ を足しても同じ）と ⌥1〜⌥0（overlay.assign1〜10。⇧ を足しても同じ）。⌥ に ⌘ か ⌃ を足した形は、⌥ の付いた数字が overlay.slot に落ちないので、どれにもならない（10 キー × 10 の組で bound は 100 増える）
+KEYGRID page.nav.none 'f' plain=board.relatedOnly shift=board.relatedOnly cmd=find.open cmd+shift=find.project cmd+opt=find.open cmd+opt+shift=find.project cmd+ctrl=find.open cmd+ctrl+shift=find.project cmd+ctrl+opt=find.open cmd+ctrl+opt+shift=find.project
+KEYGRID page.nav.none 'g' plain=board.toggle shift=board.toggle cmd=find.next cmd+shift=find.prev cmd+opt=find.next cmd+opt+shift=find.prev cmd+ctrl=find.next cmd+ctrl+shift=find.prev cmd+ctrl+opt=find.next cmd+ctrl+opt+shift=find.prev
+KEYGRID page.nav.none 'h' plain=noise.toggle shift=noise.toggle
+KEYGRID page.nav.none 'i' plain=peek.open shift=peek.open
+KEYGRID page.nav.none 'j' plain=cursor.down shift=cursor.down
+KEYGRID page.nav.none 'k' plain=cursor.up shift=cursor.up
+KEYGRID page.nav.none 'l' plain=legend.open shift=legend.open cmd=goto.line cmd+shift=goto.line cmd+opt=goto.line cmd+opt+shift=goto.line cmd+ctrl=goto.line cmd+ctrl+shift=goto.line cmd+ctrl+opt=goto.line cmd+ctrl+opt+shift=goto.line
+KEYGRID page.nav.none 'm' plain=spec.toggleView shift=spec.toggleView
+KEYGRID page.nav.none 'n' plain=find.next shift=find.next
+KEYGRID page.nav.none 'o' plain=file.quickOpen shift=file.quickOpen
+KEYGRID page.nav.none 'p' plain=project.switcher shift=project.switcher ctrl=file.quickOpen ctrl+shift=file.quickOpen ctrl+opt=file.quickOpen ctrl+opt+shift=file.quickOpen cmd=file.quickOpen cmd+shift=project.switcher cmd+opt=file.quickOpen cmd+opt+shift=project.switcher cmd+ctrl=file.quickOpen cmd+ctrl+shift=project.switcher cmd+ctrl+opt=file.quickOpen cmd+ctrl+opt+shift=project.switcher
+KEYGRID page.nav.none 'q' plain=session.previous shift=session.previous cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.nav.none 'r' plain=column.rail shift=column.rail opt=column.both opt+shift=column.both
+KEYGRID page.nav.none 's' plain=cursor.down shift=cursor.down cmd+shift=app.next cmd+opt+shift=app.next cmd+ctrl+shift=app.next cmd+ctrl+opt+shift=app.next
+KEYGRID page.nav.none 't' cmd+shift=tab.reopen cmd+opt+shift=tab.reopen cmd+ctrl+shift=tab.reopen cmd+ctrl+opt+shift=tab.reopen
+KEYGRID page.nav.none 'v' plain=diff.toggleView shift=diff.toggleView
+KEYGRID page.nav.none 'w' plain=cursor.up shift=cursor.up cmd=tab.close cmd+shift=app.prev cmd+opt=tab.close cmd+opt+shift=app.prev cmd+ctrl=tab.close cmd+ctrl+shift=app.prev cmd+ctrl+opt=tab.close cmd+ctrl+opt+shift=app.prev
+KEYGRID page.nav.none 'x' plain=mode.screens shift=mode.screens opt=tab.close opt+shift=tab.close
+KEYGRID page.nav.none 'y' plain=location.copy shift=location.copy
+KEYGRID page.nav.none 'z' plain=mode.tree shift=mode.tree
+KEYGRID page.nav.none '{' plain=project.prev shift=project.prev
+KEYGRID page.nav.none '}' plain=project.next shift=project.next
+KEYGRID sum page.nav.none events=1824 bound=468
+KEYGRID page.nav.file same-as page.nav.none
+KEYGRID sum page.nav.file events=1824 bound=468
+KEYGRID page.nav.diff same-as page.nav.none
+KEYGRID sum page.nav.diff events=1824 bound=468
+KEYGRID page.nav.board same-as page.nav.none
+KEYGRID sum page.nav.board events=1824 bound=468
+KEYGRID page.nav.part same-as page.nav.none
+KEYGRID sum page.nav.part events=1824 bound=468
+KEYGRID page.nav.review same-as page.nav.none
+KEYGRID sum page.nav.review events=1824 bound=468
+KEYGRID page.code.none same-as page.nav.none
+KEYGRID sum page.code.none events=1824 bound=468
+KEYGRID page.code.file same-as page.nav.none
+KEYGRID sum page.code.file events=1824 bound=468
+KEYGRID page.code.diff same-as page.nav.none
+KEYGRID sum page.code.diff events=1824 bound=468
+KEYGRID page.code.board escape plain=board.deselect shift=board.deselect
+KEYGRID page.code.board return plain=item.open shift=item.open cmd=chat.sendFromPage cmd+shift=chat.sendFromPage cmd+opt=chat.sendFromPage cmd+opt+shift=chat.sendFromPage cmd+ctrl=chat.sendFromPage cmd+ctrl+shift=chat.sendFromPage cmd+ctrl+opt=chat.sendFromPage cmd+ctrl+opt+shift=chat.sendFromPage
+KEYGRID page.code.board kpenter plain=item.open shift=item.open cmd=chat.sendFromPage cmd+shift=chat.sendFromPage cmd+opt=chat.sendFromPage cmd+opt+shift=chat.sendFromPage cmd+ctrl=chat.sendFromPage cmd+ctrl+shift=chat.sendFromPage cmd+ctrl+opt=chat.sendFromPage cmd+ctrl+opt+shift=chat.sendFromPage
+KEYGRID page.code.board tab plain=focus.next shift=focus.prev ctrl=tab.next ctrl+shift=tab.prev ctrl+opt=tab.next ctrl+opt+shift=tab.prev
+KEYGRID page.code.board space plain=attention.next shift=item.fold
+KEYGRID page.code.board up plain=cursor.up shift=file.prev
+KEYGRID page.code.board down plain=cursor.down shift=file.next
+KEYGRID page.code.board left plain=cursor.left shift=tab.prev
+KEYGRID page.code.board right plain=cursor.right shift=tab.next
+KEYGRID page.code.board home plain=page.top shift=page.top
+KEYGRID page.code.board end plain=page.bottom shift=page.bottom
+KEYGRID page.code.board '$' plain=line.end shift=line.end
+KEYGRID page.code.board '+' cmd=board.zoomIn cmd+shift=board.zoomIn cmd+opt=board.zoomIn cmd+opt+shift=board.zoomIn cmd+ctrl=board.zoomIn cmd+ctrl+shift=board.zoomIn cmd+ctrl+opt=board.zoomIn cmd+ctrl+opt+shift=board.zoomIn
+KEYGRID page.code.board ',' plain=change.prev shift=change.prev
+KEYGRID page.code.board '-' cmd=board.zoomOut cmd+shift=board.zoomOut cmd+opt=board.zoomOut cmd+opt+shift=board.zoomOut cmd+ctrl=board.zoomOut cmd+ctrl+shift=board.zoomOut cmd+ctrl+opt=board.zoomOut cmd+ctrl+opt+shift=board.zoomOut
+KEYGRID page.code.board '.' plain=change.next shift=change.next
+KEYGRID page.code.board '/' plain=find.open shift=find.open
+KEYGRID page.code.board '0' plain=session.slot10 shift=session.slot10 opt=session.assign10 opt+shift=session.assign10 cmd=board.zoomReset cmd+shift=board.zoomReset cmd+opt=board.zoomFit cmd+opt+shift=board.zoomFit cmd+ctrl=board.zoomReset cmd+ctrl+shift=board.zoomReset cmd+ctrl+opt=board.zoomFit cmd+ctrl+opt+shift=board.zoomFit
+KEYGRID page.code.board '1' plain=session.slot1 shift=session.slot1 opt=session.assign1 opt+shift=session.assign1 cmd=chain.slot1 cmd+shift=chain.slot1 cmd+opt=chain.slot1 cmd+opt+shift=chain.slot1 cmd+ctrl=chain.slot1 cmd+ctrl+shift=chain.slot1 cmd+ctrl+opt=chain.slot1 cmd+ctrl+opt+shift=chain.slot1
+KEYGRID page.code.board '2' plain=session.slot2 shift=session.slot2 opt=session.assign2 opt+shift=session.assign2 cmd=chain.slot2 cmd+shift=chain.slot2 cmd+opt=chain.slot2 cmd+opt+shift=chain.slot2 cmd+ctrl=chain.slot2 cmd+ctrl+shift=chain.slot2 cmd+ctrl+opt=chain.slot2 cmd+ctrl+opt+shift=chain.slot2
+KEYGRID page.code.board '3' plain=session.slot3 shift=session.slot3 opt=session.assign3 opt+shift=session.assign3 cmd=chain.slot3 cmd+shift=chain.slot3 cmd+opt=chain.slot3 cmd+opt+shift=chain.slot3 cmd+ctrl=chain.slot3 cmd+ctrl+shift=chain.slot3 cmd+ctrl+opt=chain.slot3 cmd+ctrl+opt+shift=chain.slot3
+KEYGRID page.code.board '4' plain=session.slot4 shift=session.slot4 opt=session.assign4 opt+shift=session.assign4 cmd=chain.slot4 cmd+shift=chain.slot4 cmd+opt=chain.slot4 cmd+opt+shift=chain.slot4 cmd+ctrl=chain.slot4 cmd+ctrl+shift=chain.slot4 cmd+ctrl+opt=chain.slot4 cmd+ctrl+opt+shift=chain.slot4
+KEYGRID page.code.board '5' plain=session.slot5 shift=session.slot5 opt=session.assign5 opt+shift=session.assign5 cmd=chain.slot5 cmd+shift=chain.slot5 cmd+opt=chain.slot5 cmd+opt+shift=chain.slot5 cmd+ctrl=chain.slot5 cmd+ctrl+shift=chain.slot5 cmd+ctrl+opt=chain.slot5 cmd+ctrl+opt+shift=chain.slot5
+KEYGRID page.code.board '6' plain=session.slot6 shift=session.slot6 opt=session.assign6 opt+shift=session.assign6 cmd=chain.slot6 cmd+shift=chain.slot6 cmd+opt=chain.slot6 cmd+opt+shift=chain.slot6 cmd+ctrl=chain.slot6 cmd+ctrl+shift=chain.slot6 cmd+ctrl+opt=chain.slot6 cmd+ctrl+opt+shift=chain.slot6
+KEYGRID page.code.board '7' plain=session.slot7 shift=session.slot7 opt=session.assign7 opt+shift=session.assign7 cmd=chain.slot7 cmd+shift=chain.slot7 cmd+opt=chain.slot7 cmd+opt+shift=chain.slot7 cmd+ctrl=chain.slot7 cmd+ctrl+shift=chain.slot7 cmd+ctrl+opt=chain.slot7 cmd+ctrl+opt+shift=chain.slot7
+KEYGRID page.code.board '8' plain=session.slot8 shift=session.slot8 opt=session.assign8 opt+shift=session.assign8 cmd=chain.slot8 cmd+shift=chain.slot8 cmd+opt=chain.slot8 cmd+opt+shift=chain.slot8 cmd+ctrl=chain.slot8 cmd+ctrl+shift=chain.slot8 cmd+ctrl+opt=chain.slot8 cmd+ctrl+opt+shift=chain.slot8
+KEYGRID page.code.board '9' plain=session.slot9 shift=session.slot9 opt=session.assign9 opt+shift=session.assign9 cmd=chain.slot9 cmd+shift=chain.slot9 cmd+opt=chain.slot9 cmd+opt+shift=chain.slot9 cmd+ctrl=chain.slot9 cmd+ctrl+shift=chain.slot9 cmd+ctrl+opt=chain.slot9 cmd+ctrl+opt+shift=chain.slot9
+KEYGRID page.code.board ':' plain=goto.line shift=goto.line
+KEYGRID page.code.board '<' plain=tag.prev shift=tag.prev
+KEYGRID page.code.board '=' cmd=board.zoomIn cmd+shift=board.zoomIn cmd+opt=board.zoomIn cmd+opt+shift=board.zoomIn cmd+ctrl=board.zoomIn cmd+ctrl+shift=board.zoomIn cmd+ctrl+opt=board.zoomIn cmd+ctrl+opt+shift=board.zoomIn
+KEYGRID page.code.board '>' plain=tag.next shift=tag.next
+KEYGRID page.code.board '?' plain=app.help shift=app.help
+KEYGRID page.code.board 'A' plain=tab.prev shift=tab.prev cmd+shift=project.prev cmd+opt+shift=project.prev cmd+ctrl+shift=project.prev cmd+ctrl+opt+shift=project.prev
+KEYGRID page.code.board 'B' plain=jump.test shift=jump.test
+KEYGRID page.code.board 'C' plain=chat.toggle shift=chat.toggle cmd+opt=location.copy cmd+opt+shift=location.copy cmd+ctrl+opt=location.copy cmd+ctrl+opt+shift=location.copy
+KEYGRID page.code.board 'D' plain=tab.next shift=tab.next cmd+shift=project.next cmd+opt+shift=project.next cmd+ctrl+shift=project.next cmd+ctrl+opt+shift=project.next
+KEYGRID page.code.board 'E' plain=item.open shift=item.open cmd+opt=editor.open cmd+opt+shift=editor.open cmd+ctrl+opt=editor.open cmd+ctrl+opt+shift=editor.open
+KEYGRID page.code.board 'F' plain=board.changedOnly shift=board.changedOnly cmd=find.open cmd+shift=find.project cmd+opt=find.open cmd+opt+shift=find.project cmd+ctrl=find.open cmd+ctrl+shift=find.project cmd+ctrl+opt=find.open cmd+ctrl+opt+shift=find.project
+KEYGRID page.code.board 'G' cmd=find.next cmd+shift=find.prev cmd+opt=find.next cmd+opt+shift=find.prev cmd+ctrl=find.next cmd+ctrl+shift=find.prev cmd+ctrl+opt=find.next cmd+ctrl+opt+shift=find.prev
+KEYGRID page.code.board 'H' plain=board.scrollStart shift=board.scrollStart
+KEYGRID page.code.board 'J' plain=screen.next shift=screen.next
+KEYGRID page.code.board 'K' plain=screen.prev shift=screen.prev
+KEYGRID page.code.board 'L' plain=board.scrollEnd shift=board.scrollEnd cmd=goto.line cmd+shift=goto.line cmd+opt=goto.line cmd+opt+shift=goto.line cmd+ctrl=goto.line cmd+ctrl+shift=goto.line cmd+ctrl+opt=goto.line cmd+ctrl+opt+shift=goto.line
+KEYGRID page.code.board 'M' plain=board.map shift=board.map
+KEYGRID page.code.board 'N' plain=find.prev shift=find.prev
+KEYGRID page.code.board 'O' plain=session.follow shift=session.follow
+KEYGRID page.code.board 'P' cmd=file.quickOpen cmd+shift=project.switcher cmd+opt=file.quickOpen cmd+opt+shift=project.switcher cmd+ctrl=file.quickOpen cmd+ctrl+shift=project.switcher cmd+ctrl+opt=file.quickOpen cmd+ctrl+opt+shift=project.switcher
+KEYGRID page.code.board 'Q' plain=session.nextWaiting shift=session.nextWaiting cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.code.board 'R' plain=column.nav shift=column.nav
+KEYGRID page.code.board 'S' plain=file.next shift=file.next cmd+shift=app.next cmd+opt+shift=app.next cmd+ctrl+shift=app.next cmd+ctrl+opt+shift=app.next
+KEYGRID page.code.board 'T' cmd+shift=tab.reopen cmd+opt+shift=tab.reopen cmd+ctrl+shift=tab.reopen cmd+ctrl+opt+shift=tab.reopen
+KEYGRID page.code.board 'W' plain=file.prev shift=file.prev cmd=tab.close cmd+shift=app.prev cmd+opt=tab.close cmd+opt+shift=app.prev cmd+ctrl=tab.close cmd+ctrl+shift=app.prev cmd+ctrl+opt=tab.close cmd+ctrl+opt+shift=app.prev
+KEYGRID page.code.board 'X' plain=mode.screens shift=mode.screens
+KEYGRID page.code.board 'Y' plain=chat.addPlace shift=chat.addPlace
+KEYGRID page.code.board 'Z' plain=mode.tree shift=mode.tree
+KEYGRID page.code.board '[' plain=history.back shift=history.back cmd=history.back cmd+shift=history.back cmd+opt=history.back cmd+opt+shift=history.back cmd+ctrl=history.back cmd+ctrl+shift=history.back cmd+ctrl+opt=history.back cmd+ctrl+opt+shift=history.back
+KEYGRID page.code.board ']' plain=history.forward shift=history.forward cmd=history.forward cmd+shift=history.forward cmd+opt=history.forward cmd+opt+shift=history.forward cmd+ctrl=history.forward cmd+ctrl+shift=history.forward cmd+ctrl+opt=history.forward cmd+ctrl+opt+shift=history.forward
+KEYGRID page.code.board '^' plain=line.start shift=line.start
+KEYGRID page.code.board 'a' plain=cursor.left shift=cursor.left cmd+shift=project.prev cmd+opt+shift=project.prev cmd+ctrl+shift=project.prev cmd+ctrl+opt+shift=project.prev
+KEYGRID page.code.board 'b' plain=jump.binding shift=jump.binding
+KEYGRID page.code.board 'c' plain=mode.changes shift=mode.changes cmd+opt=location.copy cmd+opt+shift=location.copy cmd+ctrl+opt=location.copy cmd+ctrl+opt+shift=location.copy
+KEYGRID page.code.board 'd' plain=cursor.right shift=cursor.right cmd+shift=project.next cmd+opt+shift=project.next cmd+ctrl+shift=project.next cmd+ctrl+opt+shift=project.next
+KEYGRID page.code.board 'e' plain=item.open shift=item.open opt=editor.open opt+shift=editor.open cmd+opt=editor.open cmd+opt+shift=editor.open cmd+ctrl+opt=editor.open cmd+ctrl+opt+shift=editor.open
+KEYGRID page.code.board 'f' plain=board.relatedOnly shift=board.relatedOnly cmd=find.open cmd+shift=find.project cmd+opt=find.open cmd+opt+shift=find.project cmd+ctrl=find.open cmd+ctrl+shift=find.project cmd+ctrl+opt=find.open cmd+ctrl+opt+shift=find.project
+KEYGRID page.code.board 'g' plain=board.toggle shift=board.toggle cmd=find.next cmd+shift=find.prev cmd+opt=find.next cmd+opt+shift=find.prev cmd+ctrl=find.next cmd+ctrl+shift=find.prev cmd+ctrl+opt=find.next cmd+ctrl+opt+shift=find.prev
+KEYGRID page.code.board 'h' plain=noise.toggle shift=noise.toggle
+KEYGRID page.code.board 'i' plain=peek.open shift=peek.open
+KEYGRID page.code.board 'j' plain=cursor.down shift=cursor.down
+KEYGRID page.code.board 'k' plain=cursor.up shift=cursor.up
+KEYGRID page.code.board 'l' plain=legend.open shift=legend.open cmd=goto.line cmd+shift=goto.line cmd+opt=goto.line cmd+opt+shift=goto.line cmd+ctrl=goto.line cmd+ctrl+shift=goto.line cmd+ctrl+opt=goto.line cmd+ctrl+opt+shift=goto.line
+KEYGRID page.code.board 'm' plain=spec.toggleView shift=spec.toggleView
+KEYGRID page.code.board 'n' plain=find.next shift=find.next
+KEYGRID page.code.board 'o' plain=file.quickOpen shift=file.quickOpen
+KEYGRID page.code.board 'p' plain=project.switcher shift=project.switcher ctrl=file.quickOpen ctrl+shift=file.quickOpen ctrl+opt=file.quickOpen ctrl+opt+shift=file.quickOpen cmd=file.quickOpen cmd+shift=project.switcher cmd+opt=file.quickOpen cmd+opt+shift=project.switcher cmd+ctrl=file.quickOpen cmd+ctrl+shift=project.switcher cmd+ctrl+opt=file.quickOpen cmd+ctrl+opt+shift=project.switcher
+KEYGRID page.code.board 'q' plain=session.previous shift=session.previous cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.code.board 'r' plain=column.rail shift=column.rail opt=column.both opt+shift=column.both
+KEYGRID page.code.board 's' plain=cursor.down shift=cursor.down cmd+shift=app.next cmd+opt+shift=app.next cmd+ctrl+shift=app.next cmd+ctrl+opt+shift=app.next
+KEYGRID page.code.board 't' cmd+shift=tab.reopen cmd+opt+shift=tab.reopen cmd+ctrl+shift=tab.reopen cmd+ctrl+opt+shift=tab.reopen
+KEYGRID page.code.board 'v' plain=diff.toggleView shift=diff.toggleView
+KEYGRID page.code.board 'w' plain=cursor.up shift=cursor.up cmd=tab.close cmd+shift=app.prev cmd+opt=tab.close cmd+opt+shift=app.prev cmd+ctrl=tab.close cmd+ctrl+shift=app.prev cmd+ctrl+opt=tab.close cmd+ctrl+opt+shift=app.prev
+KEYGRID page.code.board 'x' plain=mode.screens shift=mode.screens opt=tab.close opt+shift=tab.close
+KEYGRID page.code.board 'y' plain=location.copy shift=location.copy
+KEYGRID page.code.board 'z' plain=mode.tree shift=mode.tree
+KEYGRID page.code.board '{' plain=project.prev shift=project.prev
+KEYGRID page.code.board '}' plain=project.next shift=project.next
+KEYGRID sum page.code.board events=1824 bound=470
+KEYGRID page.code.part same-as page.nav.none
+KEYGRID sum page.code.part events=1824 bound=468
+KEYGRID page.code.review return plain=item.open shift=item.open cmd=chat.sendFromPage cmd+shift=chat.sendFromPage cmd+opt=chat.sendFromPage cmd+opt+shift=chat.sendFromPage cmd+ctrl=chat.sendFromPage cmd+ctrl+shift=chat.sendFromPage cmd+ctrl+opt=chat.sendFromPage cmd+ctrl+opt+shift=chat.sendFromPage
+KEYGRID page.code.review kpenter plain=item.open shift=item.open cmd=chat.sendFromPage cmd+shift=chat.sendFromPage cmd+opt=chat.sendFromPage cmd+opt+shift=chat.sendFromPage cmd+ctrl=chat.sendFromPage cmd+ctrl+shift=chat.sendFromPage cmd+ctrl+opt=chat.sendFromPage cmd+ctrl+opt+shift=chat.sendFromPage
+KEYGRID page.code.review tab plain=focus.next shift=focus.prev ctrl=tab.next ctrl+shift=tab.prev ctrl+opt=tab.next ctrl+opt+shift=tab.prev
+KEYGRID page.code.review space plain=attention.next shift=item.fold
+KEYGRID page.code.review up plain=cursor.up shift=file.prev
+KEYGRID page.code.review down plain=cursor.down shift=file.next
+KEYGRID page.code.review left plain=cursor.left shift=tab.prev
+KEYGRID page.code.review right plain=cursor.right shift=tab.next
+KEYGRID page.code.review home plain=page.top shift=page.top
+KEYGRID page.code.review end plain=page.bottom shift=page.bottom
+KEYGRID page.code.review '$' plain=line.end shift=line.end
+KEYGRID page.code.review '+' cmd=board.zoomIn cmd+shift=board.zoomIn cmd+opt=board.zoomIn cmd+opt+shift=board.zoomIn cmd+ctrl=board.zoomIn cmd+ctrl+shift=board.zoomIn cmd+ctrl+opt=board.zoomIn cmd+ctrl+opt+shift=board.zoomIn
+KEYGRID page.code.review ',' plain=change.prev shift=change.prev
+KEYGRID page.code.review '-' cmd=board.zoomOut cmd+shift=board.zoomOut cmd+opt=board.zoomOut cmd+opt+shift=board.zoomOut cmd+ctrl=board.zoomOut cmd+ctrl+shift=board.zoomOut cmd+ctrl+opt=board.zoomOut cmd+ctrl+opt+shift=board.zoomOut
+KEYGRID page.code.review '.' plain=change.next shift=change.next
+KEYGRID page.code.review '/' plain=find.open shift=find.open
+KEYGRID page.code.review '0' plain=session.slot10 shift=session.slot10 opt=session.assign10 opt+shift=session.assign10 cmd=board.zoomReset cmd+shift=board.zoomReset cmd+opt=board.zoomFit cmd+opt+shift=board.zoomFit cmd+ctrl=board.zoomReset cmd+ctrl+shift=board.zoomReset cmd+ctrl+opt=board.zoomFit cmd+ctrl+opt+shift=board.zoomFit
+KEYGRID page.code.review '1' plain=session.slot1 shift=session.slot1 opt=session.assign1 opt+shift=session.assign1 cmd=chain.slot1 cmd+shift=chain.slot1 cmd+opt=chain.slot1 cmd+opt+shift=chain.slot1 cmd+ctrl=chain.slot1 cmd+ctrl+shift=chain.slot1 cmd+ctrl+opt=chain.slot1 cmd+ctrl+opt+shift=chain.slot1
+KEYGRID page.code.review '2' plain=session.slot2 shift=session.slot2 opt=session.assign2 opt+shift=session.assign2 cmd=chain.slot2 cmd+shift=chain.slot2 cmd+opt=chain.slot2 cmd+opt+shift=chain.slot2 cmd+ctrl=chain.slot2 cmd+ctrl+shift=chain.slot2 cmd+ctrl+opt=chain.slot2 cmd+ctrl+opt+shift=chain.slot2
+KEYGRID page.code.review '3' plain=session.slot3 shift=session.slot3 opt=session.assign3 opt+shift=session.assign3 cmd=chain.slot3 cmd+shift=chain.slot3 cmd+opt=chain.slot3 cmd+opt+shift=chain.slot3 cmd+ctrl=chain.slot3 cmd+ctrl+shift=chain.slot3 cmd+ctrl+opt=chain.slot3 cmd+ctrl+opt+shift=chain.slot3
+KEYGRID page.code.review '4' plain=session.slot4 shift=session.slot4 opt=session.assign4 opt+shift=session.assign4 cmd=chain.slot4 cmd+shift=chain.slot4 cmd+opt=chain.slot4 cmd+opt+shift=chain.slot4 cmd+ctrl=chain.slot4 cmd+ctrl+shift=chain.slot4 cmd+ctrl+opt=chain.slot4 cmd+ctrl+opt+shift=chain.slot4
+KEYGRID page.code.review '5' plain=session.slot5 shift=session.slot5 opt=session.assign5 opt+shift=session.assign5 cmd=chain.slot5 cmd+shift=chain.slot5 cmd+opt=chain.slot5 cmd+opt+shift=chain.slot5 cmd+ctrl=chain.slot5 cmd+ctrl+shift=chain.slot5 cmd+ctrl+opt=chain.slot5 cmd+ctrl+opt+shift=chain.slot5
+KEYGRID page.code.review '6' plain=session.slot6 shift=session.slot6 opt=session.assign6 opt+shift=session.assign6 cmd=chain.slot6 cmd+shift=chain.slot6 cmd+opt=chain.slot6 cmd+opt+shift=chain.slot6 cmd+ctrl=chain.slot6 cmd+ctrl+shift=chain.slot6 cmd+ctrl+opt=chain.slot6 cmd+ctrl+opt+shift=chain.slot6
+KEYGRID page.code.review '7' plain=session.slot7 shift=session.slot7 opt=session.assign7 opt+shift=session.assign7 cmd=chain.slot7 cmd+shift=chain.slot7 cmd+opt=chain.slot7 cmd+opt+shift=chain.slot7 cmd+ctrl=chain.slot7 cmd+ctrl+shift=chain.slot7 cmd+ctrl+opt=chain.slot7 cmd+ctrl+opt+shift=chain.slot7
+KEYGRID page.code.review '8' plain=session.slot8 shift=session.slot8 opt=session.assign8 opt+shift=session.assign8 cmd=chain.slot8 cmd+shift=chain.slot8 cmd+opt=chain.slot8 cmd+opt+shift=chain.slot8 cmd+ctrl=chain.slot8 cmd+ctrl+shift=chain.slot8 cmd+ctrl+opt=chain.slot8 cmd+ctrl+opt+shift=chain.slot8
+KEYGRID page.code.review '9' plain=session.slot9 shift=session.slot9 opt=session.assign9 opt+shift=session.assign9 cmd=chain.slot9 cmd+shift=chain.slot9 cmd+opt=chain.slot9 cmd+opt+shift=chain.slot9 cmd+ctrl=chain.slot9 cmd+ctrl+shift=chain.slot9 cmd+ctrl+opt=chain.slot9 cmd+ctrl+opt+shift=chain.slot9
+KEYGRID page.code.review ':' plain=goto.line shift=goto.line
+KEYGRID page.code.review '<' plain=tag.prev shift=tag.prev
+KEYGRID page.code.review '=' cmd=board.zoomIn cmd+shift=board.zoomIn cmd+opt=board.zoomIn cmd+opt+shift=board.zoomIn cmd+ctrl=board.zoomIn cmd+ctrl+shift=board.zoomIn cmd+ctrl+opt=board.zoomIn cmd+ctrl+opt+shift=board.zoomIn
+KEYGRID page.code.review '>' plain=tag.next shift=tag.next
+KEYGRID page.code.review '?' plain=app.help shift=app.help
+KEYGRID page.code.review 'A' plain=tab.prev shift=tab.prev cmd+shift=project.prev cmd+opt+shift=project.prev cmd+ctrl+shift=project.prev cmd+ctrl+opt+shift=project.prev
+KEYGRID page.code.review 'B' plain=jump.test shift=jump.test
+KEYGRID page.code.review 'C' plain=chat.toggle shift=chat.toggle cmd+opt=location.copy cmd+opt+shift=location.copy cmd+ctrl+opt=location.copy cmd+ctrl+opt+shift=location.copy
+KEYGRID page.code.review 'D' plain=tab.next shift=tab.next cmd+shift=project.next cmd+opt+shift=project.next cmd+ctrl+shift=project.next cmd+ctrl+opt+shift=project.next
+KEYGRID page.code.review 'E' plain=item.open shift=item.open cmd+opt=editor.open cmd+opt+shift=editor.open cmd+ctrl+opt=editor.open cmd+ctrl+opt+shift=editor.open
+KEYGRID page.code.review 'F' plain=board.changedOnly shift=board.changedOnly cmd=find.open cmd+shift=find.project cmd+opt=find.open cmd+opt+shift=find.project cmd+ctrl=find.open cmd+ctrl+shift=find.project cmd+ctrl+opt=find.open cmd+ctrl+opt+shift=find.project
+KEYGRID page.code.review 'G' cmd=find.next cmd+shift=find.prev cmd+opt=find.next cmd+opt+shift=find.prev cmd+ctrl=find.next cmd+ctrl+shift=find.prev cmd+ctrl+opt=find.next cmd+ctrl+opt+shift=find.prev
+KEYGRID page.code.review 'H' plain=board.scrollStart shift=board.scrollStart
+KEYGRID page.code.review 'J' plain=screen.next shift=screen.next
+KEYGRID page.code.review 'K' plain=screen.prev shift=screen.prev
+KEYGRID page.code.review 'L' plain=board.scrollEnd shift=board.scrollEnd cmd=goto.line cmd+shift=goto.line cmd+opt=goto.line cmd+opt+shift=goto.line cmd+ctrl=goto.line cmd+ctrl+shift=goto.line cmd+ctrl+opt=goto.line cmd+ctrl+opt+shift=goto.line
+KEYGRID page.code.review 'M' plain=board.map shift=board.map
+KEYGRID page.code.review 'N' plain=find.prev shift=find.prev
+KEYGRID page.code.review 'O' plain=session.follow shift=session.follow
+KEYGRID page.code.review 'P' cmd=file.quickOpen cmd+shift=project.switcher cmd+opt=file.quickOpen cmd+opt+shift=project.switcher cmd+ctrl=file.quickOpen cmd+ctrl+shift=project.switcher cmd+ctrl+opt=file.quickOpen cmd+ctrl+opt+shift=project.switcher
+KEYGRID page.code.review 'Q' plain=session.nextWaiting shift=session.nextWaiting cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.code.review 'R' plain=column.nav shift=column.nav
+KEYGRID page.code.review 'S' plain=file.next shift=file.next cmd+shift=app.next cmd+opt+shift=app.next cmd+ctrl+shift=app.next cmd+ctrl+opt+shift=app.next
+KEYGRID page.code.review 'T' cmd+shift=tab.reopen cmd+opt+shift=tab.reopen cmd+ctrl+shift=tab.reopen cmd+ctrl+opt+shift=tab.reopen
+KEYGRID page.code.review 'W' plain=file.prev shift=file.prev cmd=tab.close cmd+shift=app.prev cmd+opt=tab.close cmd+opt+shift=app.prev cmd+ctrl=tab.close cmd+ctrl+shift=app.prev cmd+ctrl+opt=tab.close cmd+ctrl+opt+shift=app.prev
+KEYGRID page.code.review 'X' plain=mode.screens shift=mode.screens
+KEYGRID page.code.review 'Y' plain=chat.addPlace shift=chat.addPlace
+KEYGRID page.code.review 'Z' plain=mode.tree shift=mode.tree
+KEYGRID page.code.review '[' plain=history.back shift=history.back cmd=history.back cmd+shift=history.back cmd+opt=history.back cmd+opt+shift=history.back cmd+ctrl=history.back cmd+ctrl+shift=history.back cmd+ctrl+opt=history.back cmd+ctrl+opt+shift=history.back
+KEYGRID page.code.review ']' plain=history.forward shift=history.forward cmd=history.forward cmd+shift=history.forward cmd+opt=history.forward cmd+opt+shift=history.forward cmd+ctrl=history.forward cmd+ctrl+shift=history.forward cmd+ctrl+opt=history.forward cmd+ctrl+opt+shift=history.forward
+KEYGRID page.code.review '^' plain=line.start shift=line.start
+KEYGRID page.code.review 'a' plain=cursor.left shift=cursor.left opt=review.approve opt+shift=review.approve cmd+shift=project.prev cmd+opt+shift=project.prev cmd+ctrl+shift=project.prev cmd+ctrl+opt+shift=project.prev
+KEYGRID page.code.review 'b' plain=jump.binding shift=jump.binding
+KEYGRID page.code.review 'c' plain=mode.changes shift=mode.changes cmd+opt=location.copy cmd+opt+shift=location.copy cmd+ctrl+opt=location.copy cmd+ctrl+opt+shift=location.copy
+KEYGRID page.code.review 'd' plain=cursor.right shift=cursor.right opt=review.sendBack opt+shift=review.sendBack cmd+shift=project.next cmd+opt+shift=project.next cmd+ctrl+shift=project.next cmd+ctrl+opt+shift=project.next
+KEYGRID page.code.review 'e' plain=item.open shift=item.open opt=editor.open opt+shift=editor.open cmd+opt=editor.open cmd+opt+shift=editor.open cmd+ctrl+opt=editor.open cmd+ctrl+opt+shift=editor.open
+KEYGRID page.code.review 'f' plain=board.relatedOnly shift=board.relatedOnly cmd=find.open cmd+shift=find.project cmd+opt=find.open cmd+opt+shift=find.project cmd+ctrl=find.open cmd+ctrl+shift=find.project cmd+ctrl+opt=find.open cmd+ctrl+opt+shift=find.project
+KEYGRID page.code.review 'g' plain=board.toggle shift=board.toggle cmd=find.next cmd+shift=find.prev cmd+opt=find.next cmd+opt+shift=find.prev cmd+ctrl=find.next cmd+ctrl+shift=find.prev cmd+ctrl+opt=find.next cmd+ctrl+opt+shift=find.prev
+KEYGRID page.code.review 'h' plain=noise.toggle shift=noise.toggle
+KEYGRID page.code.review 'i' plain=peek.open shift=peek.open
+KEYGRID page.code.review 'j' plain=cursor.down shift=cursor.down
+KEYGRID page.code.review 'k' plain=cursor.up shift=cursor.up
+KEYGRID page.code.review 'l' plain=legend.open shift=legend.open cmd=goto.line cmd+shift=goto.line cmd+opt=goto.line cmd+opt+shift=goto.line cmd+ctrl=goto.line cmd+ctrl+shift=goto.line cmd+ctrl+opt=goto.line cmd+ctrl+opt+shift=goto.line
+KEYGRID page.code.review 'm' plain=spec.toggleView shift=spec.toggleView
+KEYGRID page.code.review 'n' plain=find.next shift=find.next
+KEYGRID page.code.review 'o' plain=file.quickOpen shift=file.quickOpen
+KEYGRID page.code.review 'p' plain=project.switcher shift=project.switcher ctrl=file.quickOpen ctrl+shift=file.quickOpen ctrl+opt=file.quickOpen ctrl+opt+shift=file.quickOpen cmd=file.quickOpen cmd+shift=project.switcher cmd+opt=file.quickOpen cmd+opt+shift=project.switcher cmd+ctrl=file.quickOpen cmd+ctrl+shift=project.switcher cmd+ctrl+opt=file.quickOpen cmd+ctrl+opt+shift=project.switcher
+KEYGRID page.code.review 'q' plain=session.previous shift=session.previous cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.code.review 'r' plain=column.rail shift=column.rail opt=column.both opt+shift=column.both
+KEYGRID page.code.review 's' plain=cursor.down shift=cursor.down opt=review.hold opt+shift=review.hold cmd+shift=app.next cmd+opt+shift=app.next cmd+ctrl+shift=app.next cmd+ctrl+opt+shift=app.next
+KEYGRID page.code.review 't' cmd+shift=tab.reopen cmd+opt+shift=tab.reopen cmd+ctrl+shift=tab.reopen cmd+ctrl+opt+shift=tab.reopen
+KEYGRID page.code.review 'v' plain=diff.toggleView shift=diff.toggleView
+KEYGRID page.code.review 'w' plain=cursor.up shift=cursor.up cmd=tab.close cmd+shift=app.prev cmd+opt=tab.close cmd+opt+shift=app.prev cmd+ctrl=tab.close cmd+ctrl+shift=app.prev cmd+ctrl+opt=tab.close cmd+ctrl+opt+shift=app.prev
+KEYGRID page.code.review 'x' plain=mode.screens shift=mode.screens opt=tab.close opt+shift=tab.close
+KEYGRID page.code.review 'y' plain=location.copy shift=location.copy
+KEYGRID page.code.review 'z' plain=mode.tree shift=mode.tree
+KEYGRID page.code.review '{' plain=project.prev shift=project.prev
+KEYGRID page.code.review '}' plain=project.next shift=project.next
+KEYGRID sum page.code.review events=1824 bound=474
+KEYGRID page.rail.none same-as page.nav.none
+KEYGRID sum page.rail.none events=1824 bound=468
+KEYGRID page.rail.file same-as page.nav.none
+KEYGRID sum page.rail.file events=1824 bound=468
+KEYGRID page.rail.diff same-as page.nav.none
+KEYGRID sum page.rail.diff events=1824 bound=468
+KEYGRID page.rail.board same-as page.nav.none
+KEYGRID sum page.rail.board events=1824 bound=468
+KEYGRID page.rail.part same-as page.nav.none
+KEYGRID sum page.rail.part events=1824 bound=468
+KEYGRID page.rail.review same-as page.nav.none
+KEYGRID sum page.rail.review events=1824 bound=468
+KEYGRID page.chat.input escape plain=chat.leave shift=chat.leave
+KEYGRID page.chat.input return plain=chat.sendLeave shift=chat.newline cmd=chat.send cmd+shift=chat.send cmd+opt=chat.send cmd+opt+shift=chat.send cmd+ctrl=chat.send cmd+ctrl+shift=chat.send cmd+ctrl+opt=chat.send cmd+ctrl+opt+shift=chat.send
+KEYGRID page.chat.input kpenter plain=chat.sendLeave shift=chat.newline cmd=chat.send cmd+shift=chat.send cmd+opt=chat.send cmd+opt+shift=chat.send cmd+ctrl=chat.send cmd+ctrl+shift=chat.send cmd+ctrl+opt=chat.send cmd+ctrl+opt+shift=chat.send
+KEYGRID page.chat.input 'A' cmd=chat.edit.selectAll cmd+shift=chat.edit.selectAll cmd+opt=chat.edit.selectAll cmd+opt+shift=chat.edit.selectAll cmd+ctrl=chat.edit.selectAll cmd+ctrl+shift=chat.edit.selectAll cmd+ctrl+opt=chat.edit.selectAll cmd+ctrl+opt+shift=chat.edit.selectAll
+KEYGRID page.chat.input 'C' cmd=chat.edit.copy cmd+shift=chat.edit.copy cmd+opt=chat.edit.copy cmd+opt+shift=chat.edit.copy cmd+ctrl=chat.edit.copy cmd+ctrl+shift=chat.edit.copy cmd+ctrl+opt=chat.edit.copy cmd+ctrl+opt+shift=chat.edit.copy
+KEYGRID page.chat.input 'Q' cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.chat.input 'V' cmd=chat.edit.paste cmd+shift=chat.edit.paste cmd+opt=chat.edit.paste cmd+opt+shift=chat.edit.paste cmd+ctrl=chat.edit.paste cmd+ctrl+shift=chat.edit.paste cmd+ctrl+opt=chat.edit.paste cmd+ctrl+opt+shift=chat.edit.paste
+KEYGRID page.chat.input 'X' cmd=chat.edit.cut cmd+shift=chat.edit.cut cmd+opt=chat.edit.cut cmd+opt+shift=chat.edit.cut cmd+ctrl=chat.edit.cut cmd+ctrl+shift=chat.edit.cut cmd+ctrl+opt=chat.edit.cut cmd+ctrl+opt+shift=chat.edit.cut
+KEYGRID page.chat.input 'Z' cmd=chat.edit.undo cmd+shift=chat.edit.redo cmd+opt=chat.edit.undo cmd+opt+shift=chat.edit.redo cmd+ctrl=chat.edit.undo cmd+ctrl+shift=chat.edit.redo cmd+ctrl+opt=chat.edit.undo cmd+ctrl+opt+shift=chat.edit.redo
+KEYGRID page.chat.input 'a' cmd=chat.edit.selectAll cmd+shift=chat.edit.selectAll cmd+opt=chat.edit.selectAll cmd+opt+shift=chat.edit.selectAll cmd+ctrl=chat.edit.selectAll cmd+ctrl+shift=chat.edit.selectAll cmd+ctrl+opt=chat.edit.selectAll cmd+ctrl+opt+shift=chat.edit.selectAll
+KEYGRID page.chat.input 'c' cmd=chat.edit.copy cmd+shift=chat.edit.copy cmd+opt=chat.edit.copy cmd+opt+shift=chat.edit.copy cmd+ctrl=chat.edit.copy cmd+ctrl+shift=chat.edit.copy cmd+ctrl+opt=chat.edit.copy cmd+ctrl+opt+shift=chat.edit.copy
+KEYGRID page.chat.input 'q' cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.chat.input 'v' cmd=chat.edit.paste cmd+shift=chat.edit.paste cmd+opt=chat.edit.paste cmd+opt+shift=chat.edit.paste cmd+ctrl=chat.edit.paste cmd+ctrl+shift=chat.edit.paste cmd+ctrl+opt=chat.edit.paste cmd+ctrl+opt+shift=chat.edit.paste
+KEYGRID page.chat.input 'x' cmd=chat.edit.cut cmd+shift=chat.edit.cut cmd+opt=chat.edit.cut cmd+opt+shift=chat.edit.cut cmd+ctrl=chat.edit.cut cmd+ctrl+shift=chat.edit.cut cmd+ctrl+opt=chat.edit.cut cmd+ctrl+opt+shift=chat.edit.cut
+KEYGRID page.chat.input 'z' cmd=chat.edit.undo cmd+shift=chat.edit.redo cmd+opt=chat.edit.undo cmd+opt+shift=chat.edit.redo cmd+ctrl=chat.edit.undo cmd+ctrl+shift=chat.edit.redo cmd+ctrl+opt=chat.edit.undo cmd+ctrl+opt+shift=chat.edit.redo
+KEYGRID sum page.chat.input events=1824 bound=118
+KEYGRID page.chat.box escape plain=chat.leave shift=chat.leave
+KEYGRID page.chat.box 'C' plain=chat.toggle shift=chat.toggle cmd=chat.edit.copy cmd+shift=chat.edit.copy cmd+opt=chat.edit.copy cmd+opt+shift=chat.edit.copy cmd+ctrl=chat.edit.copy cmd+ctrl+shift=chat.edit.copy cmd+ctrl+opt=chat.edit.copy cmd+ctrl+opt+shift=chat.edit.copy
+KEYGRID page.chat.box 'Q' cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID page.chat.box 'c' cmd=chat.edit.copy cmd+shift=chat.edit.copy cmd+opt=chat.edit.copy cmd+opt+shift=chat.edit.copy cmd+ctrl=chat.edit.copy cmd+ctrl+shift=chat.edit.copy cmd+ctrl+opt=chat.edit.copy cmd+ctrl+opt+shift=chat.edit.copy
+KEYGRID page.chat.box 'q' cmd=app.quit cmd+shift=app.quit cmd+opt=app.quit cmd+opt+shift=app.quit cmd+ctrl=app.quit cmd+ctrl+shift=app.quit cmd+ctrl+opt=app.quit cmd+ctrl+opt+shift=app.quit
+KEYGRID sum page.chat.box events=1824 bound=36
+KEYGRID canvas pageup plain=canvas.pageUp shift=canvas.pageUp opt=canvas.pageUp opt+shift=canvas.pageUp ctrl=canvas.pageUp ctrl+shift=canvas.pageUp ctrl+opt=canvas.pageUp ctrl+opt+shift=canvas.pageUp cmd=canvas.pageUp cmd+shift=canvas.pageUp cmd+opt=canvas.pageUp cmd+opt+shift=canvas.pageUp cmd+ctrl=canvas.pageUp cmd+ctrl+shift=canvas.pageUp cmd+ctrl+opt=canvas.pageUp cmd+ctrl+opt+shift=canvas.pageUp
+KEYGRID canvas pagedown plain=canvas.pageDown shift=canvas.pageDown opt=canvas.pageDown opt+shift=canvas.pageDown ctrl=canvas.pageDown ctrl+shift=canvas.pageDown ctrl+opt=canvas.pageDown ctrl+opt+shift=canvas.pageDown cmd=canvas.pageDown cmd+shift=canvas.pageDown cmd+opt=canvas.pageDown cmd+opt+shift=canvas.pageDown cmd+ctrl=canvas.pageDown cmd+ctrl+shift=canvas.pageDown cmd+ctrl+opt=canvas.pageDown cmd+ctrl+opt+shift=canvas.pageDown
+KEYGRID sum canvas events=1824 bound=32

@@ -1,0 +1,53 @@
+# 09 V2-40 corrupt, newer (I4): a places.json not ours is not read (no notice) and not written over; <read> is unreadable or newer.
+# A file is opened before the switch: the project keeps it for the run (back at the repository it opens again), but the file is not written
+PLACES enter project=repo/ page=none
+PLACES read=<read> keymap=fps projects=repo/,wt-places/,second/
+PLACES r0: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:3 tab=1 tabs=1 app=repo beeps=0 enters=1 mode=tree navApp=-
+PLACES enter project=wt-places/ page=none
+PLACES r1: project=wt-places/ head='wt-places/ ▾  J' page=はじめに tab=0 tabs=1 app=wt-places beeps=0 enters=2 mode=tree navApp=-
+PLACES enter project=repo/ page=file
+PLACES r2: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:3 tab=1 tabs=1 app=repo beeps=0 enters=3 mode=tree navApp=-
+# 03 15.3（I2i）: ⇧⌘D の 0.2 秒後に ⇧S、その 0.1 秒後に切り替わる。送りは切り替わった時に終わり、まだ開いていない行は開かない
+# 押し続け（リポジトリの一覧）: 0.15 秒の止まりと離しは worktree で来る。何も開かず（はじめにのまま）、worktree の戻るも増えない
+PLACES s1-press run=1 pending=1
+PLACES enter project=wt-places/ page=none
+PLACES s1: project=wt-places/ head='wt-places/ ▾  J' page=はじめに tab=0 tabs=1 app=wt-places beeps=0 enters=4 mode=tree navApp=-
+PLACES s1 step: back+=0 run=0 pending=0
+# 軽い叩き（worktree の一覧）: 0.15 秒の止まりはリポジトリで来る。ファイルのページのまま、リポジトリの戻るも増えない
+PLACES s2-press run=1 pending=1
+PLACES enter project=repo/ page=file
+PLACES s2: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:3 tab=1 tabs=1 app=repo beeps=0 enters=5 mode=tree navApp=-
+PLACES s2 step: back+=0 run=0 pending=0
+# I2j: worktree へ替えてから戻る切り替えで、⇧⌘A の 0.2 秒後に worktree で ⇧S を押し続け、切り替えの後も 1 秒押してから離す。切り替えでその押しを忘れるので、リポジトリで送りは始まらず、何も開かず、戻るも増えず、音も出ない
+PLACES enter project=wt-places/ page=none
+PLACES s3-press run=1 pending=1
+PLACES enter project=repo/ page=file
+PLACES s3: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:3 tab=1 tabs=1 app=repo beeps=0 enters=7 mode=tree navApp=-
+PLACES s3 step: back+=0 run=0 pending=0
+PLACES s3 keys: opens+=0 beeps+=0 refused+=0
+# I11b: リポジトリの構成図で、ボタン 6 に file.next と board.freeLook の組（メモリの表。構成図だけで組になる）。⇧⌘D の 0.2 秒後にボタン 6 を押し（組が待つ）、その 0.1 秒後に切り替わる。切り替えでその押しを丸ごと忘れる（組の待ちは無くなり、ボタンの押しは離すまで受け口が持つ: button=1。その間のドラッグは構成図へ渡す）ので、worktree で 0.25 秒より前に離しても TAP は無く、送りは始まらず、何も開かず、戻るも増えず、音も出ない
+PLACES s4 page=board
+PLACES s4-press pairs=1 run=0
+PLACES enter project=wt-places/ page=none
+PLACES s4-switched pairs=0 button=1
+PLACES s4-release pairs=0 button=0
+PLACES s4-release run=0 pending=0
+PLACES s4: project=wt-places/ head='wt-places/ ▾  J' page=はじめに tab=0 tabs=3 app=wt-places beeps=0 enters=8 mode=screens navApp=-
+PLACES s4 step: back+=0 run=0 pending=0
+PLACES s4 keys: opens+=0 beeps+=0
+# I3b・I3c の s5・s6 は s3 の終わりと同じ所から始める: s4 は worktree が前で、一覧は画面の一覧、リポジトリのページは構成図のまま終わるので、リポジトリへ戻り（構成図が開く）、そのファイルの 3 行目（そのタブ）とツリーの一覧にしてから。タブは s4 で開いた spec と構成図の分で 3 つ
+PLACES enter project=repo/ page=board
+# I3b: 同じ切り替えで、worktree の一覧（フォーカスあり）で s（cursor.down）を押し続ける。一覧の送りになるが、切り替えは ⇧S と同じくその押しを忘れるので、リポジトリで一覧は動かず（moved）、何も開かず、戻るも増えない（カーソルの行は s5 の page）
+PLACES enter project=wt-places/ page=none
+PLACES s5-press run=1 pending=1
+PLACES enter project=repo/ page=file
+PLACES s5: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:3 tab=1 tabs=3 app=repo beeps=0 enters=11 mode=tree navApp=-
+PLACES s5 step: back+=0 run=0 pending=0
+PLACES s5 keys: opens+=0 moved=0
+# I3c: 同じ切り替えで、worktree のコードのページにフォーカスを置いて s を押し続ける（一覧の送りではない）。切り替えはフォーカスに関わらず ↑↓ の押しを忘れるので、リポジトリでページのカーソルは動かず（s6 の page の 3 行目）、一覧も動かず、何も開かない
+PLACES enter project=wt-places/ page=none
+PLACES s6-press run=0 pending=0
+PLACES enter project=repo/ page=file
+PLACES s6: project=repo/ head='repo/ ▾  repo  J' page=ios/Sources/VerifyApp/RegisterViewModel.swift:3 tab=1 tabs=3 app=repo beeps=0 enters=13 mode=tree navApp=-
+PLACES s6 step: back+=0 run=0 pending=0
+PLACES s6 keys: opens+=0 moved=0

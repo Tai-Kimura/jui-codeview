@@ -1,0 +1,25 @@
+# 11 5l: VMAP, all, keys.json with the preset fps (board.map is shift+m, ⇧M) — the whole figure and back
+# start: 150 %, sent both ways (moved=1) with VERIFY.method chosen; map1: the whole figure, prefs keeps 150
+VMAP start pct=150 offX=<n> offY=<n> sel=vm:onSubmit map=0 prefs=150 mark=- moved=1
+VMAP map1 pct=<n> offX=0 … sel=vm:onSubmit map=1 prefs=150 mark=全体図 · ⇧M で戻る
+# back to the place of start; VERIFY.helper chosen on the whole figure: in the middle
+VMAP back1 pct=150 … sel=vm:onSubmit map=0 prefs=150 mark=- same=1
+VMAP back2 pct=150 … sel=helper:PasswordStrength map=0 prefs=150 mark=- centre=1
+# ⌘+ twice on the whole figure: 20 above the whole figure's scale, still on; back to the scale before it
+VMAP zoomed pct=<n> … map=1 prefs=150 mark=全体図 · ⇧M で戻る d=20
+VMAP back3 pct=150 … map=0 prefs=150 mark=-
+# Esc on the whole figure (nothing chosen): back to the place before
+VMAP back4 pct=150 … sel=- map=0 prefs=150 mark=- same=1
+# on the spec page ⇧M only beeps, the whole figure stays; on VERIFY.noRecord's board: back to 150, its choice in the middle
+VMAP map2 pct=<n> … map=1 prefs=150 mark=全体図 · ⇧M で戻る
+VMAP beep … map=1 prefs=150 mark=- page=other
+VMAP other pct=150 … sel=vm:onLogin map=0 prefs=150 mark=- centre=1
+# g (the board's tab dropped) forgets it without ending it; g again and ⇧M: a new whole figure, and back (its scale written)
+VMAP map3 pct=<n> … map=1 prefs=150 mark=全体図 · ⇧M で戻る
+VMAP dropped … map=0 prefs=150 mark=-
+VMAP reopen … sel=vm:onLogin map=1 prefs=150 mark=全体図 · ⇧M で戻る
+VMAP reback … map=0 prefs=<n> mark=-
+# the whole figure on it, the first board shown, this one closed by its × while not shown: forgotten, the band without it
+VMAP map4 … map=1 prefs=<n> mark=全体図 · ⇧M で戻る
+VMAP closed … map=0 prefs=<n> mark=- gone=1
+READY …

@@ -1,0 +1,27 @@
+# exact: VPLAT VIMPL
+# 02 6.9 2: the spec changed (every run stale), the implementation files the same: each part keeps its lines
+VPLAT ios run=stale hash=<hash7.register.ios> changed=1 …
+VPLAT android run=stale hash=<hash7.register.android> changed=1 …
+VPLAT web run=stale hash=<hash7.register.web> changed=1 …
+VIMPL vm:onSubmit ios ios/Sources/VerifyApp/RegisterViewModel.swift:44-73
+VIMPL vm:onSubmit android android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt:18-47
+VIMPL vm:onSubmit web web/src/viewmodels/RegisterViewModel.ts:26-53
+VIMPL vm:onEmailChanged ios ios/Sources/VerifyApp/RegisterViewModel.swift:75-85
+VIMPL vm:onEmailChanged android android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt:49-59
+VIMPL vm:onEmailChanged web web/src/viewmodels/RegisterViewModel.ts:55-65
+VIMPL vm:onPasswordChanged ios ios/Sources/VerifyApp/RegisterViewModel.swift:87-98
+VIMPL vm:onPasswordChanged android android/app/src/main/java/com/example/verifyapp/RegisterViewModel.kt:61-72
+VIMPL vm:onPasswordChanged web web/src/viewmodels/RegisterViewModel.ts:67-78
+VIMPL uc:RegisterUseCase ios ios/Sources/VerifyApp/RegisterUseCase.swift:3-13
+VIMPL uc:RegisterUseCase android android/app/src/main/java/com/example/verifyapp/RegisterUseCase.kt:3-7
+VIMPL uc:RegisterUseCase web web/src/usecases/RegisterUseCase.ts:4-9
+VIMPL helper:PasswordStrength ios ios/Sources/VerifyApp/PasswordStrength.swift:3-12
+VIMPL helper:PasswordStrength android android/app/src/main/java/com/example/verifyapp/PasswordStrength.kt:3-12
+VIMPL helper:PasswordStrength web web/src/helpers/PasswordStrength.ts:4-13
+VIMPL repo:UserRepository ios ios/Sources/VerifyApp/UserRepository.swift:3-13
+VIMPL repo:UserRepository android android/app/src/main/java/com/example/verifyapp/UserRepository.kt:3-7
+VIMPL repo:UserRepository web web/src/repositories/UserRepository.ts:4-9
+# helper:EmailNormalizer is a part only the record knows (6.9 1: a fresh run only), so it is not there; app:ApiClient is _app's record, fresh
+VIMPL app:ApiClient ios ios/Sources/VerifyApp/ApiClient.swift:12-38
+VIMPL app:ApiClient android android/app/src/main/java/com/example/verifyapp/ApiClient.kt:17-38
+VIMPL app:ApiClient web web/src/api/ApiClient.ts:13-31
