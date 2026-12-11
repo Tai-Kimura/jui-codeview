@@ -1,0 +1,145 @@
+# 03 15.11 (T18 23), the preset vim: every text with keys
+KEYTEXT header Space p 切替 | o 開く | ? ヘルプ
+KEYTEXT welcome t ツリー · s 画面 · c 変更 · Space p プロジェクト · o ファイルを開く · ? キー一覧
+KEYTEXT status.pointer   ·  y で JSON ポインタ
+KEYTEXT status.shown （m で JSON）
+KEYTEXT status.raw   ·  JSON（m で表示）
+KEYTEXT status.boardMap 全体図 · Space m で戻る
+KEYTEXT status.freeLook ⌥ を離すと戻る
+KEYTEXT status.chatWheel 向きを選んで V を離すと送る · 動かさずに離すと送らない
+KEYTEXT status.talkToInput 入力欄に入れました · ⌘Enter で送る
+KEYTEXT help.talkWhileMoving 動きながら話す時は、マウスのボタン 4 を使う（M を押している間は l が押しにくいため）
+KEYTEXT bind.api b → Sample.swift:12 ほか 2
+KEYTEXT bind.apiNone b → API の定義が見つかりません
+KEYTEXT bind.none b → 見つかりません
+KEYTEXT bind.file b → Sample.swift:12
+KEYTEXT bind.symbol b → onSave の宣言
+KEYTEXT bind.local b → スキーマ Sample
+KEYTEXT chain.section   ⌘1–⌘9 で開く
+KEYTEXT chain.prev   ·  ⌘1–⌘9 で開く
+KEYTEXT overlay.switch ↑↓ / j k で選ぶ · Enter で切り替え · } { 次・前 · Esc 閉じる
+KEYTEXT overlay.quick ↑↓ 選ぶ · Enter 開く · Esc 閉じる
+KEYTEXT overlay.find Enter で探す · n / N 次・前 · Esc 閉じる
+KEYTEXT overlay.pfind Enter で探す · 結果は ↑↓ と Enter · Esc 閉じる
+KEYTEXT overlay.goto Enter で移動 · Esc 閉じる
+KEYTEXT overlay.peek Esc 閉じる
+KEYTEXT overlay.bind ↑↓ 選ぶ · Enter で開く · Esc 閉じる（いまは 1 件目を開いています）
+KEYTEXT overlay.vsession ↑↓ / j k で選ぶ · Enter で決める · Esc でやめる
+KEYTEXT overlay.sessions ↑↓ / j k で選ぶ · 1〜9・0 で跳ぶ · ⌥1〜⌥0 で番号を付ける · Enter で選ぶ · 離すと閉じる
+KEYTEXT help.top キーの配置: vim（keys.json の preset で fps・classic に替えられます）
+KEYTEXT help#01 Space p  ]p  [p	プロジェクト一覧 / 次 / 前（⇧⌘P）
+KEYTEXT help#02 ]a  [a	次・前のアプリ
+KEYTEXT help#03 t  s  c	ツリー / 画面 / 変更
+KEYTEXT help#04 Tab ⇧Tab	ナビ → コード → 右の列
+KEYTEXT help#05 ↑↓ j k  Enter  ← → h l  za	移動・開く・開閉
+KEYTEXT help#06 gg  G  Ctrl-D  Ctrl-U	先頭 / 末尾 / 半画面下 / 半画面上
+KEYTEXT help#07 zo  zc	折りたたみを開く / 閉じる
+KEYTEXT help#08 ]d	次に見る所へ（構成図は赤の部品、変更の一覧は新しい変更）
+KEYTEXT help#09 zi	折りたたんだ雑音を見せる
+KEYTEXT help#10 o  Ctrl-P	ファイルを開く（⌘P）
+KEYTEXT help#11 ⌘1–⌘9	チェーンの枠（もう一度で枠の次）
+KEYTEXT help#12 b	バインディングへ（⌘クリック）
+KEYTEXT help#13 Ctrl-O  Ctrl-I	戻る / 進む（⌘[ ⌘]）
+KEYTEXT help#14 /  n  N	ファイル内検索（⌘F ⌘G ⇧⌘G）
+KEYTEXT help#15 F	プロジェクト内検索（⇧⌘F）
+KEYTEXT help#16 :  ]c  [c	行へ / 次・前の変更（⌘L）
+KEYTEXT help#17 e	エディタで開く（⌥⌘E）
+KEYTEXT help#18 y	path:line をコピー（⌥⌘C）
+KEYTEXT help#19 m  w	spec: 表示 ↔ JSON / 長い行・項目の全文を覗く
+KEYTEXT help#20 v	AI の差分: まとめ ↔ 時系列
+KEYTEXT help#21 Space b  Space l	構成図を開く・閉じる / 凡例
+KEYTEXT help#22 Enter  T	構成図: 部品の詳細 / 部品の詳細: spec の行・テストへ
+KEYTEXT help#23 f  i  >  <  H  L	構成図: 変更箇所のみ表示 / 関連する部品のみ表示 / 次・前のタグ / 横の左端・右端
+KEYTEXT help#24 Esc	構成図: 選択を外す（図の何もない所のクリックでも）
+KEYTEXT help#25 右クリック	構成図: 選択はそのままで、その部品の実装と検証を出す（⌃クリックも。Esc で戻る）
+KEYTEXT help#26 ⌥	構成図: 押している間、ポインタの下の部品を右の欄に出す
+KEYTEXT help#27 Space a  Space d  Space u	レビュー: 承認 / 差し戻し・依頼 / 保留（もう一度で外す）
+KEYTEXT help#28 Space 1〜9・0	番号のセッションへ（もう一度ですぐ押すと入力欄へ）· ⌥1〜⌥0 で今の送り先をその番号に · Space Tab 直前 · Space w 次の回答待ち
+KEYTEXT help#29 Tab を押し続ける	セッションの一覧
+KEYTEXT help#30 Space s	セッションの一覧（閉じるまで出したまま）
+KEYTEXT help#31 M マウスのボタン 4 を押している間	話して、離すと送る（Esc で取り消す）
+KEYTEXT help#32 	動きながら話す時は、マウスのボタン 4 を使う（M を押している間は l が押しにくいため）
+KEYTEXT help#33 C	チャットの欄を開く・閉じる
+KEYTEXT help#34 Space c	チャットの入力欄へ
+KEYTEXT help#35 Enter  ⇧Enter  Esc	チャットの入力欄: 送る / 改行 / ページへ戻る · ⌘Enter でページから送る
+KEYTEXT help#36 Y マウスのボタン 3	選んでいる場所（ボタンではポインタの下の場所）をチャットの入力欄に足す
+KEYTEXT help#37 Space f	チャットの送り先のセッションが書き換えるファイルを追って開く（もう一度で止める）
+KEYTEXT help#38 V を押し続ける	よく使う文を向きで選び、離すと送る
+KEYTEXT help#39 AI  (AI)	印: トランスクリプトで見た AI の編集 / AI のコミット（トレーラーに Claude）。印なしは不明
+KEYTEXT help#40 ● N  ……  (AI)	フォルダ: 作業ツリーか AI の編集で変わったファイルの数 / 中に AI のコミットで変わったファイルがある
+KEYTEXT help#41 ←→ h l  0  $	横に 8 桁 / 行頭 / いまの行だけ行末まで
+KEYTEXT help#42 r  R  Z	右の列 / 左の一覧 / 両方を出す・隠す
+KEYTEXT help#43 J  K	次・前の画面（⇧↓ ⇧↑ も）
+KEYTEXT help#44 [f ]f  gT gt  ⇧⌘T	前・次のファイル / 左・右のタブ / 閉じたタブを開き直す
+KEYTEXT help#45 ⌘ホイール  ⌘+  ⌘-  ⌘0	構成図: 拡大・縮小 / 元の縮尺（⌥⌘0 で全体） · Space m で全体図（もう一度で戻る）
+KEYTEXT help#46 ?  x  ⌘Q	キー一覧 / タブを閉じる / 終了（⌘W）
+KEYTEXT overlay.help Esc 閉じる
+KEYTEXT dialog.plain Enter で押す · y でコピー · Esc で閉じる
+KEYTEXT dialog.plainPick Enter で押す · y でコピー · Esc で閉じる · s で送信先を選ぶ
+KEYTEXT dialog.send ← → で選ぶ · Enter で押す · ⌘Enter で送信する · y でコピー · Esc でキャンセル
+KEYTEXT dialog.sendPick ← → で選ぶ · Enter で押す · ⌘Enter で送信する · y でコピー · Esc でキャンセル · s で送信先を選ぶ
+KEYTEXT dialog.again ← → で選ぶ · Enter で押す · ⌘Enter でもう一度送る · y でコピー · Esc で閉じる
+KEYTEXT dialog.merge ← → で選ぶ · Enter で押す · ⌘Enter でマージする · y でコピー · Esc でキャンセル
+KEYTEXT dialog.closed Esc で閉じる
+KEYTEXT dialog.ended 送信先のセッションが終了している。s で別のセッションを選ぶか、指示文をコピーして渡す
+KEYTEXT dialog.link Enter で押す · c で「次回から確かめずに開く」を切り替える · Esc でやめる
+KEYTEXT code.generated 生成ファイル — 元: layouts/sample.json (⌘3 で開く)
+KEYTEXT code.noTabs タブはありません — o で開く · t s c でナビ · ? キー一覧
+KEYTEXT mode.tabs ツリー t | 画面 s | 変更 c
+KEYTEXT nav.enterUp    Enter で元の行を上に出す
+KEYTEXT nav.enterDiff    Enter で差分
+KEYTEXT nav.view   v で切り替え
+KEYTEXT nav.enterOnce    Enter でその 1 回だけ
+KEYTEXT nav.slotMore （⌘3 をくり返すと順に開く）
+KEYTEXT nav.slotHead ⌘3
+KEYTEXT board.keys （Space b で閉じる · Space l で凡例）
+KEYTEXT part.keys （Space b で構成図 · Space l で凡例）
+KEYTEXT board.failed 構成図を作れません: 画面の spec として読めません（screens/sample.json）。ファイルが無い、JSON が壊れている、または画面の spec ではありません。Space b で閉じます。
+KEYTEXT part.gone この部品は spec にありません（onSave）。spec が変わった可能性があります。Space b で構成図へ。
+KEYTEXT board.gitFailed 構成図を作れません: git からの読み取りに失敗しました（screens/sample.json）。自動で読み直します。Space b で閉じます。
+KEYTEXT board.noGit 構成図を作れません: worktrees/sample に .git がありません。worktree を削除した後に残ったフォルダかもしれません。Space b で閉じます。
+KEYTEXT part.goneGit この部品を表示できません: git からの読み取りに失敗しました（screens/sample.json）。自動で読み直します。Space b で構成図へ。
+KEYTEXT tip.navHide 左の一覧を隠す（R）
+KEYTEXT tip.navShow 左の一覧を出す（R）
+KEYTEXT tip.railHide 右の列を隠す（r）
+KEYTEXT tip.railShow 右の列を出す（r）
+KEYTEXT cols.nav R 一覧
+KEYTEXT cols.rail r チェーン
+KEYTEXT hover.changedOnly 変更箇所のみ表示（f）
+KEYTEXT button.changedOnly f
+KEYTEXT hover.relatedOnly 関連する部品のみ表示（i）
+KEYTEXT button.relatedOnly i
+KEYTEXT button.partEnter Enter
+KEYTEXT hint.part Enter → 部品の詳細
+KEYTEXT hint.toggle Enter → 開閉
+KEYTEXT hint.spec Enter → spec の行
+KEYTEXT hint.to Enter → Sample.swift:12
+KEYTEXT hint.detail Enter → onSave の詳細
+KEYTEXT hint.b b → Sample.swift:12 ほか 2
+KEYTEXT hint.bFind b → 実装を探す
+KEYTEXT hint.t T → テスト
+KEYTEXT hint.joined Enter → 部品の詳細  ·  b → Sample.swift:12  ·  T → テスト
+KEYTEXT board.pick ↑↓ j k → 部品を選ぶ
+KEYTEXT panel.back Esc で戻る
+KEYTEXT more.lines … ほか 3 行（Enter で spec へ）
+KEYTEXT legend.hint ↑↓ / j k で送る · l か Esc で閉じる
+KEYTEXT review.kLayer この worktree（wt-sample）に未コミットの変更が 3 ファイルある。このレビューには含まれない。Enter で「未コミットの変更」を開く。
+KEYTEXT review.more ほか 120 文字（za で開く）
+KEYTEXT review.fold 畳む（za）
+KEYTEXT review.status   ·  Space a 承認 · Space d 差し戻し・依頼 · Space u 保留
+KEYTEXT review.buttons Space a | Space d | Space u
+KEYTEXT review.hits ↑↓ 選ぶ · Enter で開く · Esc 閉じる（いまは 1 件目を開いています）
+KEYTEXT canvas.foldOpen ▴ 折りたたむ（za）
+KEYTEXT canvas.foldMore ▸ ほか 3 件 — za で開く
+KEYTEXT canvas.transitions 条件ごとの行き先。行き先の画面は b で開く
+KEYTEXT canvas.inspector   ·  Enter → Sample.swift:12
+KEYTEXT canvas.inspectorJSON   ·  Enter → JSON
+KEYTEXT spec.methods （見出しで za）
+KEYTEXT spec.chip b で開く
+KEYTEXT spec.drawn （b で開く）
+KEYTEXT spec.include b で開きます。
+KEYTEXT spec.bindingNote バインディングは b で VM へ
+KEYTEXT chat.mark チャット C
+KEYTEXT chat.close 閉じる C
+KEYTEXT chat.empty まだ何も送っていない。右の欄に書いて Enter で送る。よく使う文は押すとすぐ送る。
+KEYTEXT chat.hint ここに書く（Enter で送る・⇧Enter で改行）

@@ -61,3 +61,33 @@ KEYPRESET def=fps scenario=1 read=ok written=1 -> classic from=scenario problem=
 KEYPRESET def=fps scenario=1 read=ok written=null -> classic from=scenario problem=preset chord=-
 KEYPRESET def=fps scenario=1 read=ok written=["fps"] -> classic from=scenario problem=preset chord=-
 KEYPRESET def=fps scenario=1 read=ok written={"preset":"fps"} -> classic from=scenario problem=preset chord=-
+KEYPRESET def=vim scenario=0 read=off written=- -> vim from=default
+KEYPRESET def=vim scenario=0 read=missing written=- -> vim from=default
+KEYPRESET def=vim scenario=0 read=unreadable written=- -> vim from=default
+KEYPRESET def=vim scenario=0 read=format written="fps" -> vim from=default
+KEYPRESET def=vim scenario=0 read=newer written="fps" -> vim from=default
+KEYPRESET def=vim scenario=0 read=ok written=- -> vim from=default
+KEYPRESET def=vim scenario=0 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=vim scenario=0 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=vim scenario=0 read=ok written="FPS" -> vim from=default problem=preset chord=FPS
+KEYPRESET def=vim scenario=0 read=ok written="wasd" -> vim from=default problem=preset chord=wasd
+KEYPRESET def=vim scenario=0 read=ok written="" -> vim from=default problem=preset chord=""
+KEYPRESET def=vim scenario=0 read=ok written=1 -> vim from=default problem=preset chord=-
+KEYPRESET def=vim scenario=0 read=ok written=null -> vim from=default problem=preset chord=-
+KEYPRESET def=vim scenario=0 read=ok written=["fps"] -> vim from=default problem=preset chord=-
+KEYPRESET def=vim scenario=0 read=ok written={"preset":"fps"} -> vim from=default problem=preset chord=-
+KEYPRESET def=vim scenario=1 read=off written=- -> classic from=scenario
+KEYPRESET def=vim scenario=1 read=missing written=- -> classic from=scenario
+KEYPRESET def=vim scenario=1 read=unreadable written=- -> classic from=scenario
+KEYPRESET def=vim scenario=1 read=format written="fps" -> classic from=scenario
+KEYPRESET def=vim scenario=1 read=newer written="fps" -> classic from=scenario
+KEYPRESET def=vim scenario=1 read=ok written=- -> classic from=scenario
+KEYPRESET def=vim scenario=1 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=vim scenario=1 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=vim scenario=1 read=ok written="FPS" -> classic from=scenario problem=preset chord=FPS
+KEYPRESET def=vim scenario=1 read=ok written="wasd" -> classic from=scenario problem=preset chord=wasd
+KEYPRESET def=vim scenario=1 read=ok written="" -> classic from=scenario problem=preset chord=""
+KEYPRESET def=vim scenario=1 read=ok written=1 -> classic from=scenario problem=preset chord=-
+KEYPRESET def=vim scenario=1 read=ok written=null -> classic from=scenario problem=preset chord=-
+KEYPRESET def=vim scenario=1 read=ok written=["fps"] -> classic from=scenario problem=preset chord=-
+KEYPRESET def=vim scenario=1 read=ok written={"preset":"fps"} -> classic from=scenario problem=preset chord=-

@@ -226,7 +226,7 @@ extension KeyHints {
 extension MainController {
     /// 3.4: the actions that do not stop the follow, by their names (the layout changes the keys)
     static func followKeeps(_ a: KeyAction) -> Bool {
-        a.rawValue.hasPrefix("chat.") || a == .boardFreeLook || a == .sessionBoard || a == .appHelp || a == .sessionFollow
+        a.rawValue.hasPrefix("chat.") || a == .boardFreeLook || a == .sessionBoard || a == .sessionList || a == .appHelp || a == .sessionFollow
             || a == .feedToggle                          // later-a A1: the feed shown or hidden, the page stays
     }
 
@@ -369,8 +369,9 @@ extension MainController {
         vFollowNote = t
         updateStatus()
     }
-    /// Q4: a key press or a button press is coming: the word goes before it acts
-    func followNoteGone() { if vFollowNote != nil { followNote(nil) } }
+    /// Q4: a key press or a button press is coming: the word goes before it acts. 15.11: not while a sequence waits: the
+    /// status bar shows its keys then, so a word that came meanwhile was not seen yet; it goes at the press after
+    func followNoteGone() { if vFollowNote != nil, input.waiting == nil { followNote(nil) } }
 
     /// 3.2: viz read again: the session gone or ended stops the follow (viz not reached: it goes on, 3.3)
     func followVizRead(_ v: Viz) {

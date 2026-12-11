@@ -236,8 +236,11 @@ extension MainController {
     /// project (its projectId, set when the page is made: 12 2.1), is the project's last page and its app's
     func placesShown() {
         // I4b: a page shown other than the one the switch was pressed on (not the switch's own: it runs after the
-        // wait ended) cancels the switch
-        if switchSettle.pending != nil, code.current !== switchFromDoc { cancelSwitch() }
+        // wait ended) cancels the switch; not one that came by itself (navQuiet: the project switched to a moment before
+        // has loaded and shows its last page, 15.11: ]p ]p)
+        if switchSettle.pending != nil, code.current !== switchFromDoc {
+            if navQuiet > 0 { switchFromDoc = code.current } else { cancelSwitch() }
+        }
         if code.current !== welcomeDoc { placesWaitReview = nil }   // I4b: a remembered review waits on the welcome page only
         guard let p = current else { return }
         let d = code.current

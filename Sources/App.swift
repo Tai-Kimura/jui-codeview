@@ -91,6 +91,9 @@ final class MainWindow: NSWindow {
             controller?.fileStepInterrupt(keep: false)
         }
         let lookPress = followDoor(e)
+        // 03 15.11: a mouse's press gives a waiting sequence up, then acts as ever (after followDoor, which keeps the
+        // follow's word that came while it waited)
+        if e.type == .leftMouseDown || e.type == .rightMouseDown || e.type == .otherMouseDown { controller?.endSequence("mouse") }
         if let c = controller {
             switch e.type {
             case .keyDown, .keyUp:
@@ -609,6 +612,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     var slotBeeps = 0
     /// the band's line of the numbers (a notice, or ⇧Q's n / m); it goes at the next key
     var vSlotNote: (text: String, warn: Bool)?
+    private var seqPage: String?               // 03 15.11: the page in front at the last key with no sequence waiting
     /// I5: the chat input has the focus (入力中 on the status bar, the input's frame coloured)
     var chatTyping = false
     /// I6 (03 15.8): the session list session.board's press opened (its release closes this one only), the first
@@ -838,6 +842,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         // repeats and releases do nothing in the project switched to (the other presses held go on). I3b: ↑↓'s too,
         // wherever the focus is
         input.forget(MainController.stepActions); armInput()
+        // 15.11: a sequence waiting goes on here (]p, then ] pressed before the 0.3 s came: its p moves on from p)
         closeOverlay()
         // I4: a switch waiting to load is overtaken; the project left keeps its page, and places.json is written.
         // The current project chosen again (the list) keeps its page as it is: it is not entered again (I4b)
@@ -994,7 +999,10 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     func updateStatus() {
         let s = NSMutableAttributedString()
         if chatTyping { s.add(VText.typing + "    ", Pal.mMod, Fonts.uiBold) }      // I5 (1): the left end
-        if let d = code.current, d.isVerify {
+        // 03 15.11: while a sequence waits, its keys so far and the keys that go on, in place of the page's line
+        if let w = input.waiting {
+            s.append(Self.waitingLine(w))
+        } else if let d = code.current, d.isVerify {
             s.append(verifyStatus(d))
         } else if let d = code.current, let p = current {
             let fl = caretFileLine()
@@ -1040,11 +1048,23 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
                 if e.agent != "main" { s.add(" · エージェント \(e.agent.prefix(8))", Pal.lineNo, Fonts.uiSmall) }
             }
         }
+        if input.waiting != nil { putStatus(s); return }
         if vForeignNote { s.add("  ·  " + VText.foreignRefused, Pal.wait, Fonts.ui) }      // 12 2.1 (6i)
         if let n = vChatPlaceNote { s.add("  ·  " + n, Pal.wait, Fonts.ui) }                // 12 12 (I9)
         if let n = vFollowNote { s.add("  ·  " + n, Pal.wait, Fonts.ui) }                   // 03 15.7 (I13)
         if let n = vSlotNote { s.add("  ·  " + n.text, n.warn ? Pal.wait : Pal.binding, Fonts.ui) }   // I5
         if let n = chatWheelNote, !n.isEmpty { s.add("  ·  " + n, chatWheel == nil ? Pal.wait : Pal.comment, Fonts.ui) }   // 12 14
+        putStatus(s)
+    }
+    /// the line of a waiting sequence; how to give it up comes before the keys, which a narrow window cuts at the end
+    static func waitingLine(_ w: KeyInput.Waiting) -> NSAttributedString {
+        let s = NSMutableAttributedString(), t = KeyHints.waiting(w)
+        s.add(t.keys, Pal.mMod, Fonts.uiBold); s.add("  Esc でやめる", Pal.comment, Fonts.ui)
+        for n in t.next { s.add("   ", Pal.comment, Fonts.ui); s.add(n.key, Pal.binding, Fonts.uiMono); s.add(" " + n.word, Pal.fg, Fonts.ui) }
+        return s
+    }
+    /// the status bar with its left line s
+    private func putStatus(_ s: NSAttributedString) {
         let labelChanged = status.label.attributedStringValue != s
         if labelChanged { status.label.attributedStringValue = s }
         let cm = columnsMarker()
@@ -1656,6 +1676,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         return NSRect(x: (b.width - w) / 2, y: 52, width: w, height: h)
     }
     func present(_ o: Overlay) {
+        endSequence("window")
         closeOverlay()
         cancelSwitch()                                                // I4b: a list over the window: no switch comes after it
         overlay = o
@@ -1684,6 +1705,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         return NSRect(x: (b.width - w) / 2, y: 52, width: w, height: h)
     }
     func presentConfirm(_ v: VConfirm) {
+        endSequence("window")
         closeOverlay()
         cancelSwitch()                                                // I4b
         confirm?.removeFromSuperview()
@@ -1881,7 +1903,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         o.frame.size.height = ceil(need) + 84
     }
 
-    /// the help's body: the layout's line in fps (15.1), keys.json's problems (03 3.5.6), the rows, and under them,
+    /// the help's body: the layout's line in fps and vim (15.1), keys.json's problems (03 3.5.6), the rows, and under them,
     /// after a blank line, the last input (15.5)
     /// later-c C3: the rows' keys, then a tab to one column for every description; a description that wraps goes on
     /// under its own start (a hanging indent at the same column), never under the keys. The column is the widest keys'
@@ -2106,6 +2128,9 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     }
 
     func setFocus(_ f: Focus) {
+        // 15.11: the input types the next key. Any other move of the focus while a sequence waits is a page's that came up
+        // (a key or the mouse ended it already): KeyInput looks at the place again at the next key
+        if f == .chat { endSequence("focus") }
         if f == .chat && focus != .chat { chatBefore = focus }     // 12 5.1: the page's focus, to go back to
         focus = f
         defer { chatTypingCheck() }                       // I5 (1): 入力中
@@ -2206,16 +2231,22 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         if talkCancelPress(e) { armInput(); return true }
         lastInputEvent = e
         defer { lastInputEvent = nil }
+        let waited = input.waiting != nil
+        // 15.11: the review or the board another than the one the sequence began on (a project's, 0.3 s after ]p)
+        let page = code.current.map { $0.pageKey + "|" + ($0.projectId ?? "") }
+        if waited, page != seqPage, KeyMap.ownKeys(ctx) { input.pageChanged() }
+        defer { if !waited { seqPage = page } }
         var own: Bool?
         func run(_ s: KeyStep, _ ctx: KeyContext) {
             for (i, o) in s.outs.enumerated() {
                 pointerPress = s.points[i]                 // I9b: a button's tap: where that button was pressed
-                let r = act(o, ctx, osRepeat: s.repeated)
+                let r = act(o, ctx, osRepeat: s.repeated, waited: waited)
                 pointerPress = nil
                 if case .tap(let a) = o, a == s.own { own = r }
             }
         }
         var s = input.handle(e, ctx, busy: busy, at: inputClock())
+        if !waited, input.waiting != nil { vSlotNote = nil }                // as at any key (act); drawn below
         if s.again {
             // I6b (03 15.5): the press ended a pair's wait (Tab held under pairTime): its short press (focus.next) is done
             // first, and the press is looked at again in the context it leaves, as when the short press came alone
@@ -2245,8 +2276,11 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         if let t = s.released { fileStepReleased(t) }
         // the canvas's PageUp and PageDown: the window noted the key with the page's action, the canvas did its own
         if canvas, let a = s.own, s.outs.contains(.tap(a)) { lastInput?.action = a }
+        // 03 15.11: a sequence's keys as one input: those so far, or all of them with what they did; and the status bar
+        if let q = s.seq { lastInput = (q, s.own) }
+        if waited || input.waiting != nil { updateStatus() }
         // the press that opened the help is not its last input (I2 9); under the help each press is written at once
-        if let seen, helpBefore || overlay?.kind != "help" {
+        if let seen, s.seq == nil, helpBefore || overlay?.kind != "help" {
             lastInput = seen
             if helpBefore, let o = overlay, o.kind == "help" { o.bodyText = helpText() }
         }
@@ -2261,11 +2295,12 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     /// list's, the chat panel's or the page's; another project's tab refuses what its list does not hold), BUSY as the
     /// beep. An action held begins (HOLD down, LONG) past the same check of another project's tab; a refused press's
     /// end (HOLD up, HOLD cancel: the same key, button or modifiers) does nothing (I2f, I2g). osRepeat: the tap is the
-    /// OS's repeat (KeyStep.repeated)
-    private func act(_ o: KeyOut, _ ctx: KeyContext, osRepeat: Bool = false) -> Bool {
+    /// OS's repeat (KeyStep.repeated). waited: a sequence was waiting before this key (15.11)
+    private func act(_ o: KeyOut, _ ctx: KeyContext, osRepeat: Bool = false, waited: Bool = false) -> Bool {
         switch o {
         case .tap(let a), .tick(let a, _, _):
-            if vSlotNote != nil { vSlotNote = nil; updateStatus() }          // I5: the numbers' line goes at the next key
+            // I5: the numbers' line goes at the next key; one that came while a sequence waited was not seen yet
+            if vSlotNote != nil, !waited { vSlotNote = nil; updateStatus() }
             if Self.navActions.contains(a) { navGen += 1 }                   // I5 (3.3 3): the user moved
             if ctx == .canvas { followLooked(); return code.spec.canvas.page(a) }     // I13 3.5: looking at the spec page
             if let cf = confirm { cf.perform(a); return true }
@@ -2284,7 +2319,20 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
             if refusedHolds.remove(src) == nil { performHold(o) } else { talkAskForget(src) }   // I7 改め 3-8
             return true
         case .busy: appBeep(); return true
+        // 03 15.11: the status bar is written again by handleInput, or by what ended the sequence (endSequence)
+        // Another page came in front while it waited (one that finished loading): the key is not done, with a beep
+        case .seqCancel("moved"): appBeep(); return true
+        case .seqWait, .seqCancel: return true
+        case .seqUnknown: appBeep(); return true
         }
+    }
+    /// 03 15.11: a waiting sequence given up by something that is no key: the mouse, the chat's input focused, a window
+    /// (why, for a scenario's line)
+    func endSequence(_ why: String) {
+        let outs = input.endSequence(why)
+        if outs.isEmpty { return }
+        if scenarioRunning { say("SEQ ended why=\(why)") }
+        updateStatus()
     }
     /// 12 2.1 (6h, 6i): another project's tab in front: only the actions of the list (KeyMap.onOtherProjectTab), and
     /// item.open by where the key lands
@@ -2377,6 +2425,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         let ctx = inputContext()
         lastCtxs = lastOuts.map { _ in ctx }
         for o in lastOuts { _ = act(o, ctx) }
+        if lastOuts.contains(where: { if case .seqCancel = $0 { return true }; return false }) { updateStatus() }     // 15.11
         armInput()
     }
     /// I7 (03 15.10, 5): the press that began chat.talk is no longer down and its release did not come: the key input
@@ -2421,7 +2470,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         guard inFront(), !composing(window), !stripTakes(e) else { return false }     // I9c: as the window's door
         switch KeyInput.buttonTap(e, keymap, inputContext()) {
         case .fileNext?, .filePrev?: return true
-        case .cursorUp?, .cursorDown?: return listStepping()
+        case .cursorUp?, .cursorDown?, .pageHalfUp?, .pageHalfDown?: return listStepping()
         default: return false
         }
     }
@@ -2487,7 +2536,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     func perform(_ a: KeyAction) -> Bool {
         // 03 15.3: any other action ends a run of ⇧W ⇧S, and of ↑↓ in the left list (I3b: they go on with it); what the
         // list stopped on opens first, so the action acts on it
-        let listMove = (a == .cursorUp || a == .cursorDown) && listStepping()
+        let listMove = [.cursorUp, .cursorDown, .pageHalfUp, .pageHalfDown].contains(a) && listStepping()
         if a != .fileNext && a != .filePrev && !listMove { fileStepInterrupt(keep: true) }
         followPerform(a)                                    // 03 15.7 (I13) 3.1: all but 3.4's stop the follow
         defer { followPerformed(a) }                        // I13c: a number, q, ⇧Q that changed the chat's target
@@ -2519,6 +2568,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         case .sessionAssign1, .sessionAssign2, .sessionAssign3, .sessionAssign4, .sessionAssign5, .sessionAssign6,
              .sessionAssign7, .sessionAssign8, .sessionAssign9, .sessionAssign10: slotAssign(a.sessionAssignNumber!)
         case .sessionPrevious: slotPrevious()
+        case .sessionList: sessionBoardBegin(held: false)             // 03 15.11
         case .sessionNextWaiting: slotNextWaiting()
         case .chatSendFromPage: chatSendFromPage()
         case .editorOpen: openInEditor()
@@ -2542,6 +2592,11 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         case .cursorRight: if inCode { code.scrollBy(cols: 8) } else { outline.expandSelected(true) }
         case .itemOpen: if inCode, let s = code.specOn { s.activate(); return true }; if !inCode, let it = outline.selected { if inRail { railActivated(it) } else { if !navRowShown(it) { navSelected(it, activate: true) }; if it.k == .file || it.k == .change || it.k == .review { setFocus(.code) } } }
         case .itemFold: if inCode, let s = code.specOn { s.toggleFold(); return true }; if !inCode { outline.expandSelected(!(outline.selected.map { outline.outline.isItemExpanded($0) } ?? false)) }
+        case .foldOpen, .foldClose:          // 03 15.11
+            if inCode { code.specOn?.setFold(open: a == .foldOpen) } else { outline.foldSelected(open: a == .foldOpen) }
+        case .pageHalfDown, .pageHalfUp:
+            let d = a == .pageHalfDown ? 1 : -1
+            if inCode { code.halfPage(d) } else if listMove { listStep(d * outline.halfRows) } else { outline.move(d * outline.halfRows) }
         case .attentionNext: attentionNext()
         case .pageBottom: code.pageScroll(toEnd: true)
         case .pageTop: code.pageScroll(toEnd: false)

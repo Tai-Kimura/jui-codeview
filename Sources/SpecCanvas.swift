@@ -911,6 +911,9 @@ final class SpecCanvas: NSView {
         }
         return true
     }
+    /// 03 15.11 (page.halfDown, page.halfUp): the figure half of what is shown down (1) or up (-1); the selection stays,
+    /// as with the page keys
+    func halfPage(_ d: Int) { setOffset((v?.offsetY ?? 0) + CGFloat(d) * bounds.height / 2) }
 }
 
 // MARK: - the selected item's details, under the figure
@@ -1302,6 +1305,13 @@ final class SpecHost: NSView {
         canvas.v?.offsetY = min(canvas.maxOffset, v.offsetY)
         canvas.needsDisplay = true; inspector.needsDisplay = true
         pane?.controller?.caretChanged()
+    }
+
+    /// 03 15.11 (fold.open, fold.close): the fold under the selection opened or closed; already so, nothing; none there, as
+    /// toggleFold (a beep)
+    func setFold(open: Bool) {
+        if let v, let s = v.sel, v.items[s].toggles >= 0, folded(v.items[s].toggles) != open { return }
+        toggleFold()
     }
 
     /// Enter: the item's own raw JSON (the spec's line, or a layout node's line in its layout file)

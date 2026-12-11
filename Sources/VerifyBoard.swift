@@ -2729,6 +2729,7 @@ enum VText {
     static let lastInputHead = "最後に受けた入力: "
     static func lastInput(_ label: String?, _ id: String?) -> String {
         guard let label else { return lastInputHead + "まだありません" }
+        if id == nil, label.hasSuffix(" …") { return lastInputHead + label + " → 続くキーを待つ" }       // 15.11
         return lastInputHead + label + " → " + (id ?? "なし")
     }
     /// 12 2.1 (6i): the status bar's notice of a refusal on another project's tab

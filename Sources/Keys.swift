@@ -29,7 +29,10 @@ enum KeyAction: String, CaseIterable {
          projectPrev = "project.prev", appNext = "app.next", appPrev = "app.prev", modeTree = "mode.tree", modeScreens = "mode.screens", modeChanges = "mode.changes",
          focusNext = "focus.next", focusPrev = "focus.prev", cursorUp = "cursor.up", cursorDown = "cursor.down",
          cursorLeft = "cursor.left", cursorRight = "cursor.right", itemOpen = "item.open", itemFold = "item.fold",
-         attentionNext = "attention.next", pageTop = "page.top", pageBottom = "page.bottom", lineStart = "line.start", lineEnd = "line.end",
+         foldOpen = "fold.open", foldClose = "fold.close",          // 03 15.11 (vim's zo zc)
+         attentionNext = "attention.next", pageTop = "page.top", pageBottom = "page.bottom",
+         pageHalfDown = "page.halfDown", pageHalfUp = "page.halfUp", // 03 15.11 (vim's Ctrl-D Ctrl-U)
+         lineStart = "line.start", lineEnd = "line.end",
          noiseToggle = "noise.toggle", fileQuickOpen = "file.quickOpen",
          chainSlot1 = "chain.slot1", chainSlot2 = "chain.slot2", chainSlot3 = "chain.slot3", chainSlot4 = "chain.slot4",
          chainSlot5 = "chain.slot5", chainSlot6 = "chain.slot6", chainSlot7 = "chain.slot7", chainSlot8 = "chain.slot8",
@@ -69,6 +72,8 @@ enum KeyAction: String, CaseIterable {
          sessionAssign7 = "session.assign7", sessionAssign8 = "session.assign8", sessionAssign9 = "session.assign9",
          sessionAssign10 = "session.assign10",
          sessionPrevious = "session.previous", sessionNextWaiting = "session.nextWaiting"
+    // 03 15.11: the session list opened by a press and up until it is closed (session.board's is up while held)
+    case sessionList = "session.list"
     // 03 15.7 (I13): follow the chat target's session (fps ⇧O, classic none); global, so the input types its key
     case sessionFollow = "session.follow"
     // I10 (03 15.9): the feed of corner notifications shown or hidden; no key by default (keys.json gives one)
@@ -549,10 +554,49 @@ struct Chord: Hashable {
     }
 }
 
-/// the two layouts of default keys (03 3.5.2, 15.1): classic (the keys before I) and fps (WASD and the keys moved
-/// around them). keys.json's "preset" picks one (3.5.6)
+/// keys pressed one after another (03 15.11): vim's gg, ]c, Space p. Another form than the list of an action's keys,
+/// whose items are ways of doing it: one item of that list may be a sequence. Written as one string, its keys separated
+/// by one space each ("g g", "space p", "ctrl+w w"), which no single key is written with
+struct KeySeq: Hashable {
+    let chords: [Chord]
+    static let lengths = 2...4
+    /// where a sequence may be written: the actions of the page done on a press. A list's, the dialog's and the chat's
+    /// keys are typed or chosen with, an action held has one key to hold
+    static let scopes: Set<KeyScope> = [.review, .board, .global]
+    static func takes(_ d: KeyDef) -> Bool { scopes.contains(d.scope) && !d.hold }
+    /// nil: not a sequence. Keys of the keyboard only, and no Esc (it gives a sequence up)
+    static func parse(_ s: String) -> KeySeq? {
+        let parts = s.split(separator: " ", omittingEmptySubsequences: false).map(String.init)
+        guard lengths.contains(parts.count) else { return nil }
+        let cs = parts.compactMap { Chord.parse($0) }
+        guard cs.count == parts.count, cs.allSatisfy({ $0.isKeyboard && $0.key != .named(.escape) }) else { return nil }
+        return KeySeq(chords: cs)
+    }
+    var text: String { chords.map(\.text).joined(separator: " ") }
+    /// the texts of its beginnings, shortest first, then its own ("g", "g g")
+    var heads: [String] { (1...chords.count).map { n in chords.prefix(n).map(\.text).joined(separator: " ") } }
+    /// characters alone side by side, as vim writes them (gg, ]c); else by one space (Space p, Ctrl-W w)
+    static func label(_ cs: [Chord], _ p: KeyPreset) -> String {
+        let plain = cs.allSatisfy { c in if case .char = c.key { return c.mods.isEmpty }; return false }
+        return cs.map { $0.label(p) }.joined(separator: plain ? "" : " ")
+    }
+    func label(_ p: KeyPreset) -> String { KeySeq.label(chords, p) }
+}
+
+/// one item of an action's list of keys (03 15.11): a key or a sequence
+enum KeyBind {
+    case chord(Chord), seq(KeySeq)
+    static func parse(_ s: String) -> KeyBind? { Chord.parse(s).map { .chord($0) } ?? KeySeq.parse(s).map { .seq($0) } }
+    var text: String { switch self { case .chord(let c): return c.text; case .seq(let q): return q.text } }
+    func label(_ p: KeyPreset) -> String { switch self { case .chord(let c): return c.label(p); case .seq(let q): return q.label(p) } }
+    /// the texts show a sequence where they show an action's first key or its letter key
+    func isKind(_ k: KeyKind) -> Bool { switch self { case .chord(let c): return c.isKind(k); case .seq: return k == .first || k == .char } }
+}
+
+/// the layouts of default keys (03 3.5.2, 15.1): classic (the keys before I), fps (WASD and the keys moved around them)
+/// and vim (classic with vim's keys and what they push aside: 15.11). keys.json's "preset" picks one (3.5.6)
 enum KeyPreset: String, CaseIterable {
-    case classic, fps
+    case classic, fps, vim
     /// the layout of a launch that is not a scenario and has no preset in keys.json: fps since I-default, the last
     /// of I's commits (classic before it, while the keys fps moves to were still empty). 03 15.1
     static let launchDefault: KeyPreset = .fps
@@ -562,8 +606,8 @@ enum KeyPreset: String, CaseIterable {
     }
     /// which layout a launch uses and where it came from (03 3.5.6, 15.1; T18's KEYPRESET table): keys.json's
     /// preset when the file was read (read ok) and names one ("keys.json"); else the default: classic in a scenario
-    /// (its keys are written for classic; "scenario"), else `def` ("default"). A preset that is not "fps" or
-    /// "classic" (or not a string) is a problem, and the default is used. `written` is keys.json's "preset" as read,
+    /// (its keys are written for classic; "scenario"), else `def` ("default"). A preset that is not a layout's
+    /// name (or not a string) is a problem, and the default is used. `written` is keys.json's "preset" as read,
     /// nil when it has none
     static func choose(def: KeyPreset, scenario: Bool, read: String, written: Any?) -> (preset: KeyPreset, from: String, problem: KeyProblem?) {
         let fallback: (KeyPreset, String) = scenario ? (.classic, "scenario") : (def, "default")
@@ -579,8 +623,8 @@ enum KeyPreset: String, CaseIterable {
     }
 }
 
-/// one row of the action table: the id, the scope it is looked up in, the default keys (classic's; fps's when they
-/// differ), the keys that cannot be taken off (keys.json cannot remove them nor give them to another action), whether
+/// one row of the action table: the id, the scope it is looked up in, the default keys (classic's; fps's and vim's when
+/// they differ), the keys that cannot be taken off (keys.json cannot remove them nor give them to another action), whether
 /// it is reserved and its keys planned (classic's, may be none; fps's when they differ), whether a key held down
 /// repeats the action (03 3.6 of I: the moves, and the chat input's newline, undo and redo (12 5.2); any other action
 /// does nothing on the OS's repeat), and whether it acts while held: from the press to the release (hold; I 3.6)
@@ -589,23 +633,26 @@ struct KeyDef {
     let scope: KeyScope
     let defaults: [String]
     let fps: [String]?
+    let vim: [String]?
     let fixed: [String]
     let reserved: Bool
     let planned: [String]
     let fpsPlanned: [String]?
     let repeats: Bool
     let hold: Bool
-    init(_ a: KeyAction, _ s: KeyScope, _ d: [String], fps: [String]? = nil, fixed: [String] = [], reserved: Bool = false,
+    init(_ a: KeyAction, _ s: KeyScope, _ d: [String], fps: [String]? = nil, vim: [String]? = nil, fixed: [String] = [], reserved: Bool = false,
          planned: [String] = [], fpsPlanned: [String]? = nil, repeats: Bool = false, hold: Bool = false) {
         precondition(reserved || (planned.isEmpty && fpsPlanned == nil), "\(a.rawValue): keys planned on a row that is not reserved")
         precondition(!(hold && repeats), "\(a.rawValue): an action held does not repeat")
-        action = a; scope = s; defaults = d; self.fps = fps; self.fixed = fixed; self.reserved = reserved; self.planned = planned
+        action = a; scope = s; defaults = d; self.fps = fps; self.vim = vim; self.fixed = fixed; self.reserved = reserved; self.planned = planned
         self.fpsPlanned = fpsPlanned; self.repeats = repeats; self.hold = hold
     }
     /// reserved: in the table with no key, nothing bound to it yet (03 3.5.2 D9); in both layouts alike
     var isReserved: Bool { reserved }
     /// the default keys of a layout
-    func keys(_ p: KeyPreset) -> [String] { p == .fps ? (fps ?? defaults) : defaults }
+    func keys(_ p: KeyPreset) -> [String] {
+        switch p { case .classic: return defaults; case .fps: return fps ?? defaults; case .vim: return vim ?? defaults }
+    }
     /// the keys planned in a layout ([] when not reserved, isReserved, or none planned there)
     func plannedKeys(_ p: KeyPreset) -> [String] { isReserved ? (p == .fps ? (fpsPlanned ?? planned) : planned) : [] }
 }
@@ -624,6 +671,8 @@ private struct KeyEv {
         key = .char(c)
     }
     init(key: Chord.Key, mods: KeyMods) { self.key = key; self.mods = mods }
+    /// the modifiers a label writes: a character's own ⇧ is not written (?, not ⇧?)
+    var shown: KeyMods { if case .char = key, mods.isDisjoint(with: [.cmd, .ctrl, .opt]) { return mods.subtracting(.shift) }; return mods }
 }
 
 /// one problem of keys.json (03 3.5.6): its code, the id ("-" for the file's own), the key (as written, or its text
@@ -638,6 +687,10 @@ struct KeyProblem {
 struct KeyMap {
     /// the keys in effect, in the order of each action's list
     var chords: [KeyAction: [Chord]]
+    /// the sequences in effect (03 15.11), and each action's list as written, keys and sequences, in its order (the
+    /// texts show the first there)
+    let seqs: [KeyAction: [KeySeq]]
+    let order: [KeyAction: [String]]
     /// the layout whose default keys these are (and whose labels the texts show)
     let preset: KeyPreset
     /// the actions keys.json wrote (03 3.5.6)
@@ -654,7 +707,11 @@ struct KeyMap {
     /// the keys of the actions done on a press (lists) and of those held (holdLists), by scope
     private var lists: [KeyScope: [(KeyAction, Chord)]] = [:]
     private var holdLists: [KeyScope: [(KeyAction, Chord)]] = [:]
+    private var seqLists: [KeyScope: [(KeyAction, KeySeq)]] = [:]
 
+    // vim's keys (15.11): classic's, but vim's own motions and what they push aside. g, z, [, ], Space and Ctrl-W begin
+    // sequences, so none of them acts alone. The digits are left without an action (the counts of a later version: 10j);
+    // the review's decisions are two keys, as a Ctrl-D or Ctrl-U typed with the Ctrl late is d or u
     static let table: [KeyDef] = [
         KeyDef(.dialogCancel, .dialog, ["escape"], fixed: ["escape"]),
         KeyDef(.dialogPress, .dialog, ["return"]),
@@ -663,93 +720,99 @@ struct KeyMap {
         KeyDef(.dialogPrev, .dialog, ["left", "shift+tab"], repeats: true),
         KeyDef(.dialogDown, .dialog, ["down", "j"], fps: ["down", "j", "s"], repeats: true),
         KeyDef(.dialogUp, .dialog, ["up", "k"], fps: ["up", "k", "w"], repeats: true),
-        KeyDef(.dialogPageDown, .dialog, ["space", "pagedown"], repeats: true),
-        KeyDef(.dialogPageUp, .dialog, ["pageup"], repeats: true),
+        KeyDef(.dialogPageDown, .dialog, ["space", "pagedown"], vim: ["space", "pagedown", "ctrl+d"], repeats: true),
+        KeyDef(.dialogPageUp, .dialog, ["pageup"], vim: ["pageup", "ctrl+u"], repeats: true),
         KeyDef(.dialogTop, .dialog, ["home"]),
         KeyDef(.dialogBottom, .dialog, ["end"]),
         KeyDef(.dialogCopy, .dialog, ["y", "cmd+c"]),
         KeyDef(.dialogPickTarget, .dialog, ["s"], fps: ["p"]),
         KeyDef(.dialogToggleCheck, .dialog, ["c"]),           // 12 4.9: the link dialog's 次回から確かめずに開く
-        KeyDef(.overlayClose, .overlay, ["escape", "q", "p"], fixed: ["escape"]),
-        KeyDef(.overlayUp, .overlay, ["up", "k"], fps: ["w", "up", "k", "ctrl+w"], repeats: true),
-        KeyDef(.overlayDown, .overlay, ["down", "j"], fps: ["s", "down", "j", "ctrl+s"], repeats: true),
+        KeyDef(.overlayClose, .overlay, ["escape", "q", "p"], vim: ["escape", "q"], fixed: ["escape"]),
+        KeyDef(.overlayUp, .overlay, ["up", "k"], fps: ["w", "up", "k", "ctrl+w"], vim: ["up", "k", "ctrl+p"], repeats: true),
+        KeyDef(.overlayDown, .overlay, ["down", "j"], fps: ["s", "down", "j", "ctrl+s"], vim: ["down", "j", "ctrl+n"], repeats: true),
         KeyDef(.overlayPick, .overlay, ["return"], fps: ["return", "e"]),
         KeyDef(.overlayNextProject, .overlay, ["}"], fps: ["}", "cmd+shift+d"]),
         KeyDef(.overlayPrevProject, .overlay, ["{"], fps: ["{", "cmd+shift+a"]),
         KeyDef(.overlayCloseLegend, .overlay, ["l"]),
         // I6 (03 15.8): the session list's numbers (fps 1–9 and 0, as the page's session.slotN) and the assignment of
         // the row chosen to a number (fps ⌥1–⌥0, as session.assignN); classic none
-        KeyDef(.overlaySlot1, .overlay, [], fps: ["1"]),
-        KeyDef(.overlaySlot2, .overlay, [], fps: ["2"]),
-        KeyDef(.overlaySlot3, .overlay, [], fps: ["3"]),
-        KeyDef(.overlaySlot4, .overlay, [], fps: ["4"]),
-        KeyDef(.overlaySlot5, .overlay, [], fps: ["5"]),
-        KeyDef(.overlaySlot6, .overlay, [], fps: ["6"]),
-        KeyDef(.overlaySlot7, .overlay, [], fps: ["7"]),
-        KeyDef(.overlaySlot8, .overlay, [], fps: ["8"]),
-        KeyDef(.overlaySlot9, .overlay, [], fps: ["9"]),
-        KeyDef(.overlaySlot10, .overlay, [], fps: ["0"]),
-        KeyDef(.overlayAssign1, .overlay, [], fps: ["opt+1"]),
-        KeyDef(.overlayAssign2, .overlay, [], fps: ["opt+2"]),
-        KeyDef(.overlayAssign3, .overlay, [], fps: ["opt+3"]),
-        KeyDef(.overlayAssign4, .overlay, [], fps: ["opt+4"]),
-        KeyDef(.overlayAssign5, .overlay, [], fps: ["opt+5"]),
-        KeyDef(.overlayAssign6, .overlay, [], fps: ["opt+6"]),
-        KeyDef(.overlayAssign7, .overlay, [], fps: ["opt+7"]),
-        KeyDef(.overlayAssign8, .overlay, [], fps: ["opt+8"]),
-        KeyDef(.overlayAssign9, .overlay, [], fps: ["opt+9"]),
-        KeyDef(.overlayAssign10, .overlay, [], fps: ["opt+0"]),
-        KeyDef(.reviewApprove, .review, ["a"], fps: ["opt+a"]),
-        KeyDef(.reviewSendBack, .review, ["d"], fps: ["opt+d"]),
-        KeyDef(.reviewHold, .review, ["u"], fps: ["opt+s"]),
+        KeyDef(.overlaySlot1, .overlay, [], fps: ["1"], vim: ["1"]),
+        KeyDef(.overlaySlot2, .overlay, [], fps: ["2"], vim: ["2"]),
+        KeyDef(.overlaySlot3, .overlay, [], fps: ["3"], vim: ["3"]),
+        KeyDef(.overlaySlot4, .overlay, [], fps: ["4"], vim: ["4"]),
+        KeyDef(.overlaySlot5, .overlay, [], fps: ["5"], vim: ["5"]),
+        KeyDef(.overlaySlot6, .overlay, [], fps: ["6"], vim: ["6"]),
+        KeyDef(.overlaySlot7, .overlay, [], fps: ["7"], vim: ["7"]),
+        KeyDef(.overlaySlot8, .overlay, [], fps: ["8"], vim: ["8"]),
+        KeyDef(.overlaySlot9, .overlay, [], fps: ["9"], vim: ["9"]),
+        KeyDef(.overlaySlot10, .overlay, [], fps: ["0"], vim: ["0"]),
+        KeyDef(.overlayAssign1, .overlay, [], fps: ["opt+1"], vim: ["opt+1"]),
+        KeyDef(.overlayAssign2, .overlay, [], fps: ["opt+2"], vim: ["opt+2"]),
+        KeyDef(.overlayAssign3, .overlay, [], fps: ["opt+3"], vim: ["opt+3"]),
+        KeyDef(.overlayAssign4, .overlay, [], fps: ["opt+4"], vim: ["opt+4"]),
+        KeyDef(.overlayAssign5, .overlay, [], fps: ["opt+5"], vim: ["opt+5"]),
+        KeyDef(.overlayAssign6, .overlay, [], fps: ["opt+6"], vim: ["opt+6"]),
+        KeyDef(.overlayAssign7, .overlay, [], fps: ["opt+7"], vim: ["opt+7"]),
+        KeyDef(.overlayAssign8, .overlay, [], fps: ["opt+8"], vim: ["opt+8"]),
+        KeyDef(.overlayAssign9, .overlay, [], fps: ["opt+9"], vim: ["opt+9"]),
+        KeyDef(.overlayAssign10, .overlay, [], fps: ["opt+0"], vim: ["opt+0"]),
+        KeyDef(.reviewApprove, .review, ["a"], fps: ["opt+a"], vim: ["space a"]),
+        KeyDef(.reviewSendBack, .review, ["d"], fps: ["opt+d"], vim: ["space d"]),
+        KeyDef(.reviewHold, .review, ["u"], fps: ["opt+s"], vim: ["space u"]),
         KeyDef(.canvasPageUp, .canvas, ["pageup"], repeats: true),
         KeyDef(.canvasPageDown, .canvas, ["pagedown"], repeats: true),
-        KeyDef(.appQuit, .global, ["q", "cmd+q"], fps: ["cmd+q"], fixed: ["cmd+q"]),
+        KeyDef(.appQuit, .global, ["q", "cmd+q"], fps: ["cmd+q"], vim: ["cmd+q"], fixed: ["cmd+q"]),
         KeyDef(.appHelp, .global, ["?"], fixed: ["?"]),
-        KeyDef(.projectSwitcher, .global, ["p", "cmd+shift+p"]),
-        KeyDef(.projectNext, .global, ["}"], fps: ["cmd+shift+d", "}"]),
-        KeyDef(.projectPrev, .global, ["{"], fps: ["cmd+shift+a", "{"]),
+        KeyDef(.projectSwitcher, .global, ["p", "cmd+shift+p"], vim: ["space p", "cmd+shift+p"]),
+        KeyDef(.projectNext, .global, ["}"], fps: ["cmd+shift+d", "}"], vim: ["] p"]),
+        KeyDef(.projectPrev, .global, ["{"], fps: ["cmd+shift+a", "{"], vim: ["[ p"]),
         // I4 (I-fps-design 3.2): the apps of the project, in folder name order; classic has no key for them
-        KeyDef(.appNext, .global, [], fps: ["cmd+shift+s"]),
-        KeyDef(.appPrev, .global, [], fps: ["cmd+shift+w"]),
+        KeyDef(.appNext, .global, [], fps: ["cmd+shift+s"], vim: ["] a"]),
+        KeyDef(.appPrev, .global, [], fps: ["cmd+shift+w"], vim: ["[ a"]),
         KeyDef(.modeTree, .global, ["t"], fps: ["z", "Z"]),
         KeyDef(.modeScreens, .global, ["s"], fps: ["x", "X"]),
         KeyDef(.modeChanges, .global, ["c"]),
-        KeyDef(.focusNext, .global, ["tab"]),
-        KeyDef(.focusPrev, .global, ["shift+tab"]),
+        KeyDef(.focusNext, .global, ["tab"], vim: ["tab", "ctrl+w w", "ctrl+w ctrl+w"]),
+        KeyDef(.focusPrev, .global, ["shift+tab"], vim: ["shift+tab", "ctrl+w W"]),
         KeyDef(.cursorUp, .global, ["up", "k"], fps: ["w", "up", "k"], repeats: true),
         KeyDef(.cursorDown, .global, ["down", "j"], fps: ["s", "down", "j"], repeats: true),
-        KeyDef(.cursorLeft, .global, ["left"], fps: ["a", "left"], repeats: true),
-        KeyDef(.cursorRight, .global, ["right"], fps: ["d", "right"], repeats: true),
+        KeyDef(.cursorLeft, .global, ["left"], fps: ["a", "left"], vim: ["h", "left"], repeats: true),
+        KeyDef(.cursorRight, .global, ["right"], fps: ["d", "right"], vim: ["l", "right"], repeats: true),
         KeyDef(.itemOpen, .global, ["return"], fps: ["e", "E", "return"]),
-        KeyDef(.itemFold, .global, ["space"], fps: ["shift+space"]),
-        KeyDef(.attentionNext, .global, [], fps: ["space"]),          // 11 5m: no repeat (held, it would jump dozens)
-        KeyDef(.pageTop, .global, ["home"]),
-        KeyDef(.pageBottom, .global, ["end"]),
-        KeyDef(.lineStart, .global, ["0"], fps: ["^"]),
+        KeyDef(.itemFold, .global, ["space"], fps: ["shift+space"], vim: ["z a"]),
+        // 15.11: the fold opened or closed whatever it is (item.fold turns it over); no key in classic and fps
+        KeyDef(.foldOpen, .global, [], vim: ["z o"]),
+        KeyDef(.foldClose, .global, [], vim: ["z c"]),
+        KeyDef(.attentionNext, .global, [], fps: ["space"], vim: ["] d"]),          // 11 5m: no repeat (held, it would jump dozens)
+        KeyDef(.pageTop, .global, ["home"], vim: ["g g", "home"]),
+        KeyDef(.pageBottom, .global, ["end"], vim: ["G", "end"]),
+        // 15.11: half of what is shown, the caret (in a list, the row) going with it; no key in classic and fps
+        KeyDef(.pageHalfDown, .global, [], vim: ["ctrl+d"], repeats: true),
+        KeyDef(.pageHalfUp, .global, [], vim: ["ctrl+u"], repeats: true),
+        KeyDef(.lineStart, .global, ["0"], fps: ["^"], vim: ["0", "^"]),
         KeyDef(.lineEnd, .global, ["$"]),
-        KeyDef(.noiseToggle, .global, ["z"], fps: ["h"]),
+        KeyDef(.noiseToggle, .global, ["z"], fps: ["h"], vim: ["z i"]),
         KeyDef(.fileQuickOpen, .global, ["o", "ctrl+p", "cmd+p"]),
-        KeyDef(.chainSlot1, .global, ["1", "cmd+1"], fps: ["cmd+1"]),
-        KeyDef(.chainSlot2, .global, ["2", "cmd+2"], fps: ["cmd+2"]),
-        KeyDef(.chainSlot3, .global, ["3", "cmd+3"], fps: ["cmd+3"]),
-        KeyDef(.chainSlot4, .global, ["4", "cmd+4"], fps: ["cmd+4"]),
-        KeyDef(.chainSlot5, .global, ["5", "cmd+5"], fps: ["cmd+5"]),
-        KeyDef(.chainSlot6, .global, ["6", "cmd+6"], fps: ["cmd+6"]),
-        KeyDef(.chainSlot7, .global, ["7", "cmd+7"], fps: ["cmd+7"]),
-        KeyDef(.chainSlot8, .global, ["8", "cmd+8"], fps: ["cmd+8"]),
-        KeyDef(.chainSlot9, .global, ["9", "cmd+9"], fps: ["cmd+9"]),
-        KeyDef(.jumpBinding, .global, ["b"]),
+        KeyDef(.chainSlot1, .global, ["1", "cmd+1"], fps: ["cmd+1"], vim: ["cmd+1"]),
+        KeyDef(.chainSlot2, .global, ["2", "cmd+2"], fps: ["cmd+2"], vim: ["cmd+2"]),
+        KeyDef(.chainSlot3, .global, ["3", "cmd+3"], fps: ["cmd+3"], vim: ["cmd+3"]),
+        KeyDef(.chainSlot4, .global, ["4", "cmd+4"], fps: ["cmd+4"], vim: ["cmd+4"]),
+        KeyDef(.chainSlot5, .global, ["5", "cmd+5"], fps: ["cmd+5"], vim: ["cmd+5"]),
+        KeyDef(.chainSlot6, .global, ["6", "cmd+6"], fps: ["cmd+6"], vim: ["cmd+6"]),
+        KeyDef(.chainSlot7, .global, ["7", "cmd+7"], fps: ["cmd+7"], vim: ["cmd+7"]),
+        KeyDef(.chainSlot8, .global, ["8", "cmd+8"], fps: ["cmd+8"], vim: ["cmd+8"]),
+        KeyDef(.chainSlot9, .global, ["9", "cmd+9"], fps: ["cmd+9"], vim: ["cmd+9"]),
+        KeyDef(.jumpBinding, .global, ["b"], vim: ["b", "g d"]),
         KeyDef(.jumpTest, .global, ["T"], fps: ["B"]),
-        KeyDef(.historyBack, .global, ["[", "cmd+["], fps: ["[", "cmd+[", "mouse5"]),
-        KeyDef(.historyForward, .global, ["]", "cmd+]"]),
+        KeyDef(.historyBack, .global, ["[", "cmd+["], fps: ["[", "cmd+[", "mouse5"], vim: ["ctrl+o", "cmd+[", "mouse5"]),
+        KeyDef(.historyForward, .global, ["]", "cmd+]"], vim: ["ctrl+i", "cmd+]"]),
         KeyDef(.findOpen, .global, ["/", "cmd+f"]),
         KeyDef(.findNext, .global, ["n", "cmd+g"], repeats: true),
         KeyDef(.findPrev, .global, ["N", "cmd+shift+g"], repeats: true),
         KeyDef(.findProject, .global, ["F", "cmd+shift+f"], fps: ["cmd+shift+f"]),
         KeyDef(.gotoLine, .global, [":", "cmd+l"]),
-        KeyDef(.changeNext, .global, ["."], repeats: true),
-        KeyDef(.changePrev, .global, [","], repeats: true),
+        KeyDef(.changeNext, .global, ["."], vim: ["] c", "."], repeats: true),
+        KeyDef(.changePrev, .global, [","], vim: ["[ c", ","], repeats: true),
         KeyDef(.editorOpen, .global, ["e", "cmd+opt+e"], fps: ["opt+e", "cmd+opt+e"]),
         KeyDef(.locationCopy, .global, ["y", "cmd+opt+c"]),
         KeyDef(.specToggleView, .global, ["m"]),
@@ -763,13 +826,13 @@ struct KeyMap {
         KeyDef(.screenNext, .global, ["J", "shift+down"], fps: ["J"], repeats: true),
         KeyDef(.screenPrev, .global, ["K", "shift+up"], fps: ["K"], repeats: true),
         // I3 (I-fps-design 3.1): the left list's files and the tabs; fps only (classic has no default key for them)
-        KeyDef(.fileNext, .global, [], fps: ["S", "shift+down"], repeats: true),
-        KeyDef(.filePrev, .global, [], fps: ["W", "shift+up"], repeats: true),
-        KeyDef(.tabNext, .global, [], fps: ["D", "shift+right", "ctrl+tab"], repeats: true),
-        KeyDef(.tabPrev, .global, [], fps: ["A", "shift+left", "ctrl+shift+tab"], repeats: true),
-        KeyDef(.tabReopen, .global, [], fps: ["cmd+shift+t"]),
-        KeyDef(.boardToggle, .global, ["g"]),
-        KeyDef(.legendOpen, .global, ["l"]),
+        KeyDef(.fileNext, .global, [], fps: ["S", "shift+down"], vim: ["] f"], repeats: true),
+        KeyDef(.filePrev, .global, [], fps: ["W", "shift+up"], vim: ["[ f"], repeats: true),
+        KeyDef(.tabNext, .global, [], fps: ["D", "shift+right", "ctrl+tab"], vim: ["g t", "ctrl+tab"], repeats: true),
+        KeyDef(.tabPrev, .global, [], fps: ["A", "shift+left", "ctrl+shift+tab"], vim: ["g T", "ctrl+shift+tab"], repeats: true),
+        KeyDef(.tabReopen, .global, [], fps: ["cmd+shift+t"], vim: ["cmd+shift+t"]),
+        KeyDef(.boardToggle, .global, ["g"], vim: ["space b"]),
+        KeyDef(.legendOpen, .global, ["l"], vim: ["space l"]),
         KeyDef(.boardChangedOnly, .global, ["f"], fps: ["F"]),
         KeyDef(.boardRelatedOnly, .global, ["i"], fps: ["f"]),
         KeyDef(.tagNext, .global, [">"], repeats: true),
@@ -780,13 +843,13 @@ struct KeyMap {
         KeyDef(.boardZoomOut, .global, ["cmd+-"], repeats: true),
         KeyDef(.boardZoomReset, .global, ["cmd+0"]),
         KeyDef(.boardZoomFit, .global, ["cmd+opt+0"]),
-        KeyDef(.boardMap, .global, [], fps: ["shift+m"]),             // 11 5l: the whole figure and back
+        KeyDef(.boardMap, .global, [], fps: ["shift+m"], vim: ["space m"]),             // 11 5l: the whole figure and back
         KeyDef(.boardDeselect, .board, ["escape"]),
         KeyDef(.chatToggle, .global, ["C"]),
         // I5: fps sends with ⌘Return and stays; its Return sends and goes back to the page (chat.sendLeave)
         KeyDef(.chatSend, .chat, ["return"], fps: ["cmd+return"]),
         KeyDef(.chatNewline, .chat, ["shift+return"], repeats: true),       // 12 5.2 (6j): held, as a text field's
-        KeyDef(.chatFocus, .global, []),
+        KeyDef(.chatFocus, .global, [], vim: ["space c"]),
         KeyDef(.chatLeave, .chat, ["escape"]),
         KeyDef(.chatEditCut, .chat, ["cmd+x"]),
         KeyDef(.chatEditCopy, .chat, ["cmd+c"]),
@@ -795,46 +858,47 @@ struct KeyMap {
         KeyDef(.chatEditUndo, .chat, ["cmd+z"], repeats: true),             // 12 5.2 (6j): held, as a text field's
         KeyDef(.chatEditRedo, .chat, ["cmd+shift+z"], repeats: true),       // 12 5.2 (6k): held, as a text field's
         KeyDef(.chatAttachImage, .chat, []),                                // J2: the image button's, no key by default
-        KeyDef(.chatAddPlace, .global, [], fps: ["shift+y", "mouse3"]),        // I9b: a button adds the place under the pointer
+        KeyDef(.chatAddPlace, .global, [], fps: ["shift+y", "mouse3"], vim: ["shift+y", "mouse3"]),        // I9b: a button adds the place under the pointer
         KeyDef(.chatSendLeave, .chat, [], fps: ["return"]),
-        KeyDef(.chatSendFromPage, .global, [], fps: ["cmd+return"]),
+        KeyDef(.chatSendFromPage, .global, [], fps: ["cmd+return"], vim: ["cmd+return"]),
         // I5 (I-fps-design 3.3): the sessions' numbers; classic has no key for them. None repeats (held, the OS's repeat
         // is dropped)
-        KeyDef(.sessionSlot1, .global, [], fps: ["1"]),
-        KeyDef(.sessionSlot2, .global, [], fps: ["2"]),
-        KeyDef(.sessionSlot3, .global, [], fps: ["3"]),
-        KeyDef(.sessionSlot4, .global, [], fps: ["4"]),
-        KeyDef(.sessionSlot5, .global, [], fps: ["5"]),
-        KeyDef(.sessionSlot6, .global, [], fps: ["6"]),
-        KeyDef(.sessionSlot7, .global, [], fps: ["7"]),
-        KeyDef(.sessionSlot8, .global, [], fps: ["8"]),
-        KeyDef(.sessionSlot9, .global, [], fps: ["9"]),
-        KeyDef(.sessionSlot10, .global, [], fps: ["0"]),
-        KeyDef(.sessionAssign1, .global, [], fps: ["opt+1"]),
-        KeyDef(.sessionAssign2, .global, [], fps: ["opt+2"]),
-        KeyDef(.sessionAssign3, .global, [], fps: ["opt+3"]),
-        KeyDef(.sessionAssign4, .global, [], fps: ["opt+4"]),
-        KeyDef(.sessionAssign5, .global, [], fps: ["opt+5"]),
-        KeyDef(.sessionAssign6, .global, [], fps: ["opt+6"]),
-        KeyDef(.sessionAssign7, .global, [], fps: ["opt+7"]),
-        KeyDef(.sessionAssign8, .global, [], fps: ["opt+8"]),
-        KeyDef(.sessionAssign9, .global, [], fps: ["opt+9"]),
-        KeyDef(.sessionAssign10, .global, [], fps: ["opt+0"]),
-        KeyDef(.sessionPrevious, .global, [], fps: ["q"]),
-        KeyDef(.sessionNextWaiting, .global, [], fps: ["shift+q"]),
-        KeyDef(.sessionFollow, .global, [], fps: ["shift+o"]),              // 03 15.7 (I13)
+        KeyDef(.sessionSlot1, .global, [], fps: ["1"], vim: ["space 1"]),
+        KeyDef(.sessionSlot2, .global, [], fps: ["2"], vim: ["space 2"]),
+        KeyDef(.sessionSlot3, .global, [], fps: ["3"], vim: ["space 3"]),
+        KeyDef(.sessionSlot4, .global, [], fps: ["4"], vim: ["space 4"]),
+        KeyDef(.sessionSlot5, .global, [], fps: ["5"], vim: ["space 5"]),
+        KeyDef(.sessionSlot6, .global, [], fps: ["6"], vim: ["space 6"]),
+        KeyDef(.sessionSlot7, .global, [], fps: ["7"], vim: ["space 7"]),
+        KeyDef(.sessionSlot8, .global, [], fps: ["8"], vim: ["space 8"]),
+        KeyDef(.sessionSlot9, .global, [], fps: ["9"], vim: ["space 9"]),
+        KeyDef(.sessionSlot10, .global, [], fps: ["0"], vim: ["space 0"]),
+        KeyDef(.sessionAssign1, .global, [], fps: ["opt+1"], vim: ["opt+1"]),
+        KeyDef(.sessionAssign2, .global, [], fps: ["opt+2"], vim: ["opt+2"]),
+        KeyDef(.sessionAssign3, .global, [], fps: ["opt+3"], vim: ["opt+3"]),
+        KeyDef(.sessionAssign4, .global, [], fps: ["opt+4"], vim: ["opt+4"]),
+        KeyDef(.sessionAssign5, .global, [], fps: ["opt+5"], vim: ["opt+5"]),
+        KeyDef(.sessionAssign6, .global, [], fps: ["opt+6"], vim: ["opt+6"]),
+        KeyDef(.sessionAssign7, .global, [], fps: ["opt+7"], vim: ["opt+7"]),
+        KeyDef(.sessionAssign8, .global, [], fps: ["opt+8"], vim: ["opt+8"]),
+        KeyDef(.sessionAssign9, .global, [], fps: ["opt+9"], vim: ["opt+9"]),
+        KeyDef(.sessionAssign10, .global, [], fps: ["opt+0"], vim: ["opt+0"]),
+        KeyDef(.sessionPrevious, .global, [], fps: ["q"], vim: ["space tab"]),
+        KeyDef(.sessionNextWaiting, .global, [], fps: ["shift+q"], vim: ["space w"]),
+        KeyDef(.sessionList, .global, [], vim: ["space s"]),                // 15.11: the session list, up until closed
+        KeyDef(.sessionFollow, .global, [], fps: ["shift+o"], vim: ["space f"]),              // 03 15.7 (I13)
         KeyDef(.feedToggle, .global, []),                                   // I10: no key by default
         // acting while held (I 3.6); classic plans no key for them. chat.talk (I7, 03 15.10): speak while held; fps t,
         // ⇧T and the button 4 (the button in the chat's input too), classic none. session.board (I6, 03 15.8): the
         // session list while held; fps Tab (a pair with focus.next: a short press moves the focus at the release),
         // classic none. board.freeLook (I11, 11 5n): the right pane shows the part under the pointer while held; on the
         // board with the focus in it, fps's ⌥ alone, classic none
-        KeyDef(.chatTalk, .global, [], fps: ["t", "T", "mouse4"], hold: true),
-        KeyDef(.sessionBoard, .global, [], fps: ["tab"], hold: true),
-        KeyDef(.boardFreeLook, .board, [], fps: ["opt"], hold: true),
+        KeyDef(.chatTalk, .global, [], fps: ["t", "T", "mouse4"], vim: ["M", "mouse4"], hold: true),
+        KeyDef(.sessionBoard, .global, [], fps: ["tab"], vim: ["tab"], hold: true),
+        KeyDef(.boardFreeLook, .board, [], fps: ["opt"], vim: ["opt"], hold: true),
         // 12 14 (I12): the canned lines around the pointer while held, the one in the direction moved sent on the
         // release; fps ⇧V, classic none
-        KeyDef(.chatWheel, .global, [], fps: ["V"], hold: true),
+        KeyDef(.chatWheel, .global, [], fps: ["V"], vim: ["V"], hold: true),
         KeyDef(.pointerJump, .pointer, ["cmd+click"]),
         KeyDef(.pointerZoom, .pointer, ["cmd+wheel"]),
         KeyDef(.pointerPanel, .pointer, ["rightclick"]),
@@ -859,7 +923,8 @@ struct KeyMap {
         // in its right pane (6k: the pane is built from the tab's own data; what opens from it is refused), its changed
         // only and related only filters (6l: the tab's VerifyPage only, as Esc and the board's buttons), the part under
         // the pointer in its right pane while held (I11: board.freeLook, the same pane), the tab closed
-        .cursorUp, .cursorDown, .cursorLeft, .cursorRight, .pageTop, .pageBottom, .lineStart, .lineEnd, .gotoLine,
+        .cursorUp, .cursorDown, .cursorLeft, .cursorRight, .pageTop, .pageBottom, .pageHalfDown, .pageHalfUp,
+        .foldOpen, .foldClose, .lineStart, .lineEnd, .gotoLine,
         .changeNext, .changePrev, .findOpen, .findNext, .findPrev, .itemFold, .locationCopy, .peekOpen,
         .boardZoomIn, .boardZoomOut, .boardZoomReset, .boardZoomFit, .boardScrollStart, .boardScrollEnd, .pointerZoom,
         .boardMap, .boardDeselect, .pointerPanel, .boardChangedOnly, .boardRelatedOnly, .boardFreeLook,
@@ -877,7 +942,7 @@ struct KeyMap {
         .sessionAssign5, .sessionAssign6, .sessionAssign7, .sessionAssign8, .sessionAssign9, .sessionAssign10,
         .sessionPrevious, .sessionNextWaiting, .chatSendFromPage, .chatSendLeave,
         // I6: the session list while held, as the numbers (it acts on the current project and the chat, not the tab)
-        .sessionBoard,
+        .sessionBoard, .sessionList,
         .feedToggle,            // I10: the feed only; nothing of the tab is read
         // and the tabs (03 15.3): the tab to the right or left (onto another project's tab too), and a closed tab opened
         // again (its own project's page; the page left goes on its own project's back). file.next and file.prev are
@@ -890,32 +955,52 @@ struct KeyMap {
         if a == .itemOpen { if case .page(.code, _) = ctx { return false } else { return true } }
         return onOtherProjectTab.contains(a)
     }
+    /// each action's row in the table
+    static let row: [KeyAction: Int] = Dictionary(table.enumerated().map { ($1.action, $0) }, uniquingKeysWith: { a, _ in a })
     static let def: [KeyAction: KeyDef] = Dictionary(table.map { ($0.action, $0) }, uniquingKeysWith: { a, _ in a })
     /// the default keys of a layout that cannot be read (03 3.5.2: none; T18's KEYCHECK and K-table catch one)
     static func badDefaults(_ p: KeyPreset) -> [(KeyAction, String)] {
-        table.flatMap { d in d.keys(p).filter { Chord.parse($0) == nil }.map { (d.action, $0) } }
+        table.flatMap { d in d.keys(p).filter { Chord.parse($0) == nil && !(KeySeq.takes(d) && KeySeq.parse($0) != nil) }.map { (d.action, $0) } }
     }
     private static func made(_ p: KeyPreset) -> KeyMap {
         for (a, s) in badDefaults(p) { log("KEYMAP bad-default \(p.rawValue) \(a.rawValue) \(s)") }
-        return KeyMap(Dictionary(table.map { d in (d.action, d.keys(p).compactMap { Chord.parse($0) }) }, uniquingKeysWith: { a, _ in a }), p)
+        func all<T>(_ read: (KeyDef) -> [T]) -> [KeyAction: [T]] { Dictionary(table.map { ($0.action, read($0)) }, uniquingKeysWith: { a, _ in a }) }
+        return KeyMap(all { $0.keys(p).compactMap { Chord.parse($0) } }, p,
+                      seqs: all { d in KeySeq.takes(d) ? d.keys(p).compactMap { KeySeq.parse($0) } : [] },
+                      order: all { $0.keys(p).compactMap { KeyBind.parse($0)?.text } })
     }
-    private static let classicDefaults = made(.classic), fpsDefaults = made(.fps)
+    private static let classicDefaults = made(.classic), fpsDefaults = made(.fps), vimDefaults = made(.vim)
     /// a layout's default keys, with nothing of keys.json
-    static func defaults(_ p: KeyPreset) -> KeyMap { p == .fps ? fpsDefaults : classicDefaults }
+    static func defaults(_ p: KeyPreset) -> KeyMap {
+        switch p { case .classic: return classicDefaults; case .fps: return fpsDefaults; case .vim: return vimDefaults }
+    }
     /// whether a key held down repeats the action (03 3.6 of I)
     static func repeats(_ a: KeyAction) -> Bool { def[a]?.repeats ?? false }
     /// whether the action acts while held (I 3.6)
     static func holds(_ a: KeyAction) -> Bool { def[a]?.hold ?? false }
 
-    init(_ chords: [KeyAction: [Chord]], _ preset: KeyPreset, live: Set<KeyAction> = []) {
+    init(_ chords: [KeyAction: [Chord]], _ preset: KeyPreset, live: Set<KeyAction> = [], seqs: [KeyAction: [KeySeq]] = [:],
+         order: [KeyAction: [String]] = [:]) {
         self.chords = chords
+        self.seqs = seqs
+        self.order = order
         self.preset = preset
         self.live = live
         for d in KeyMap.table where !d.isReserved || live.contains(d.action) {
             let cs = chords[d.action] ?? []
             if d.hold { holdLists[d.scope, default: []] += cs.map { (d.action, $0) } } else { lists[d.scope, default: []] += cs.map { (d.action, $0) } }
+            let qs = seqs[d.action] ?? []
+            seqLists[d.scope, default: []] += qs.map { (d.action, $0) }
+            var binds = cs.map { KeyBind.chord($0) }
+            if !qs.isEmpty {                        // the list's own order; a fixed key put back (apply's 4) at the end
+                let at = Dictionary((order[d.action] ?? []).enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
+                binds = (binds + qs.map { KeyBind.seq($0) }).enumerated().sorted { a, b in
+                    let (x, y) = (at[a.element.text] ?? Int.max, at[b.element.text] ?? Int.max)
+                    return x != y ? x < y : a.offset < b.offset
+                }.map(\.element)
+            }
             var l: [KeyKind: String] = [:]
-            for k in KeyKind.allCases { if let c = cs.first(where: { $0.isKind(k) }) { l[k] = c.label(preset) } }
+            for k in KeyKind.allCases { if let b = binds.first(where: { $0.isKind(k) }) { l[k] = b.label(preset) } }
             labels[d.action] = l
         }
     }
@@ -999,6 +1084,17 @@ struct KeyMap {
     private static func pageScopes(_ f: Focus, _ p: KeyPage) -> [KeyScope] {
         (f == .code && p == .review ? [.review] : []) + (f == .code && p == .board ? [.board] : []) + [.global]
     }
+    /// 03 15.11: whether a key is looked up the same in both: the same place, or the page's with the same scopes (a file and
+    /// a diff; with the focus in a list every page)
+    fileprivate static func sameKeys(_ a: KeyContext, _ b: KeyContext) -> Bool {
+        if case .page(let f, let p) = a, case .page(let g, let q) = b { return pageScopes(f, p) == pageScopes(g, q) }
+        return a == b
+    }
+    /// whether the page in front has keys of its own there (the review's and the board's, the focus in them)
+    static func ownKeys(_ c: KeyContext) -> Bool {
+        if case .page(let f, let p) = c { return pageScopes(f, p).count > 1 }
+        return false
+    }
 
     func resolve(_ e: NSEvent, _ ctx: KeyContext) -> KeyAction? { hit(KeyEv(e), ctx)?.0 }
     /// I7 (03 15.10): whether a press is one of chat.talk's (the window takes its button while a text is composed)
@@ -1056,6 +1152,25 @@ struct KeyMap {
         default: return (t?.0, h?.0)
         }
     }
+    /// the sequences a press begins (03 15.11): on the page only, those of every scope looked up there (in its order),
+    /// whose first key the press matches; nil when none does, or when a single key with more modifiers is meant (Space's
+    /// sequences and ⇧Space's action). A single key and a sequence that begins with it never meet here (apply, checks)
+    fileprivate func begins(_ ev: KeyEv, _ ctx: KeyContext) -> [(KeyAction, KeySeq)]? {
+        guard case .page(let f, let p) = ctx else { return nil }
+        let scopes = KeyMap.pageScopes(f, p)
+        let found = KeyMap.going(on: scopes.flatMap { seqLists[$0] ?? [] }, at: 0, ev)
+        guard let n = found.first?.1.chords[0].mods.count else { return nil }
+        let single = scopes.lazy.compactMap { s in KeyMap.lead(ev, (self.lists[s] ?? []) + (self.holdLists[s] ?? [])) }.first
+        if let s = single, s.1.mods.count > n { return nil }
+        return found
+    }
+    /// of the sequences, those whose key at i the press matches, by the lead's match; with more than one key matching,
+    /// the one with the most modifiers
+    fileprivate static func going(on list: [(KeyAction, KeySeq)], at i: Int, _ ev: KeyEv) -> [(KeyAction, KeySeq)] {
+        let hit = list.filter { $0.1.chords.count > i && lead(ev, [($0.0, $0.1.chords[i])]) != nil }
+        let n = hit.map { $0.1.chords[i].mods.count }.max() ?? 0
+        return hit.filter { $0.1.chords[i].mods.count == n }
+    }
     /// the action held while one modifier alone is held (I 3.6): its key is that modifier alone; on the page only
     fileprivate func modifiersHold(_ m: KeyMods, _ ctx: KeyContext) -> KeyAction? {
         guard case .page(let f, let p) = ctx else { return nil }
@@ -1079,9 +1194,10 @@ struct KeyMap {
             }
             var l = "KEYTABLE \(d.action.rawValue) scope=\(d.scope.rawValue) keys='\((chords[d.action] ?? []).map { $0.text }.joined(separator: " "))'" + hold
             if !d.fixed.isEmpty { l += " fixed='\(KeyMap.fixedChords(d.action).map { $0.text }.joined(separator: " "))'" }
+            if let q = seqs[d.action], !q.isEmpty { l += " seqs='\(q.map { $0.text }.joined(separator: ", "))'" }
             out.append(l)
         }
-        for d in KeyMap.table where !(chords[d.action] ?? []).isEmpty {
+        for d in KeyMap.table where !(chords[d.action] ?? []).isEmpty || !(seqs[d.action] ?? []).isEmpty {
             out.append("KEYLABEL \(d.action.rawValue) " + KeyKind.allCases.compactMap { k in labelOf(d.action, k).map { "\(k.rawValue)='\($0)'" } }.joined(separator: " "))
         }
         return out + KeyMap.checks(preset)
@@ -1171,6 +1287,32 @@ struct KeyMap {
             } }
         }
         out += pairs.isEmpty ? ["KEYCHECK pairs none"] : pairs
+        return out + seqChecks(p)
+    }
+    /// 03 15.11, for a layout with sequences: none is another's beginning nor begins with a key that acts alone on the
+    /// page, and every action of one has its words for the status bar
+    static func seqChecks(_ p: KeyPreset) -> [String] {
+        let m = defaults(p)
+        if m.seqs.values.allSatisfy({ $0.isEmpty }) { return [] }
+        let hits = seqConflicts(m.chords, m.seqs).map { "KEYCHECK sequences \($0.text) \($0.a.rawValue) \($0.b.rawValue)" }
+        let words = table.filter { !(m.seqs[$0.action] ?? []).isEmpty && KeyHints.actionWords[$0.action] == nil && $0.action.sessionSlotNumber == nil }
+            .map { "KEYCHECK sequence-words \($0.action.rawValue)" }
+        return (hits.isEmpty ? ["KEYCHECK sequences ok"] : hits) + (words.isEmpty ? ["KEYCHECK sequence-words ok"] : words)
+    }
+    /// whether two scopes are looked up on one page (review and board are never together)
+    private static func meet(_ a: KeyScope, _ b: KeyScope) -> Bool { a == b || a == .global || b == .global }
+    /// the sequences that cannot be typed beside another key of the page (03 15.11), in the table's order: a (the
+    /// sequence q) and b, with b's key or sequence (text) being q's beginning, or q itself. Looked up by the written
+    /// forms, so that a long file is not compared key by key
+    static func seqConflicts(_ chords: [KeyAction: [Chord]], _ seqs: [KeyAction: [KeySeq]]) -> [(a: KeyAction, q: KeySeq, b: KeyAction, text: String)] {
+        var at: [String: [KeyDef]] = [:]
+        for d in table where KeySeq.scopes.contains(d.scope) {
+            for t in (chords[d.action] ?? []).map(\.text) + (seqs[d.action] ?? []).map(\.text) { at[t, default: []].append(d) }
+        }
+        var out: [(a: KeyAction, q: KeySeq, b: KeyAction, text: String)] = []
+        for d in table { for q in seqs[d.action] ?? [] { for t in q.heads {
+            for o in at[t] ?? [] where meet(d.scope, o.scope) && (o.action != d.action || t != q.text) { out.append((d.action, q, o.action, t)) }
+        } } }
         return out
     }
     /// a form an action does not take (I 3.5, 3.6): a modifier alone on an action not held ("mods"), a mouse's button
@@ -1287,7 +1429,7 @@ extension KeyMap {
     /// action's own fixed keys back at the end. The problems: 1, 2 and 4 by the table's order (the unknown names last,
     /// by name), then 3. live: reserved actions taken as real ones (a scenario's map only)
     static func apply(_ bindings: [String: Any], _ preset: KeyPreset, live: Set<KeyAction> = []) -> KeyMap {
-        var chords = KeyMap.defaults(preset).chords
+        var chords = KeyMap.defaults(preset).chords, seqs = KeyMap.defaults(preset).seqs, order = KeyMap.defaults(preset).order
         var fromFile: Set<KeyAction> = []
         var per: [KeyAction: [KeyProblem]] = [:], conflicts: [KeyProblem] = []
         let reserved = { (d: KeyDef) in d.isReserved && !live.contains(d.action) }
@@ -1298,8 +1440,14 @@ extension KeyMap {
                 per[d.action, default: []].append(KeyProblem(code: code, id: id, chord: chord, text: text))
             }
             if reserved(d) { problem("reserved", "-", "\(id) はまだ使えない操作です。この指定は使っていません。"); continue }
-            guard let list = v as? [String] else {
+            guard let written = v as? [String] else {
                 problem("not-a-list", "-", "\(id) の指定がキーの一覧（[ ] で囲んだ形）になっていません。既定のキーのままにしています。"); continue
+            }
+            // 03 15.11: the keys pressed one after another ("g g") apart from the single keys; the page's actions done on
+            // a press only, and none with ⌘Q in it or ? at its beginning (fixed keys)
+            let runs = written.compactMap { w in KeySeq.parse(w).map { (w, $0) } }, list = written.filter { KeySeq.parse($0) == nil }
+            if let (w, _) = runs.first, !KeySeq.takes(d) {
+                problem("bad-chord", shown(w), "\(id) には続けて押すキー（「\(w)」）は書けません。書けるのは、ページで押した時に効く操作（docs/keys.md の効く所が global・review・board で、「押している間」でないもの）だけです。\(id) は既定のままにしています。"); continue
             }
             // a key that does not read, a mouse form for a key's action, or for a mouse action anything but its own
             // form (pointer.jump clicks, pointer.zoom turns the wheel, pointer.panel right-clicks; 3.5.7): bad-chord
@@ -1363,7 +1511,17 @@ extension KeyMap {
                 }
                 keep.append(c)
             }
+            var keepSeqs: [KeySeq] = []
+            for (w, q) in runs where seen.insert(q.text).inserted {
+                let all = KeyMap.fixedChords(.appQuit).map(\.text), first = KeyMap.fixedChords(.appHelp).map(\.text)
+                if let c = q.chords.first(where: { all.contains($0.text) }) ?? (first.contains(q.chords[0].text) ? q.chords[0] : nil) {
+                    problem("fixed", shown(w), "\(c.label(preset)) は\(fixedWhy(all.contains(c.text) ? .appQuit : .appHelp))なので、続けて押すキー「\(q.label(preset))」には使えません（\(id)）。"); continue
+                }
+                keepSeqs.append(q)
+            }
             chords[d.action] = keep
+            seqs[d.action] = keepSeqs
+            order[d.action] = written.compactMap { KeyBind.parse($0)?.text }
             fromFile.insert(d.action)
         }
         let unknown = bindings.keys.filter { KeyAction(rawValue: $0) == nil }.sorted().map {
@@ -1393,6 +1551,47 @@ extension KeyMap {
                 }
             }
         }
+        // 03 15.11: a sequence and what is its beginning (a single key, an action held's too, or a shorter sequence), or the
+        // same sequence, on one page: one of the two goes, as above the one keys.json did not write, else the later in the
+        // table (of one action's own two, the sequence). The layout's sequences one key of keys.json takes the beginning of
+        // are one problem (Space in vim: some twenty)
+        // Those between two of keys.json's are settled first: the one that goes takes no key of the layout with it
+        var lost: [(at: Int, labels: [String], ids: [String])] = [], lostAt: [String: Int] = [:]
+        let found = seqConflicts(chords, seqs), ours = { (a: KeyAction, b: KeyAction) in fromFile.contains(a) && fromFile.contains(b) }
+        for (a, q, b, t) in found.filter({ ours($0.a, $0.b) }) + found.filter({ !ours($0.a, $0.b) }) {
+            func has(_ x: KeyAction, _ text: String) -> Bool {
+                (chords[x] ?? []).contains { $0.text == text } || (seqs[x] ?? []).contains { $0.text == text }
+            }
+            guard has(a, q.text), has(b, t) else { continue }             // taken off by one before
+            let fa = fromFile.contains(a), fb = fromFile.contains(b)
+            let seqWins = a != b && (fa != fb ? fa : (row[a] ?? 0) < (row[b] ?? 0))
+            let (win, lose) = seqWins ? (a, b) : (b, a), gone = seqWins ? t : q.text
+            chords[lose]?.removeAll { $0.text == gone }
+            seqs[lose]?.removeAll { $0.text == gone }
+            let w = win.rawValue, lo = lose.rawValue, ql = q.label(preset)
+            let tl = KeySeq.label(Array(q.chords.prefix(t.split(separator: " ").count)), preset)
+            let both = fa && fb
+            let text: String
+            if t == q.text { text = both ? "\(ql) が \(w) と \(lo) の両方に指定されています。\(w) に使います。" : "\(ql) を \(w) に使うため、\(lo) から外しました。" }
+            else if seqWins { text = "\(tl) は「\(ql)」（\(w)）の始まりなので、\(lo) には使えません。\(lo) から外しました。" }
+            else if both { text = "\(tl) を \(w) に使うため、\(tl) で始まる「\(ql)」は使えません。\(lo) から外しました。" }
+            else {
+                let key = w + " " + t, i = lostAt[key] ?? lost.count
+                if i == lost.count {
+                    lost.append((conflicts.count, [], []))
+                    lostAt[key] = i
+                    conflicts.append(KeyProblem(code: "conflict-default", id: w, chord: shown(gone), text: ""))
+                }
+                lost[i].labels.append("「\(ql)」")
+                if !lost[i].ids.contains(lo) { lost[i].ids.append(lo) }
+                let some = { (xs: [String], sep: String) in xs.prefix(4).joined(separator: sep) + (xs.count > 4 ? " ほか \(xs.count - 4) 件" : "") }
+                let (l, ids) = (some(lost[i].labels, ""), some(lost[i].ids, "、"))
+                conflicts[lost[i].at] = KeyProblem(code: "conflict-default", id: w, chord: shown(t),
+                                                   text: "\(tl) を \(w) に使うため、\(tl) で始まる\(l)は使えません。\(ids)\(lost[i].ids.count > 4 ? "" : " ")から外しました。")
+                continue
+            }
+            conflicts.append(KeyProblem(code: both ? "conflict-file" : "conflict-default", id: w, chord: shown(gone), text: text))
+        }
         for d in table where fromFile.contains(d.action) {
             for f in fixedChords(d.action) where !(chords[d.action] ?? []).contains(where: { $0.text == f.text }) {
                 chords[d.action, default: []].append(f)
@@ -1400,7 +1599,7 @@ extension KeyMap {
                                                              text: "\(f.label(preset)) は外せないので、残しています（\(d.action.rawValue)）。"))
             }
         }
-        var m = KeyMap(chords, preset, live: live)
+        var m = KeyMap(chords, preset, live: live, seqs: seqs, order: order)
         m.fromFile = fromFile
         m.problems = table.flatMap { per[$0.action] ?? [] } + unknown + conflicts
         return m
@@ -1411,7 +1610,7 @@ extension KeyMap {
 
 /// fps's repeat of a move held down, made by CodeView itself: the first one delay seconds after the press, then rate a
 /// second, and fastRate a second from fastAfter seconds after the press. keys.json's "repeat" changes each; classic
-/// keeps the OS's repeat
+/// and vim keep the OS's repeat
 struct KeyTiming: Equatable {
     var delay = 0.2, rate = 20.0, fastRate = 40.0, fastAfter = 1.0
     /// the items keys.json's "repeat" may write, in this order, with the numbers each takes and their unit
@@ -1435,12 +1634,12 @@ struct KeyTiming: Equatable {
     var line: String { KeyTiming.items.map { "\($0.name)=\(KeyTiming.num(self[$0.name]))" }.joined(separator: " ") }
     /// keys.json's "repeat" (I 3.6): in fps each item that is a number in its range; the others keep the default with
     /// a bad-repeat problem each (one for a "repeat" that is not an object; the names not known after the four, by
-    /// name). In classic nothing is taken: one repeat-classic problem
+    /// name). In classic and vim nothing is taken: one repeat-classic problem
     static func read(_ v: Any, _ preset: KeyPreset) -> (timing: KeyTiming, problems: [KeyProblem]) {
         var t = KeyTiming(), out: [KeyProblem] = []
-        if preset == .classic {
+        if preset != .fps {
             return (t, [KeyProblem(code: "repeat-classic", id: "repeat", chord: "-",
-                                   text: "keys.json の repeat は fps の配置だけで効きます。classic では OS の繰り返しを使っています。")])
+                                   text: "keys.json の repeat は fps の配置だけで効きます。\(preset.rawValue) では OS の繰り返しを使っています。")])
         }
         guard let o = v as? [String: Any] else {
             return (t, [KeyProblem(code: "bad-repeat", id: "repeat", chord: "-",
@@ -1481,6 +1680,9 @@ enum KeyOut: Equatable {
     case long(KeyAction, KeyInput.Source)       // a pair's key held 0.25 s: its action held begins (it ends with holdUp)
     case tick(KeyAction, Int, TimeInterval)     // fps's own repeat: the n-th, at seconds after the press
     case busy                                   // a send or a merge is being prepared: a press waits (a beep)
+    // 03 15.11: a sequence waits for its next key (the keys so far); it is given up (esc, or what came between); the key
+    // pressed goes on with none (a beep). Done, it is a tap
+    case seqWait(String), seqCancel(String), seqUnknown(String)
     var line: String {
         switch self {
         case .tap(let a): return "TAP \(a.rawValue)"
@@ -1490,6 +1692,9 @@ enum KeyOut: Equatable {
         case .long(let a, _): return "LONG \(a.rawValue)"
         case .tick(let a, let n, let at): return "REPEAT \(a.rawValue) n=\(n) at=" + String(format: "%.3f", at)
         case .busy: return "BUSY"
+        case .seqWait(let t): return "SEQ wait \(t)"
+        case .seqCancel(let r): return "SEQ cancel reason=\(r)"
+        case .seqUnknown(let t): return "SEQ unknown \(t)"
         }
     }
 }
@@ -1510,6 +1715,9 @@ struct KeyStep {
     /// event's locationInWindow, the window's points), also for a pair's short press at its release. A tap a wait's
     /// end or the timer gives has none (the keys' way)
     var points: [Int: NSPoint] = [:]
+    /// 03 15.11: the press was a sequence's key: the keys so far as the help's last line shows them ("gg"; "g …" while
+    /// it waits)
+    var seq: String? = nil
     /// a tap among outs: what waits ended as a pair's short press (endWaits gives no other tap)
     var endedPair: Bool { outs.contains { if case .tap = $0 { return true }; return false } }
 }
@@ -1546,6 +1754,12 @@ struct KeyInput {
     /// I7 (03 15.10): whether a mouse's button N is still down, read only (no event is sent); a scenario puts KeyFake's in
     nonisolated(unsafe) fileprivate static var buttonState: (Int) -> Bool = { NSEvent.pressedMouseButtons & (1 << ($0 - 1)) != 0 }
     private var mods: KeyMods = []
+    /// 03 15.11: the keys of a sequence pressed so far, the sequences that go on with them, and where they were pressed.
+    /// It waits with no time limit, as vim's own two-key commands: after one, a second key pressed late would act alone
+    /// (z, then a a moment later: the review approved). The next key, a mouse's press, the input focused, a window up and
+    /// going away end it; what ends it does not go on to be another action's key, but a mouse's press
+    struct Waiting { let keys: [Chord]; let left: [(KeyAction, KeySeq)]; let ctx: KeyContext; var moved = false }
+    private(set) var waiting: Waiting?
     static let pairTime: TimeInterval = 0.25, modifiersTime: TimeInterval = 0.2
     /// times compared with this much room (the sums of a repeat's steps)
     private static let eps = 1e-6
@@ -1573,8 +1787,11 @@ struct KeyInput {
     private mutating func down(_ src: Source, _ ev: KeyEv, repeated: Bool, _ ctx: KeyContext, _ busy: Bool, _ t: TimeInterval,
                                at: NSPoint? = nil) -> KeyStep {
         var s = KeyStep()
+        // 03 15.11: while a sequence waits, the OS's repeat of any key does nothing (gg is g pressed twice)
+        if repeated, waiting != nil { s.taken = true; return s }
         // busy: the press waits (BUSY); a fresh one first ends what waits and stops the repeat, as below (I2b)
         if busy {
+            s.outs += endSequence("busy")
             if !repeated { endWaits(&s); if s.endedPair { s.again = true; return s }; rep = nil }
             // a button's press taken is kept until its release (I11e: holdsButton); a key's is not (its OS repeats go on)
             if case .button = src { dropped.insert(src) }
@@ -1604,6 +1821,8 @@ struct KeyInput {
         rep = nil
         taps[src] = nil
         dropped.remove(src)
+        // 03 15.11: a mouse's button gives a waiting sequence up and acts (it is no key typed); a key is the sequence's
+        if case .button = src { s.outs += endSequence("mouse") } else if next(src, ev, ctx, &s) { return s }
         // nothing on a button while a window is up (I 3.5); its press is kept until its release (I11e: holdsButton)
         if case .button = src {
             switch ctx { case .dialog, .overlay: dropped.insert(src); s.taken = true; return s; default: break }
@@ -1626,12 +1845,55 @@ struct KeyInput {
         return s
     }
 
+    /// 03 15.11: a key's fresh press as a sequence's: the next key of the one waiting, else the first of one. True: the
+    /// press was a sequence's and is taken (done, waiting on, or given up: nothing else is done on it). It is kept in
+    /// dropped until its release, so that the OS's repeats of it do nothing
+    private mutating func next(_ src: Source, _ ev: KeyEv, _ ctx: KeyContext, _ s: inout KeyStep) -> Bool {
+        let was = waiting
+        waiting = nil
+        guard was != nil || map.begins(ev, ctx) != nil else { return false }
+        dropped.insert(src)
+        s.taken = true
+        if let w = was {
+            if ev.key == .named(.escape) { s.outs.append(.seqCancel("esc")); return true }
+            // a page with other keys came in front meanwhile (the review, the board; a page that finished loading, a
+            // project's), or another review: the key was meant for the one before, and given up before the press it would
+            // act alone
+            if w.moved || !KeyMap.sameKeys(w.ctx, ctx) { s.outs.append(.seqCancel("moved")); return true }
+        }
+        let n = was?.keys.count ?? 0
+        let left = was.map { KeyMap.going(on: $0.left, at: n, ev) } ?? map.begins(ev, ctx) ?? []
+        guard let key = left.first?.1.chords[n] else {
+            var typed = Chord(key: ev.key, mods: ev.shown)
+            if case .char(let c) = ev.key, !KeyInput.readable(c) { typed = Chord(key: .char("?"), mods: []) }     // F1
+            let text = KeySeq.label((was?.keys ?? []) + [typed], map.preset)
+            s.outs.append(.seqUnknown(text)); s.seq = text
+            return true
+        }
+        let keys = (was?.keys ?? []) + [key], text = KeySeq.label(keys, map.preset)
+        if let done = left.first(where: { $0.1.chords.count == n + 1 }) {
+            s.outs.append(.tap(done.0)); s.own = done.0; s.seq = text
+        } else {
+            waiting = Waiting(keys: keys, left: left, ctx: ctx)
+            s.outs.append(.seqWait(text)); s.seq = text + " …"
+        }
+        return true
+    }
+    /// 03 15.11: the page the sequence was begun on is gone, and the one in front has keys of its own: the next key is taken
+    mutating func pageChanged() { waiting?.moved = true }
+    /// 03 15.11: the sequence waiting given up, by something that is no key (the mouse, the focus, a window, going away)
+    mutating func endSequence(_ reason: String) -> [KeyOut] {
+        guard waiting != nil else { return [] }
+        waiting = nil
+        return [.seqCancel(reason)]
+    }
+
     /// whether a press's repeat is the OS's (its isARepeat, once each for the actions that repeat), not fps's own: in
-    /// classic; with ⌘ (its release does not come while ⌘ is held; I2b); in the chat panel's input, as a text field's
+    /// classic and vim; with ⌘ (its release does not come while ⌘ is held; I2b); in the chat panel's input, as a text field's
     /// (its newline, undo and redo at the speed of any field; G's 6k, I2e)
     fileprivate static func osRepeats(_ p: KeyPreset, _ ev: KeyEv, _ ctx: KeyContext) -> Bool {
         if case .chat = ctx { return true }
-        return p == .classic || ev.mods.contains(.cmd)
+        return p != .fps || ev.mods.contains(.cmd)
     }
 
     /// what waits ends, on another press: a pair as its short press (I9b: with no point, a button's too: the press that
@@ -1692,7 +1954,8 @@ struct KeyInput {
             }
             return outs
         }
-        if !busy, !was.isSuperset(of: m), let a = map.modifiersHold(m, ctx) {
+        // nor while a sequence waits (15.11): the modifier is its next key's
+        if !busy, waiting == nil, !was.isSuperset(of: m), let a = map.modifiersHold(m, ctx) {
             held.append(Held(source: .modifiers(m), action: a, tap: nil, since: t, started: false))
         }
         return outs
@@ -1702,7 +1965,7 @@ struct KeyInput {
     /// go, but the two that send are cancelled; a modifier alone still waiting is cancelled, a pair still waiting does
     /// nothing; the repeat stops
     mutating func away(_ reason: String) -> [KeyOut] {
-        var outs: [KeyOut] = []
+        var outs = endSequence(reason)
         for h in held {
             if h.started { outs.append(KeyInput.sends.contains(h.action) ? .holdCancel(h.action, reason, h.source) : .holdUp(h.action, h.source)) }
             else if h.tap == nil { outs.append(.holdCancel(h.action, reason, h.source)) }
@@ -1857,7 +2120,9 @@ extension KeyInput {
         var mods = ev.mods
         if case .char = ev.key, name == nil, mods.isDisjoint(with: [.cmd, .ctrl, .opt]) { mods.remove(.shift) }
         let p = map.press(ev, ctx)
-        return (name.map { Chord.prefix(mods) + $0 } ?? Chord(key: ev.key, mods: mods).label(map.preset), p.tap ?? p.hold)
+        let label = name.map { Chord.prefix(mods) + $0 } ?? Chord(key: ev.key, mods: mods).label(map.preset)
+        if e.type == .keyDown, map.begins(ev, ctx) != nil { return (label + " …", nil) }      // 15.11: it waits for the next
+        return (label, p.tap ?? p.hold)
     }
     /// the keys with no character to show, by their place (I2c): F1 to F12, ⌦, 英数, かな; another key whose character
     /// cannot be shown is "キー番号 <n>"
@@ -2003,13 +2268,14 @@ enum KeyText {
         return "⌃" + Chord(key: .click, mods: c.mods).label(keymap.preset)
     }
     /// I5: session.slot1 … 10 or session.assign1 … 10 (make): when all ten are one prefix and their digit, "1〜9・0"
-    /// (short: "⌥1〜⌥0", as the handoff's line writes the assignments), else the keys there by spaces; nil when none
+    /// (short: "⌥1〜⌥0", as the handoff's line writes the assignments; sequences: "Space 1〜9・0"), else the keys there by spaces; nil when none
     static func sessionKeys(_ make: (Int) -> KeyAction?, short: Bool = false) -> String? {
         let ls = (1...10).map { keymap.labelOf(make($0)!, .first) }
         let have = ls.compactMap { $0 }
         if have.isEmpty { return nil }
         if have.count == 10, let first = ls[0], let p = Optional(String(first.dropLast())),
            (1...10).allSatisfy({ ls[$0 - 1] == p + ($0 == 10 ? "0" : "\($0)") }) {
+            if p.contains(" ") { return (probe ? mark(make(1)!, .first) : first) + "〜9・0" }
             if probe { func m(_ n: Int) -> String { mark(make(n)!, .first) }; return short ? m(1) + "〜" + m(10) : m(1) + "〜" + m(9) + "・" + m(10) }
             return short ? first + "〜" + ls[9]! : first + "〜" + ls[8]! + "・" + ls[9]!
         }
@@ -2039,9 +2305,10 @@ enum KeyHints {
         return p.isEmpty ? firstPair(.overlayUp, .overlayDown) : p.joined(separator: " / ")
     }
     /// two ways' letter keys, the second way first ("j k" for up and down), in fps the first way first ("w s"; 15.1;
-    /// the help's 01 has left and right this way, "a d", 15.2); nil when one has none
+    /// the help's 01 has left and right this way, "a d", 15.2), and in vim left and right too ("h l", 15.11); nil when
+    /// one has none
     private static func letterPair(_ first: KeyAction, _ second: KeyAction) -> String? {
-        let (a, b) = keymap.preset == .fps ? (first, second) : (second, first)
+        let (a, b) = keymap.preset == .fps || keymap.preset == .vim && first == .cursorLeft ? (first, second) : (second, first)
         return T.fill("«\(a.rawValue):char» «\(b.rawValue):char»")
     }
     /// up's and down's first keys in the same order as letterPair (field: as KeyText.fieldKind gives them)
@@ -2091,9 +2358,54 @@ enum KeyHints {
     /// session.board is held). Empty when session.board has no key (classic's defaults): the list does not open
     static var sessionBoard: String {
         guard T.k(.sessionBoard) != nil else { return "" }
-        return T.list([(updown, "で選ぶ"), (T.sessionKeys(KeyAction.overlaySlot), "で跳ぶ"),
-                (T.sessionKeys(KeyAction.overlayAssign, short: true), "で番号を付ける"), (T.k(.overlayPick), "で選ぶ"), ("離すと閉じる", "")])
+        return sessionBoardKeys([("離すと閉じる", "")])
     }
+    /// 15.11: the list session.list opened, up until it is closed
+    static var sessionList: String { sessionBoardKeys([(T.k(.overlayClose), "閉じる")]) }
+    private static func sessionBoardKeys(_ end: [(String?, String)]) -> String {
+        T.list([(updown, "で選ぶ"), (T.sessionKeys(KeyAction.overlaySlot), "で跳ぶ"),
+                (T.sessionKeys(KeyAction.overlayAssign, short: true), "で番号を付ける"), (T.k(.overlayPick), "で選ぶ")] + end)
+    }
+
+    /// 03 15.11: the status bar while a sequence waits: the keys so far, then each key that goes on with its action, in
+    /// the table's order (the sessions' ten numbers as one). A key that does not end a sequence has "…" after it
+    static func waiting(_ w: KeyInput.Waiting) -> (keys: String, next: [(key: String, word: String)]) {
+        let n = w.keys.count
+        var next: [(key: String, word: String)] = [], numbers: [String] = [], at: Int?
+        for (a, q) in w.left.sorted(by: { (KeyMap.row[$0.0] ?? 0) < (KeyMap.row[$1.0] ?? 0) }) {
+            let key = q.chords[n].label(keymap.preset) + (q.chords.count > n + 1 ? " …" : "")
+            if a.sessionSlotNumber != nil { numbers.append(key); if at == nil { at = next.count }; continue }
+            let word = actionWords[a] ?? a.rawValue
+            if let last = next.last, last.word == word { next[next.count - 1].key += " " + key } else { next.append((key, word)) }
+        }
+        if let at {
+            let all = numbers == (1...10).map { "\($0 % 10)" }
+            next.insert((all ? "1〜9・0" : numbers.joined(separator: " "), "番号のセッション"), at: at)
+        }
+        return (KeySeq.label(w.keys, keymap.preset) + " …", next)
+    }
+    /// the page's actions in a few words, for the status bar while a sequence waits (an action with none: its name in
+    /// keys.json). Those vim gives a sequence all have one (KEYCHECK sequence-words)
+    static let actionWords: [KeyAction: String] = [
+        .reviewApprove: "承認", .reviewSendBack: "差し戻し・依頼", .reviewHold: "保留", .appHelp: "キー一覧",
+        .projectSwitcher: "プロジェクト", .projectNext: "次のプロジェクト", .projectPrev: "前のプロジェクト",
+        .appNext: "次のアプリ", .appPrev: "前のアプリ", .modeTree: "ツリー", .modeScreens: "画面", .modeChanges: "変更",
+        .focusNext: "次の欄へ", .focusPrev: "前の欄へ", .cursorUp: "上へ", .cursorDown: "下へ", .cursorLeft: "左へ", .cursorRight: "右へ",
+        .itemOpen: "開く", .itemFold: "開閉", .foldOpen: "開く", .foldClose: "閉じる", .attentionNext: "次に見る所へ",
+        .pageTop: "先頭へ", .pageBottom: "末尾へ", .pageHalfDown: "半画面下へ", .pageHalfUp: "半画面上へ",
+        .lineStart: "行頭へ", .lineEnd: "行末へ", .noiseToggle: "折りたたんだ雑音を見せる", .fileQuickOpen: "ファイルを開く",
+        .jumpBinding: "バインディングへ", .jumpTest: "spec の行・テストへ", .historyBack: "戻る", .historyForward: "進む",
+        .findOpen: "ファイル内検索", .findNext: "次の一致", .findPrev: "前の一致", .findProject: "プロジェクト内検索", .gotoLine: "行へ",
+        .changeNext: "次の変更", .changePrev: "前の変更", .editorOpen: "エディタで開く", .locationCopy: "path:line をコピー",
+        .specToggleView: "表示 ↔ JSON", .diffToggleView: "まとめ ↔ 時系列", .peekOpen: "全文を覗く",
+        .tabClose: "タブを閉じる", .tabCloseOrWindow: "タブを閉じる", .tabNext: "次のタブ", .tabPrev: "前のタブ", .tabReopen: "閉じたタブを開き直す",
+        .columnRail: "右の列", .columnNav: "左の一覧", .columnBoth: "両方の列", .screenNext: "次の画面", .screenPrev: "前の画面",
+        .fileNext: "次のファイル", .filePrev: "前のファイル", .boardToggle: "構成図", .legendOpen: "凡例",
+        .boardChangedOnly: "変更箇所のみ", .boardRelatedOnly: "関連する部品のみ", .tagNext: "次のタグ", .tagPrev: "前のタグ",
+        .boardScrollStart: "横の左端", .boardScrollEnd: "横の右端", .boardMap: "全体図", .boardDeselect: "選択を外す",
+        .chatToggle: "チャットの欄", .chatFocus: "チャットへ", .chatAddPlace: "場所をチャットに足す", .chatSendFromPage: "チャットを送る",
+        .sessionPrevious: "直前", .sessionNextWaiting: "回答待ち", .sessionList: "セッション一覧", .sessionFollow: "追って開く",
+        .feedToggle: "隅の通知"]
 
     // the chat panel (12 1.4, 1.5): a key taken off leaves the words without it (the words of 0.5 when chat.send has none)
     static var chatMark: String { T.fill("チャット «chat.toggle»") ?? ChatText.title }
@@ -2182,8 +2494,14 @@ enum KeyHints {
     static var specInclude: String { T.fill("«jump.binding» で開きます。") ?? "" }
     static var specBindingNote: String { T.fill("バインディングは «jump.binding» で VM へ") ?? "" }
 
-    /// the key list's first line in fps (03 15.1): the layout, and how to go back to classic; none in classic
-    static var presetLine: [String] { keymap.preset == .fps ? ["キーの配置: fps（keys.json の preset で classic に戻せます）"] : [] }
+    /// the key list's first line in fps (03 15.1) and vim (15.11): the layout, and how to take another; none in classic
+    static var presetLine: [String] {
+        switch keymap.preset {
+        case .classic: return []
+        case .fps: return ["キーの配置: fps（keys.json の preset で classic に戻せます）"]
+        case .vim: return ["キーの配置: vim（keys.json の preset で fps・classic に替えられます）"]
+        }
+    }
     /// the lines above the key list's rows: the layout's line, then keys.json's problems (notice)
     static func helpHead() -> [String] { presetLine + notice() }
 
@@ -2205,7 +2523,8 @@ enum KeyHints {
     /// words, and in brackets the other keys there are. In fps (03 15.2) the rows are in the order of I-fps-design 1,
     /// and a group with no key of its kind shows the action's first key (⌥E, ⇧⌘F, ⌘1–⌘9, ⌘Q), left out of the brackets
     static func helpRows() -> [(keys: String, desc: String)] {
-        let fps = keymap.preset == .fps
+        // own: a layout whose keys are not classic's letters and ⌘ keys (fps 15.2, vim 15.11)
+        let fps = keymap.preset == .fps, own = keymap.preset != .classic
         func row(_ groups: [String?], _ desc: String, alt: [String?] = [], tail: String = "", drop: Bool = false) -> (keys: String, desc: String) {
             let a = alt.compactMap { $0 }
             let have = groups.compactMap { $0 }
@@ -2213,16 +2532,16 @@ enum KeyHints {
             return (g.joined(separator: "  "), desc + (a.isEmpty ? "" : "（" + a.joined(separator: " ") + tail + "）"))
         }
         let k = T.k
-        // a's key of kind; in fps, with none of that kind, its first key (15.2)
-        func kk(_ a: KeyAction, _ kind: KeyKind) -> String? { k(a, kind) ?? (fps ? k(a, .first) : nil) }
-        // a's key of kind in the brackets; nil in fps when the column shows that key already (a has no letter key,
+        // a's key of kind; in fps and vim, with none of that kind, its first key (15.2)
+        func kk(_ a: KeyAction, _ kind: KeyKind) -> String? { k(a, kind) ?? (own ? k(a, .first) : nil) }
+        // a's key of kind in the brackets; nil in fps and vim when the column shows that key already (a has no letter key,
         // so the column has a's first key, and it is this one)
         func ka(_ a: KeyAction, _ kind: KeyKind) -> String? {
-            fps && keymap.labelOf(a, .char) == nil && keymap.labelOf(a, .first) == keymap.labelOf(a, kind) ? nil : k(a, kind)
+            own && keymap.labelOf(a, .char) == nil && keymap.labelOf(a, .first) == keymap.labelOf(a, kind) ? nil : k(a, kind)
         }
         // 09, 10: an action's letter key, else its first key when it has no ⌘ key (the brackets show that one); in fps
-        // its first key in any case (ka leaves it out of the brackets)
-        func ck(_ a: KeyAction) -> String? { k(a, .char) ?? (fps || k(a, .cmd) == nil ? k(a, .first) : nil) }
+        // and vim its first key in any case (ka leaves it out of the brackets)
+        func ck(_ a: KeyAction) -> String? { k(a, .char) ?? (own || k(a, .cmd) == nil ? k(a, .first) : nil) }
         let focus = k(.focusNext, .first) == nil && k(.focusPrev, .first) != nil
             ? row([k(.focusPrev, .first)], "右の列 → コード → ナビ")
             : row([T.any(["«focus.next»", "«focus.prev»"])], "ナビ → コード → 右の列", drop: true)
@@ -2230,17 +2549,17 @@ enum KeyHints {
         // " も"; one way only reads "K  前の画面"
         let sNext = k(.screenNext, .char), sPrev = k(.screenPrev, .char)
         let screens = nextPrev(sNext ?? k(.screenNext, .named), sPrev ?? k(.screenPrev, .named), sep: "  ").first { $0.0 != nil }
-        // 04's (in fps 01's) left and right: the named keys right then left (in fps left then right), then the letter
+        // 04's (in fps 01's) left and right: the named keys right then left (in fps and vim left then right), then the letter
         // keys in the same order (letterPair: in fps a d; classic's defaults have none); neither there, the first keys
         // in that order, as cursorUpDown (a letter key that is the first key is not shown twice; 15.2)
-        let (l1, l2) = fps ? ("left", "right") : ("right", "left")
+        let (l1, l2) = own ? ("left", "right") : ("right", "left")
         let sideKeys = [T.any(["«cursor.\(l1):named»", "«cursor.\(l2):named»"]), letterPair(.cursorLeft, .cursorRight)].compactMap { $0 }
         let sides = sideKeys.isEmpty ? [T.any(["«cursor.\(l1)»", "«cursor.\(l2)»"])].compactMap { $0 } : sideKeys
-        // 06: the letter and ⌃ keys; in fps with neither, the first key
-        let quickNone = fps && keymap.labelOf(.fileQuickOpen, .char) == nil && keymap.labelOf(.fileQuickOpen, .ctrl) == nil
-        // 07 (in fps 12): the slots' letter keys; in fps with none, their first keys (⌘1–⌘9), and in the brackets
+        // 06: the letter and ⌃ keys; in fps and vim with neither, the first key
+        let quickNone = own && keymap.labelOf(.fileQuickOpen, .char) == nil && keymap.labelOf(.fileQuickOpen, .ctrl) == nil
+        // 07 (in fps 12): the slots' letter keys; in fps and vim with none, their first keys (⌘1–⌘9), and in the brackets
         // only the ⌘ keys of the slots whose first key is another (all nine: ⌘1–⌘9; with the defaults none; 15.2)
-        let slotsFirst = fps && T.slots(.char, "–") == nil
+        let slotsFirst = own && T.slots(.char, "–") == nil
         let slotsOther = (1...9).filter { keymap.labelOf(KeyAction.slot($0)!, .first) != keymap.labelOf(KeyAction.slot($0)!, .cmd) }
         let slotsAlt = !slotsFirst || slotsOther.count == 9 ? [T.slots(.cmd, "–")] : slotsOther.map { k(KeyAction.slot($0)!, .cmd) }
         let project = row([kk(.projectSwitcher, .char), k(.projectNext, .first), k(.projectPrev, .first)], "プロジェクト一覧 / 次 / 前",
@@ -2252,6 +2571,12 @@ enum KeyHints {
         let modes = row([k(.modeTree, .first), k(.modeScreens, .first), k(.modeChanges, .first)], "ツリー / 画面 / 変更")
         let move = row([cursorUpDown, k(.itemOpen, .first), sides.isEmpty ? nil : sides.joined(separator: " "), k(.itemFold, .first)],
                        "移動・開く・開閉")
+        // 15.11: the page's ends and its halves, the fold opened and closed, only when page.halfDown, page.halfUp, fold.open
+        // or fold.close has a key (vim's defaults; the other layouts have none, so their lists stay as they were)
+        let ends = k(.pageHalfDown, .first) == nil && k(.pageHalfUp, .first) == nil ? nil
+            : row([k(.pageTop, .first), k(.pageBottom, .first), k(.pageHalfDown, .first), k(.pageHalfUp, .first)], "先頭 / 末尾 / 半画面下 / 半画面上")
+        let folds = k(.foldOpen, .first) == nil && k(.foldClose, .first) == nil ? nil
+            : row([k(.foldOpen, .first), k(.foldClose, .first)], "折りたたみを開く / 閉じる")
         // 11 5m: attention.next's row comes after the moving row, only when it has a key (classic's defaults have none,
         // so its list stays as it was)
         let attention = k(.attentionNext, .first).map { row([$0], "次に見る所へ（構成図は赤の部品、変更の一覧は新しい変更）") }
@@ -2301,12 +2626,16 @@ enum KeyHints {
             // the handoff's line: "（…）· ⌥1〜⌥0 …": after a closing bracket no space before the dot
             row([h.0], sessionHave.dropFirst().reduce(h.1) { d, p in d + (d.hasSuffix("）") ? "· " : " · ") + "\(p.0) \(p.1)" })
         }
-        // its note (3.3): the numbers with ⇧ are not read; the left hand's numbers for the sessions talked to most
-        let sessionNote: (keys: String, desc: String)? = T.sessionKeys(KeyAction.sessionSlot) == nil ? nil
+        // its note (3.3): the numbers with ⇧ are not read; the left hand's numbers for the sessions talked to most. None
+        // in vim, which has no ⇧WASD
+        let sessionNote: (keys: String, desc: String)? = keymap.preset == .vim || T.sessionKeys(KeyAction.sessionSlot) == nil ? nil
             : ("", "⇧WASD で走っている途中は、⇧ を離してから数字を押す。よく話すセッションは、左手の届く 1〜4 に割り当てる")
         // I6 (03 15.8): session.board's row after the sessions' numbers and their note, only when it has a key
         // (classic's defaults have none), in chat.wheel's form
         let sessionBoard = k(.sessionBoard, .first).map { row([$0 + " を押し続ける"], "セッションの一覧") }
+        // 15.11: session.list's and chat.focus's rows, only when they have a key (vim's defaults)
+        let sessionList = k(.sessionList, .first).map { row([$0], "セッションの一覧（閉じるまで出したまま）") }
+        let chatFocus = k(.chatFocus, .first).map { row([$0], "チャットの入力欄へ") }
         // 12 12 (I9): chat.addPlace's row after the chat's two, only when it has a key (classic's defaults have none).
         // I9b: its mouse's buttons after its first key, by one space ("⇧Y マウスのボタン 3"); the probe writes them as
         // they are (no kind of key names a button, as ctrlClick)
@@ -2355,12 +2684,12 @@ enum KeyHints {
             // a key (I6), chat.talk's row and its note when it has a key (I7), the chat's two rows, chat.addPlace's row when it has a key (I9), session.follow's when it has one
             // (I13), chat.wheel's row when it has a key (I12), feed.toggle's when it has one (I10), then the chain's slots
             // until the sessions' keys come), the left list and the columns, opening and looking, the board, the review, the app
-            rows = [move, attention, line, screenRow, steps, project, apps, sessions, sessionNote, sessionBoard, talk, talkNote, chatToggle, chatBox, chatPlace, follow, chatWheel, feedRow, slots, modes, focus, columns,
+            rows = [move, ends, folds, attention, line, screenRow, steps, project, apps, sessions, sessionNote, sessionBoard, sessionList, talk, talkNote, chatToggle, chatFocus, chatBox, chatPlace, follow, chatWheel, feedRow, slots, modes, focus, columns,
                     specPeek, editor, noise, diff, quick, binding, history, find, findProject, gotoChange, copy, board, part, boardShow,
                     deselect, panel, freeLook, zoom, review, markRows[0], markRows[1], last]
         } else {
-            rows = [project, apps, modes, focus, move, attention, noise, quick, slots, binding, history, find, findProject, gotoChange, editor, copy,
-                    specPeek, diff, board, part, boardShow, deselect, panel, freeLook, review, sessions, sessionNote, sessionBoard, talk, talkNote, chatToggle, chatBox, chatPlace, follow, chatWheel, feedRow, markRows[0], markRows[1], line,
+            rows = [project, apps, modes, focus, move, ends, folds, attention, noise, quick, slots, binding, history, find, findProject, gotoChange, editor, copy,
+                    specPeek, diff, board, part, boardShow, deselect, panel, freeLook, review, sessions, sessionNote, sessionBoard, sessionList, talk, talkNote, chatToggle, chatFocus, chatBox, chatPlace, follow, chatWheel, feedRow, markRows[0], markRows[1], line,
                     columns, screenRow, steps, zoom, last]
         }
         return rows.compactMap { $0 }

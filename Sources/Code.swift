@@ -2327,6 +2327,41 @@ final class CodePane: NSView {
         goTo(displayLine: toEnd ? doc.lineCount - 1 : 0)
     }
 
+    /// 03 15.11 (page.halfDown, page.halfUp): the text half of what is shown down (1) or up (-1), as vim's Ctrl-D and
+    /// Ctrl-U. The caret goes to the line now at its height in the window (a line wrapped takes several rows, so it is
+    /// not counted in lines); a caret out of sight (the wheel) counts as at the edge it is past. At an end, where the text
+    /// moves less, it goes on by the rest, to the first or last line
+    func halfPage(_ d: Int) {
+        if let s = specOn { s.canvas.halfPage(d); return }
+        guard let doc = current else { return }
+        hideLineLayer()
+        text.tlm.textViewportLayoutController.layoutViewport()       // a scrollRangeToVisible not laid out yet moves first
+        let clip = scroll.contentView, from = clip.bounds.minY
+        let by = CGFloat(max(1, Int(clip.bounds.height / Fonts.lineH / 2)) * d) * Fonts.lineH
+        // the lines in sight; the empty line after the last newline, which is in the fragment of the line above it, too
+        func lines() -> [(Int, CGFloat)] {
+            let l = text.lineFrames(in: clip.bounds), out = l.map { ($0.0, $0.1) }, end = doc.lineCount - 1
+            guard let f = l.last, f.0 == end - 1, doc.lineRange(end).length == 0, f.1 + f.2 - Fonts.lineH <= clip.bounds.maxY else { return out }
+            return out + [(end, f.1 + f.2 - Fonts.lineH)]
+        }
+        // the heights in the window the caret may have: of the first and the last line whose first row is whole in it (the
+        // top, when a line of many rows goes on over it)
+        let caret = text.caretLine, before = lines(), edge = max(0, clip.bounds.height - Fonts.lineH)
+        let rows = before.map { $0.1 - from }.filter { $0 >= 0 && $0 <= edge }, hi = rows.last ?? edge
+        let lo = rows.first.map { $0 > Fonts.lineH ? 0 : $0 } ?? 0
+        let at = before.first { $0.0 == caret }.map { min(hi, max(lo, $0.1 - from)) } ?? (caret < (before.first?.0 ?? 0) ? lo : hi)
+        let to = min(max(0, text.frame.height - clip.bounds.height), max(0, from + by))
+        clip.scroll(to: NSPoint(x: 0, y: to))
+        scroll.reflectScrolledClipView(clip)
+        text.tlm.textViewportLayoutController.layoutViewport()
+        let y = clip.bounds.minY + at + by - (to - from) + 1, after = lines()
+        var l = (after.last { $0.1 <= y } ?? after.first)?.0 ?? caret
+        // a line over the top of which no whole row is left in sight: the one under it
+        if after.count > 1, l == after[0].0, after[0].1 < clip.bounds.minY, after[1].1 - clip.bounds.minY <= Fonts.lineH { l = after[1].0 }
+        if l == caret, to == from { l = max(0, min(doc.lineCount - 1, caret + d)) }      // at an end, in a line of many rows
+        text.setSelectedRange(NSRange(location: Int(doc.lineStarts[l]), length: 0))
+    }
+
     /// step page by page to the end (every page gets laid out and drawn), then back to the top
     func scrollThrough(done: @escaping () -> Void) {
         let clip = scroll.contentView

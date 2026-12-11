@@ -1,0 +1,79 @@
+# 03 15.11 (T18 23), the preset vim: the same through the window: the status bar's words (bar), the page, the half pages, the folds, the session list
+KEYLIVE g bar="g …  Esc でやめる   g 先頭へ   d バインディングへ   t 次のタブ   T 前のタブ"
+KEYLIVE esc bar="-"
+KEYLIVE space bar="Space …  Esc でやめる   p プロジェクト   b 構成図   l 凡例   m 全体図   c チャットへ   1〜9・0 番号のセッション   Tab 直前   w 回答待ち   s セッション一覧   f 追って開く"
+KEYLIVE esc bar="-"
+KEYLIVE z bar="z …  Esc でやめる   a 開閉   o 開く   c 閉じる   i 折りたたんだ雑音を見せる"
+KEYLIVE esc bar="-"
+KEYLIVE ] bar="] …  Esc でやめる   p 次のプロジェクト   a 次のアプリ   d 次に見る所へ   c 次の変更   f 次のファイル"
+KEYLIVE esc bar="-"
+KEYLIVE [ bar="[ …  Esc でやめる   p 前のプロジェクト   a 前のアプリ   c 前の変更   f 前のファイル"
+KEYLIVE esc bar="-"
+KEYLIVE ctrl+w bar="Ctrl-W …  Esc でやめる   w Ctrl-W 次の欄へ   W 前の欄へ"
+KEYLIVE focus bar="Space …  Esc でやめる   p プロジェクト   b 構成図   l 凡例   m 全体図   c チャットへ   1〜9・0 番号のセッション   Tab 直前   w 回答待ち   s セッション一覧   f 追って開く"
+SEQ ended why=window
+KEYLIVE window bar="-"
+KEYLIVE closed register.spec.json line=1 focus=code overlay=-
+SEQ ended why=mouse
+KEYLIVE mouse bar="-"
+KEYLIVE words after esc old=false follow=true slot=true
+KEYLIVE words after gg old=false follow=true slot=true
+KEYLIVE words after j follow=false slot=false
+KEYLIVE another review beeps=1 waiting=false last=最後に受けた入力: a → なし
+KEYLIVE help 最後に受けた入力: gx → なし
+KEYLIVE q closes the help register.spec.json line=1 focus=code overlay=-
+KEYLIVE q alone register.spec.json line=1 focus=code overlay=-
+KEYLIVE gg JsonuiBranchRuntime.swift line=1 focus=code overlay=-
+KEYLIVE half down caret=true scrolled=true
+KEYLIVE half up caret=true top=0
+KEYLIVE half up at the top caret=0
+KEYLIVE G last=true
+KEYLIVE half down at the end last=true
+KEYLIVE half down from line 3 top=true caret=true
+KEYLIVE half down before gg is drawn moved=true caret=true
+KEYLIVE half down after the wheel top=true caret=true
+KEYLIVE half up after the wheel top=true caret in sight=true
+KEYLIVE wrapped down end=true enough=true odd=[] hidden=0
+KEYLIVE wrapped up end=true enough=true odd=[] hidden=0
+KEYLIVE wrapped up from the end end=true enough=true odd=[] hidden=0
+KEYLIVE wrapped end with an empty line carets=[9, 9, 9, 9]
+KEYLIVE wrapped line over the top row=0
+KEYLIVE list row=src open=false
+KEYLIVE zo row=src open=true
+KEYLIVE zo again row=src open=true
+KEYLIVE j inside=true
+KEYLIVE zc row=src open=false
+KEYLIVE zc again row=src open=false
+KEYLIVE za row=src open=true
+KEYLIVE list half down=true
+KEYLIVE list half up=true
+KEYLIVE list half is of the rows shown=true
+KEYLIVE ]f ] opened=false waiting=true
+KEYLIVE ]f ]f steps=true opened=true
+KEYLIVE ]f ] esc opened=true
+KEYLIVE figure half down=true sel=true
+KEYLIVE figure half up=true
+KEYLIVE figure fold open=true beeps=0
+KEYLIVE figure zc open=false beeps=0
+KEYLIVE figure zc again open=false beeps=0
+KEYLIVE figure zo open=true beeps=0
+KEYLIVE figure zo again open=true beeps=0
+KEYLIVE figure za open=false beeps=0
+KEYLIVE space b board=true
+KEYLIVE space on the board bar="Space …  Esc でやめる   p プロジェクト   b 構成図   l 凡例   m 全体図   c チャットへ   1〜9・0 番号のセッション   Tab 直前   w 回答待ち   s セッション一覧   f 追って開く"
+KEYLIVE space b again board=false
+KEYLIVE space s register.spec.json line=1 focus=code overlay=sessions
+KEYLIVE sessions held=false hint="↑↓ / j k で選ぶ · 1〜9・0 で跳ぶ · ⌥1〜⌥0 で番号を付ける · Enter で選ぶ · Esc 閉じる"
+KEYLIVE esc register.spec.json line=1 focus=code overlay=-
+KEYLIVE space p register.spec.json line=1 focus=code overlay=switch
+KEYLIVE space c register.spec.json line=1 focus=chat overlay=-
+SEQ ended why=focus
+KEYLIVE the chat's input bar="-"
+KEYLIVE ]p project=a next=b waiting=false last=最後に受けた入力: ]p → project.next
+KEYLIVE ]p ] 0.3 s project=b next=- waiting=true last=最後に受けた入力: ] … → 続くキーを待つ
+KEYLIVE ]p ]p project=b next=c waiting=false last=最後に受けた入力: ]p → project.next
+KEYLIVE b loaded, its page shown=true project=b next=c waiting=false last=最後に受けた入力: ]p → project.next
+KEYLIVE 0.3 s project=c next=- waiting=false last=最後に受けた入力: ]p → project.next
+KEYLIVE ]p g 0.3 s project=a next=- waiting=true last=最後に受けた入力: g … → 続くキーを待つ
+KEYLIVE gt project=a next=- waiting=false last=最後に受けた入力: gt → tab.next
+KEYLIVE 0.3 s project=a next=- waiting=false last=最後に受けた入力: gt → tab.next

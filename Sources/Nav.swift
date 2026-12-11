@@ -243,6 +243,16 @@ final class NavOutline: NSObject, NSOutlineViewDataSource, NSOutlineViewDelegate
             else if let p = outline.parent(forItem: it) as? NavItem { select(p) }
         }
     }
+    /// 03 15.11: half of the rows shown (page.halfDown, page.halfUp)
+    var halfRows: Int { max(1, outline.rows(in: outline.visibleRect).length / 2) }
+    /// 03 15.11: fold.open opens the row chosen; fold.close closes it, or, when it is not open, the one it is in (chosen
+    /// then), as vim's zc
+    func foldSelected(open: Bool) {
+        guard let it = selected else { return }
+        if open { if it.expandable { outline.expandItem(it) }; return }
+        if outline.isItemExpanded(it) { outline.collapseItem(it) }
+        else if let p = outline.parent(forItem: it) as? NavItem { select(p); outline.collapseItem(p) }
+    }
     /// plain names of the ancestors of the first visible row (for the pinned path row)
     func topAncestors() -> [String] {
         let y = scroll.contentView.bounds.minY

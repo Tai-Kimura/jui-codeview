@@ -17,7 +17,24 @@ extension Scenario {
                 then()
             }
         }
-        if classic { at(1440, 900) { done() } } else { at(1440, 900) { at(1920, 972) { done() } } }
+        // 15.11: in vim, a still of the status bar while Space waits (its longest line: the board's page, at 1440)
+        let waiting = { [self] in
+            guard keymap.preset == .vim else { done(); return }
+            c.window.setContentSize(NSSize(width: 1440, height: 900)); c.layoutRoot()
+            specOpen(cfg.str("VERIFY.spec"), line: nil)
+            key(" ", code: 49); key("b")                // vOpenBoard's g begins a sequence in vim
+            vWait({ self.vLoaded() }) { [self] in
+                key(" ", code: 49)
+                let l = c.status.label
+                // the label draws inside 2 points at each side; the review's page has the most keys after Space
+                var inp = KeyInput(keymap)
+                _ = KeyFake.key(" ", code: 49).map { inp.handle($0, .page(.code, .review), busy: false, at: 0) }
+                let fits = { (a: NSAttributedString) in a.size().width <= l.bounds.width - 4 }
+                say("VHELP waiting fits=\(fits(l.attributedStringValue)) review=\(inp.waiting.map { fits(MainController.waitingLine($0)) } ?? false) " + l.stringValue)
+                shot("VHELP-waiting") { self.key("\u{1b}", code: 53); done() }
+            }
+        }
+        if classic { at(1440, 900) { done() } } else { at(1440, 900) { at(1920, 972) { waiting() } } }
     }
 
     /// rows: the key rows (each "keys<tab>description" line of the body); col: the tab stop of the rows' paragraph

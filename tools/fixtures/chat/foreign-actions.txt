@@ -8,6 +8,7 @@
 # I6 (03 15.8): session.board allows (its list acts on the current project and the chat, as the numbers), and so do
 # the list's numbers and ⌥ numbers (overlay.slot1 to 10, overlay.assign1 to 10).
 # I10 (03 15.9): feed.toggle allows (it shows or hides the feed; nothing of the tab is read).
+# 03 15.11: the half pages and fold.open, fold.close allow (as the moves and item.fold), session.list as session.board.
 dialog.cancel allow
 dialog.press allow
 dialog.primary allow
@@ -74,9 +75,13 @@ item.open code refuse
 item.open nav allow
 item.open rail allow
 item.fold allow
+fold.open allow
+fold.close allow
 attention.next refuse
 page.top allow
 page.bottom allow
+page.halfDown allow
+page.halfUp allow
 line.start allow
 line.end allow
 noise.toggle allow
@@ -169,6 +174,7 @@ session.assign9 allow
 session.assign10 allow
 session.previous allow
 session.nextWaiting allow
+session.list allow
 session.follow refuse
 feed.toggle allow
 chat.talk refuse

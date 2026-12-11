@@ -48,13 +48,14 @@ extension MainController {
 
     /// session.board's press (HOLD down, or LONG on Tab shared with focus.next): on the page only (the key input holds
     /// there only). While talking only a beep. Else a run of ⇧W ⇧S ends first (what it stopped on opens, as for I12's
-    /// cards), a project or app switch waiting loads now (present drops one waiting: I4b), then the list
-    func sessionBoardBegin() {
+    /// cards), a project or app switch waiting loads now (present drops one waiting: I4b), then the list. held false
+    /// (session.list, 15.11): no release closes it, only overlay.close, a choice or a click beside it
+    func sessionBoardBegin(held: Bool = true) {
         guard overlay == nil, confirm == nil else { return }
         if chatTalkActive { talkState.refused += 1; talkState.beeps += 1; slotBeep(); boardSay("open refused=talking"); return }
         fileStepInterrupt(keep: true)
         switchSettle.flush()
-        let o = Overlay(kind: "sessions", title: VText.boardTitle, withInput: false, hintText: KeyHints.sessionBoard)
+        let o = Overlay(kind: "sessions", title: VText.boardTitle, withInput: false, hintText: held ? KeyHints.sessionBoard : KeyHints.sessionList)
         o.preferredWidth = 900
         o.fitsRows = true
         o.pickOnClick = true
@@ -68,7 +69,7 @@ extension MainController {
         sessionBoardFirst = window.firstResponder
         sessionBoardFill(o, keep: chat.target)
         present(o)
-        sessionBoardOpened = o
+        sessionBoardOpened = held ? o : nil
         boardSay("open " + sessionBoardLine())
     }
 

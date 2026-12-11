@@ -1,0 +1,97 @@
+# 03 15.11 (T18 23), the preset vim: the key input alone: each press, what it decided, the keys waiting after it (wait)
+KEYSEQ scene done
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ g -> TAP page.top taken
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ t -> TAP tab.next taken
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ ⇧T -> TAP tab.prev taken
+KEYSEQ Ctrl-w -> SEQ wait Ctrl-W taken wait="Ctrl-W"
+KEYSEQ w -> TAP focus.next taken
+KEYSEQ Ctrl-w -> SEQ wait Ctrl-W taken wait="Ctrl-W"
+KEYSEQ Ctrl-w -> TAP focus.next taken
+KEYSEQ ] -> SEQ wait ] taken wait="]"
+KEYSEQ c -> TAP change.next taken
+KEYSEQ space -> SEQ wait Space taken wait="Space"
+KEYSEQ tab -> TAP session.previous taken
+KEYSEQ space -> SEQ wait Space taken wait="Space"
+KEYSEQ 3 -> TAP session.slot3 taken
+KEYSEQ scene review
+KEYSEQ z -> SEQ wait z taken wait="z"
+KEYSEQ a -> TAP item.fold taken
+KEYSEQ a -> -
+KEYSEQ d -> -
+KEYSEQ u -> -
+KEYSEQ q -> -
+KEYSEQ space -> SEQ wait Space taken wait="Space"
+KEYSEQ a -> TAP review.approve taken
+KEYSEQ space -> SEQ wait Space taken wait="Space"
+KEYSEQ a -> SEQ unknown Space a taken
+KEYSEQ Ctrl-d -> TAP page.halfDown
+KEYSEQ Ctrl-u -> TAP page.halfUp
+KEYSEQ scene given up
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ esc -> SEQ cancel reason=esc taken
+KEYSEQ esc -> -
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ x -> SEQ unknown gx taken
+KEYSEQ x -> TAP tab.close
+KEYSEQ space -> SEQ wait Space taken wait="Space"
+KEYSEQ ⌘q -> SEQ unknown Space ⌘Q taken
+KEYSEQ ⌘q -> TAP app.quit
+KEYSEQ space -> SEQ wait Space taken wait="Space"
+KEYSEQ b -> SEQ cancel reason=moved taken
+KEYSEQ b -> TAP jump.binding
+KEYSEQ space -> SEQ wait Space taken wait="Space"
+KEYSEQ a -> SEQ cancel reason=moved taken
+KEYSEQ a -> -
+KEYSEQ ] -> SEQ wait ] taken wait="]"
+KEYSEQ c -> TAP change.next taken
+KEYSEQ ] -> SEQ wait ] taken wait="]"
+KEYSEQ f -> TAP file.next taken
+KEYSEQ space -> SEQ wait Space taken wait="Space"
+KEYSEQ p -> SEQ cancel reason=busy, BUSY taken
+KEYSEQ p -> -
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ mouse5 -> SEQ cancel reason=mouse, TAP history.back
+KEYSEQ mouse5 up -> -
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ away -> SEQ cancel reason=resign
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ scene held
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ g repeat -> - taken wait="g"
+KEYSEQ g up -> - wait="g"
+KEYSEQ g -> TAP page.top taken
+KEYSEQ g repeat -> - taken
+KEYSEQ g up -> -
+KEYSEQ ctrl+d -> TAP page.halfDown
+KEYSEQ ctrl+d repeat -> TAP page.halfDown
+KEYSEQ ctrl+d up -> -
+KEYSEQ scene pair
+KEYSEQ tab -> - taken
+KEYSEQ g -> TAP focus.next, SEQ wait g taken wait="g"
+KEYSEQ g -> TAP page.top taken
+KEYSEQ scene other places
+KEYSEQ in list
+KEYSEQ g -> -
+KEYSEQ space -> -
+KEYSEQ Ctrl-d -> -
+KEYSEQ in typing
+KEYSEQ g -> -
+KEYSEQ space -> -
+KEYSEQ Ctrl-d -> -
+KEYSEQ in dialog
+KEYSEQ g -> -
+KEYSEQ space -> TAP dialog.pageDown
+KEYSEQ Ctrl-d -> TAP dialog.pageDown
+KEYSEQ in chat
+KEYSEQ g -> -
+KEYSEQ space -> -
+KEYSEQ Ctrl-d -> -
+KEYSEQ scene modifier
+KEYSEQ g -> SEQ wait g taken wait="g"
+KEYSEQ opt down -> - wait="g"
+KEYSEQ the timer -> - wait="g"
+KEYSEQ opt up -> - wait="g"
+KEYSEQ g -> TAP page.top taken

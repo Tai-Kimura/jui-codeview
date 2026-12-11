@@ -404,12 +404,300 @@ extension Scenario {
             vState("KEYMAP-fps-1-g-held")
             key("g")
             vWait({ self.vLoaded() }) { self.vState("KEYMAP-fps-2-g"); done() }
+        case "vim":                      // 15.11: the preset vim as fps above, the sequences alone, then through the window
+            say("VDUMP begin VKEYMAP-grid")
+            for l in KeyGrid.lines(KeyResolve.resolve) { say(l) }
+            say("VDUMP begin VKEYMAP-fulltable")
+            for l in keymap.dumpTable() { say(l) }
+            say("VDUMP begin VKEYMAP-text")
+            vKeymapTexts()
+            say("VDUMP begin VKEYMAP-probe")
+            KeyText.probe = true
+            vKeymapTexts()
+            KeyText.probe = false
+            say("VDUMP begin VKEYMAP-seqs")
+            vKeymapSeqs()
+            say("VDUMP begin VKEYMAP-live")
+            vKeymapVim(done)
         case "repeat":                   // I 3.6: fps's repeat speed as keys.json's "repeat" left it
             say("KEYTIMING " + keymap.timing.line)
             done()
         default:                         // files: the lines above only
             done()
         }
+    }
+
+    /// 15.11: the key input alone with vim's keys: presses made here (KeyFake), each line the press, what it decided and
+    /// the keys waiting after it
+    func vKeymapSeqs() {
+        let vim = KeyMap.defaults(.vim)
+        let nav = KeyContext.page(.nav, .none), review = KeyContext.page(.code, .review), board = KeyContext.page(.code, .board)
+        var inp = KeyInput(vim), t = 0.0
+        func scene(_ name: String) { KeyFake.down = []; KeyFake.buttons = []; inp = KeyInput(vim); t = 0; say("KEYSEQ scene \(name)") }
+        func note(_ what: String, _ outs: [KeyOut], _ taken: Bool) {
+            let wait = inp.waiting.map { " wait=\"" + KeySeq.label($0.keys, .vim) + "\"" } ?? ""
+            say("KEYSEQ \(what) -> " + (outs.isEmpty ? "-" : outs.map(\.line).joined(separator: ", ")) + (taken ? " taken" : "") + wait)
+        }
+        func send(_ what: String, _ e: NSEvent?, _ ctx: KeyContext, busy: Bool = false) {
+            guard let e else { say("KEYSEQ \(what) no event"); return }
+            t += 1
+            var s = inp.handle(e, ctx, busy: busy, at: t)
+            var outs = s.outs
+            if s.again { s = inp.handle(e, ctx, busy: busy, at: t); outs += s.outs }
+            note(what, outs, s.taken)
+        }
+        func press(_ ch: String, _ code: UInt16, _ ctx: KeyContext, _ m: KeyMods = [], busy: Bool = false) {
+            send(Chord.prefix(m) + (ch == "\u{1b}" ? "esc" : ch == " " ? "space" : ch == "\t" ? "tab" : ch), KeyFake.key(ch, code: code, m), ctx, busy: busy)
+            _ = KeyFake.key(ch, code: code, m, up: true).map { inp.handle($0, ctx, busy: busy, at: t + 0.1) }
+        }
+        scene("done")                    // each whole sequence acts once; ⇧ of T and the Ctrl held through Ctrl-W Ctrl-W
+        press("g", 5, nav); press("g", 5, nav)
+        press("g", 5, nav); press("t", 17, nav)
+        press("g", 5, nav); press("T", 17, nav, .shift)
+        press("w", 13, nav, .ctrl); press("w", 13, nav)
+        press("w", 13, nav, .ctrl); press("w", 13, nav, .ctrl)
+        press("]", 30, nav); press("c", 8, nav)
+        press(" ", 49, nav); press("\t", 48, nav)
+        press(" ", 49, nav); press("3", 20, nav)
+        scene("review")                  // the second key of one never acts alone: z a is the fold, not the approval
+        press("z", 6, review); press("a", 0, review)
+        press("a", 0, review); press("d", 2, review); press("u", 32, review); press("q", 12, review)
+        press(" ", 49, review); press("a", 0, review)
+        press(" ", 49, nav); press("a", 0, nav)
+        press("d", 2, review, .ctrl); press("u", 32, review, .ctrl)
+        scene("given up")                // Esc, a key that does not go on (it acts on nothing), ⌘Q, another page in front
+        press("g", 5, nav); press("\u{1b}", 53, nav); press("\u{1b}", 53, nav)
+        press("g", 5, nav); press("x", 7, nav); press("x", 7, nav)
+        press(" ", 49, nav); press("q", 12, nav, .cmd); press("q", 12, nav, .cmd)
+        press(" ", 49, nav); press("b", 11, board); press("b", 11, board)
+        // the same focus: a page with keys of its own takes the key; one with the same keys (in a list, every one) goes on
+        press(" ", 49, .page(.code, .file)); press("a", 0, review); press("a", 0, review)
+        press("]", 30, .page(.code, .file)); press("c", 8, .page(.code, .diff))
+        press("]", 30, .page(.nav, .file)); press("f", 3, .page(.nav, .review))
+        press(" ", 49, nav); press("p", 35, nav, busy: true); press("p", 35, nav)
+        press("g", 5, nav); send("mouse5", KeyFake.button(5), nav); send("mouse5 up", KeyFake.button(5, up: true), nav)
+        press("g", 5, nav); note("away", inp.away("resign"), false); press("g", 5, nav)
+        scene("held")                    // the OS's repeat of a key held: gg is g pressed twice; a whole one's last key once
+        send("g", KeyFake.key("g", code: 5), nav); send("g repeat", KeyFake.key("g", code: 5, repeated: true), nav)
+        send("g up", KeyFake.key("g", code: 5, up: true), nav); send("g", KeyFake.key("g", code: 5), nav)
+        send("g repeat", KeyFake.key("g", code: 5, repeated: true), nav); send("g up", KeyFake.key("g", code: 5, up: true), nav)
+        send("ctrl+d", KeyFake.key("d", code: 2, .ctrl), nav); send("ctrl+d repeat", KeyFake.key("d", code: 2, .ctrl, repeated: true), nav)
+        send("ctrl+d up", KeyFake.key("d", code: 2, .ctrl, up: true), nav)
+        scene("pair")                    // Tab waiting for its hold (session.board): a sequence's first key ends it as Tab alone
+        send("tab", KeyFake.key("\t", code: 48), nav); press("g", 5, nav); press("g", 5, nav)
+        scene("other places")            // a list, the dialog, the chat's input: no sequence begins there
+        for (ctx, name) in [(KeyContext.overlay(typing: false), "list"), (.overlay(typing: true), "typing"), (.dialog(executing: false), "dialog"),
+                            (.chat(box: false), "chat")] {
+            say("KEYSEQ in \(name)")
+            press("g", 5, ctx); press(" ", 49, ctx); press("d", 2, ctx, .ctrl)
+        }
+        scene("modifier")                // ⌥ alone while one waits does not begin board.freeLook
+        press("g", 5, board); send("opt down", KeyFake.mods(.opt), board); note("the timer", inp.advance(to: t + 1, board, busy: false), false)
+        send("opt up", KeyFake.mods([]), board); press("g", 5, board)
+    }
+
+    /// 15.11: vim's keys through the window: what a sequence shows in the status bar and what it does, the half pages,
+    /// the folds, the list session.list leaves open, and what moves the focus or a window while one waits
+    func vKeymapVim(_ done: @escaping () -> Void) {
+        func bar(_ what: String) { say("KEYLIVE \(what) bar=\"" + (c.input.waiting == nil ? "-" : c.status.label.stringValue) + "\"") }
+        func page() -> String {
+            let d = c.code.current
+            return "\((d?.rel as NSString?)?.lastPathComponent ?? "-") line=\(c.code.text.caretLine + 1) focus=\(c.focus) overlay=\(c.overlay?.kind ?? "-")"
+        }
+        func at(_ what: String) { say("KEYLIVE \(what) " + page()) }
+        let ctrl = { (ch: String, code: UInt16) in self.key(ch, code: code, mods: .control) }
+        specOpen(cfg.str("VERIFY.spec"), line: nil)
+        c.setFocus(.code)
+        for p in ["g", " ", "z", "]", "["] { key(p, code: p == " " ? 49 : 0); bar("\(p == " " ? "space" : p)"); key("\u{1b}", code: 53); bar("esc") }
+        ctrl("w", 13); bar("ctrl+w"); key("\u{1b}", code: 53)
+        // the focus moved, a list opened and the mouse pressed while one waits
+        key(" ", code: 49); c.setFocus(.nav); bar("focus"); key("\u{1b}", code: 53); c.setFocus(.code)
+        key(" ", code: 49); c.openQuick(); bar("window"); key("\u{1b}", code: 53); at("closed")
+        // a button no action has, through the window: made and handed to it, not posted
+        key(" ", code: 49)
+        for up in [false, true] { if let e = KeyFake.button(6, up: up) { c.window.sendEvent(e) } }
+        bar("mouse")
+        // words that came while one waited are shown after it, and go at the next key; those seen before go at its first
+        let word = { (w: String) in self.c.status.label.stringValue.contains(w) }
+        c.slotNote("slot-0", warn: false); key("g"); c.followNote("word-1"); c.slotNote("slot-1", warn: false); key("\u{1b}", code: 53)
+        say("KEYLIVE words after esc old=\(word("slot-0")) follow=\(word("word-1")) slot=\(word("slot-1"))")
+        key("g"); c.followNote("word-2"); c.slotNote("slot-2", warn: false); key("g")
+        say("KEYLIVE words after gg old=\(word("slot-1")) follow=\(word("word-2")) slot=\(word("slot-2"))")
+        key("j"); say("KEYLIVE words after j follow=\(word("word-2")) slot=\(word("slot-2"))")
+        // the review's page another than the one Space was pressed on: the key is taken and decides nothing
+        let seen = c.code.current, fakeReview = { (id: String) in
+            let d = messageDoc(id, [id]); d.view = .review(id); self.c.code.showTransient(d); self.c.setFocus(.code)
+        }
+        var beeps = 0
+        let hook = recBeepHook
+        recBeepHook = { beeps += 1 }
+        fakeReview("one"); key(" ", code: 49); fakeReview("two"); key("a")
+        say("KEYLIVE another review beeps=\(beeps) waiting=\(c.input.waiting != nil) last=\(VText.lastInput(c.lastInput?.0, c.lastInput?.1?.rawValue))")
+        recBeepHook = hook
+        if let d = seen { c.code.show(d) }
+        key("g"); key("x"); key("?")
+        say("KEYLIVE help " + ((c.overlay?.bodyText?.string ?? "").components(separatedBy: "\n").last ?? "-")); key("q"); at("q closes the help")
+        key("q"); at("q alone")
+        // the code's text: G gg, half pages and back
+        let file = cfg.str("VERIFY.longFile")
+        c.openFile(file); c.setFocus(.code)
+        vWait({ self.c.code.current?.rel == file }) { [self] in
+            let half = max(1, Int(c.code.scroll.contentView.bounds.height / Fonts.lineH / 2)), n = c.code.current?.lineCount ?? 0
+            let line = { self.c.code.text.caretLine }
+            let top = { Int((self.c.code.scroll.contentView.bounds.minY / Fonts.lineH).rounded()) }
+            key("g"); key("g"); at("gg")
+            ctrl("d", 2); say("KEYLIVE half down caret=\(line() == min(n - 1, half)) scrolled=\(top() == min(half, top()) && top() > 0)")
+            ctrl("u", 32); say("KEYLIVE half up caret=\(line() == 0) top=\(top())")
+            ctrl("u", 32); say("KEYLIVE half up at the top caret=\(line())")
+            key("G", mods: .shift); say("KEYLIVE G last=\(line() == n - 1)")
+            ctrl("d", 2); say("KEYLIVE half down at the end last=\(line() == n - 1)")
+            // the caret at its height in the window; scrolled out of sight by the wheel, the one of the edge
+            let clip = c.code.scroll.contentView
+            key("g"); key("g"); key("j"); key("j"); ctrl("d", 2); say("KEYLIVE half down from line 3 top=\(top() == half) caret=\(line() == half + 2)")
+            let wheel = { (row: Int) in
+                self.c.code.text.tlm.textViewportLayoutController.layoutViewport()          // drawn before the wheel turns
+                clip.scroll(to: NSPoint(x: 0, y: CGFloat(row) * Fonts.lineH)); self.c.code.scroll.reflectScrolledClipView(clip)
+            }
+            // the wheel before gg was drawn: what gg asked to be shown moves first, not after the half page
+            key("g"); key("g"); clip.scroll(to: NSPoint(x: 0, y: 60 * Fonts.lineH)); ctrl("d", 2)
+            say("KEYLIVE half down before gg is drawn moved=\(top() >= half) caret=\(line() == top())")
+            key("g"); key("g"); wheel(60); ctrl("d", 2); say("KEYLIVE half down after the wheel top=\(top() == 60 + half) caret=\(line() == 60 + half)")
+            key("G", mods: .shift); wheel(60); ctrl("u", 32); say("KEYLIVE half up after the wheel top=\(top() == 60 - half) caret in sight=\(line() >= top() && line() < top() + 2 * half + 1)")
+            vKeymapWrapped(half, ctrl)
+            // the list: folds opened and closed, the one a row is in closed from inside, half of the rows
+            key("t"); c.setFocus(.nav)
+            let o = c.nav.outline
+            let row = { (it: NavItem?) in it.map { ($0.rel as NSString?)?.lastPathComponent ?? "-" } ?? "-" }
+            func list(_ what: String) {
+                say("KEYLIVE \(what) row=\(row(c.nav.selected)) open=\(c.nav.selected.map { o.isItemExpanded($0) } ?? false)")
+            }
+            if let dir = c.nav.roots.first(where: { $0.k == .dir && $0.expandable }) {
+                o.collapseItem(dir); c.nav.select(dir); list("list")
+                key("z"); key("o"); list("zo"); key("z"); key("o"); list("zo again")
+                key("j"); say("KEYLIVE j inside=\((o.parent(forItem: c.nav.selected) as? NavItem) === dir)")
+                if let it = c.nav.selected, o.isItemExpanded(it) { o.collapseItem(it) }
+                key("z"); key("c"); list("zc"); key("z"); key("c"); list("zc again"); key("z"); key("a"); list("za")
+            } else { say("KEYLIVE list no folder") }
+            key("g"); key("g"); let r0 = o.selectedRow, rows = o.numberOfRows
+            ctrl("d", 2); say("KEYLIVE list half down=\(o.selectedRow - r0 == min(rows - 1, c.nav.halfRows))")
+            ctrl("u", 32); say("KEYLIVE list half up=\(o.selectedRow == r0)")
+            let rh = o.rowHeight; o.rowHeight = rh * 5                 // the rows' own heights (the list's delegate) stay
+            say("KEYLIVE list half is of the rows shown=\(abs(c.nav.halfRows * 2 - min(rows, Int(o.visibleRect.height / o.rect(ofRow: 0).height))) <= 1)")
+            o.rowHeight = rh
+            c.fileStepInterrupt(keep: false)
+            // ]f ]f: what the first stopped on does not open while the second waits
+            c.stepClock.manual = true
+            let shown = { (self.c.code.current?.rel as NSString?)?.lastPathComponent ?? "-" }, first = shown()
+            key("]"); key("f"); let one = row(c.nav.selected); key("]"); c.stepClock.advance(1)
+            say("KEYLIVE ]f ] opened=\(shown() != first) waiting=\(c.input.waiting != nil)")
+            key("f"); let two = row(c.nav.selected); c.stepClock.advance(1)
+            say("KEYLIVE ]f ]f steps=\(one != two) opened=\(shown() == two)")
+            key("]"); key("f"); key("]"); c.stepClock.advance(1); key("\u{1b}", code: 53); c.stepClock.advance(1)
+            say("KEYLIVE ]f ] esc opened=\(shown() == row(c.nav.selected))")
+            c.stepClock.manual = false
+            // a spec's page: half of what is shown, the selection as it was; a fold opened and closed
+            specOpen(cfg.str("VERIFY.large"), line: nil); c.setFocus(.code)
+            let cv = c.code.spec.canvas
+            cv.setOffset(0)
+            let sel = cv.v?.sel
+            ctrl("d", 2); say("KEYLIVE figure half down=\(cv.v?.offsetY == cv.bounds.height / 2) sel=\(cv.v?.sel == sel)")
+            ctrl("u", 32); say("KEYLIVE figure half up=\(cv.v?.offsetY == 0)")
+            if let v = cv.v, let i = v.items.firstIndex(where: { $0.toggles >= 0 }) {
+                let fold = v.items[i].toggles
+                c.code.spec.select(i)
+                var beeps = 0
+                let hook = recBeepHook
+                recBeepHook = { beeps += 1 }
+                defer { recBeepHook = hook }
+                let open = { (what: String) in say("KEYLIVE figure \(what) open=\(!self.c.code.spec.folded(fold)) beeps=\(beeps)") }
+                open("fold"); key("z"); key("c"); open("zc"); key("z"); key("c"); open("zc again"); key("z"); key("o"); open("zo")
+                key("z"); key("o"); open("zo again"); key("z"); key("a"); open("za")
+            } else { say("KEYLIVE figure no fold") }
+            specOpen(cfg.str("VERIFY.spec"), line: nil)
+            key(" ", code: 49); key("b")                // vOpenBoard's g begins a sequence in vim
+            vWait({ self.vLoaded() }) { [self] in
+                let board = { self.vNow?.2.isBoard == true }
+                say("KEYLIVE space b board=\(board())")
+                key(" ", code: 49); bar("space on the board"); key("b"); say("KEYLIVE space b again board=\(board())")
+                // the session list: up until Esc (no release closes it)
+                key(" ", code: 49); key("s"); at("space s")
+                say("KEYLIVE sessions held=\(c.sessionBoardOpened != nil) hint=\"\(c.overlay?.hint.stringValue ?? "-")\"")
+                key("\u{1b}", code: 53); at("esc")
+                key(" ", code: 49); key("p"); at("space p"); key("\u{1b}", code: 53)
+                key(" ", code: 49); key("c"); at("space c"); c.setFocus(.code)
+                key(" ", code: 49); c.setFocus(.chat); bar("the chat's input"); c.setFocus(.code)
+                vKeymapProjects { say("VDUMP end"); done() }
+            }
+        }
+    }
+
+    /// 15.11: ]p ]p with the first switch (0.3 s) landing between the second ] and its p, and the page that project was
+    /// left on shown after the p: it moves two projects on; and gt after ]p acts in the project switched to
+    func vKeymapProjects(_ done: @escaping () -> Void) {
+        guard let a = c.current else { say("KEYLIVE projects none"); done(); return }
+        for n in ["b", "c"] { c.projects.append(Project(id: a.id + "-" + n, name: n + "/", displayRoot: a.displayRoot, root: a.root, jsonui: a.jsonui)) }
+        let all = c.projects, name = { (p: Project?) in p.flatMap { q in all.firstIndex { $0 === q } }.map { ["a", "b", "c"][$0 % 3] } ?? "-" }
+        c.places.note(a.id + "-b", app: nil, VPlace(view: "file", path: cfg.str("VERIFY.spec"), line: 2))
+        c.switchSettle.fakeNow = 0
+        func line(_ what: String) { say("KEYLIVE \(what) project=\(name(c.current)) next=\(name(c.pendingProject)) waiting=\(c.input.waiting != nil) last=\(VText.lastInput(c.lastInput?.0, c.lastInput?.1?.rawValue))") }
+        key("]"); key("p"); line("]p"); c.switchSettle.advance(0.2); key("]"); c.switchSettle.advance(0.1); line("]p ] 0.3 s")
+        key("p"); line("]p ]p")                          // before the load of b lands (it ends on this thread)
+        vWait({ self.c.current?.table != nil }) { [self] in
+            line("b loaded, its page shown=\(c.code.current?.projectId == a.id + "-b")"); c.switchSettle.advance(0.3); line("0.3 s")
+            vWait({ self.c.current?.table != nil }) { [self] in
+                key("]"); key("p"); key("g"); c.switchSettle.advance(0.3); line("]p g 0.3 s"); key("t"); line("gt"); c.switchSettle.advance(0.3); line("0.3 s")
+                c.switchSettle.fakeNow = nil
+                done()
+            }
+        }
+    }
+    /// 15.11: the half pages in a page whose lines wrap (one of them longer than the window): each press moves the text half
+    /// of what is shown and no more, down to the last line and back, the caret in sight or its line across the window
+    func vKeymapWrapped(_ half: Int, _ ctrl: (String, UInt16) -> Void) {
+        let words = { (n: Int) in String(repeating: "word ", count: n) }
+        func fresh(_ lines: [String]? = nil) {
+            let d = messageDoc("wrapped", lines ?? (0..<40).map { $0 == 12 ? words(3000) : words(120) })
+            d.wrap = true
+            c.code.showTransient(d); c.setFocus(.code)
+        }
+        let text = c.code.text, clip = c.code.scroll.contentView
+        // the rows above each line, from a page laid out whole; the pages walked are laid out as they are shown
+        fresh()
+        var above: [Int: Double] = [:], sum = 0.0
+        for f in text.lineFrames(in: NSRect(x: 0, y: 0, width: 1, height: 1e7)) { above[f.0] = sum; sum += Double(f.2 / Fonts.lineH) }
+        func at() -> Double {
+            guard let f = text.lineFrames(in: clip.bounds).first else { return -1 }
+            return (above[f.0] ?? -1) + Double((clip.bounds.minY - f.1) / Fonts.lineH)
+        }
+        func walk(_ name: String, _ ch: String, _ code: UInt16, to end: Int) {
+            var odd: [String] = [], n = 0, hidden = 0, p = at()
+            while text.caretLine != end, n < 200 {
+                ctrl(ch, code); n += 1
+                let q = at(), moved = abs(q - p)
+                p = q
+                let edge = ch == "d" && clip.bounds.maxY >= text.frame.height - 1
+                if abs(moved - Double(half)) > 0.1, !edge, text.caretLine != end { odd.append(String(format: "%d:%.1f", n, moved)) }
+                if !text.lineFrames(in: clip.bounds).contains(where: { $0.0 == text.caretLine }) { hidden += 1 }
+            }
+            say("KEYLIVE wrapped \(name) end=\(text.caretLine == end) enough=\(Double(n * half) < sum + Double(6 * half)) odd=\(odd.prefix(8)) hidden=\(hidden)")
+        }
+        fresh()
+        walk("down", "d", 2, to: 39); walk("up", "u", 32, to: 0)
+        fresh(); key("G", mods: .shift); walk("up from the end", "u", 32, to: 0)
+        // a last line of half the window (as long as a line is shown: words(1000)) and the empty one after it: the caret
+        // stays on the empty one
+        fresh((0..<8).map { _ in words(120) } + [words(1000), ""]); key("G", mods: .shift)
+        let ends = (0..<4).map { _ -> Int in ctrl("d", 2); return text.caretLine }
+        say("KEYLIVE wrapped end with an empty line carets=\(ends)")
+        // the caret's line over the top, five of its rows still shown: the caret counts as at the top, not as under it
+        fresh([words(1000)] + (0..<80).map { _ in "word" }); key("g"); key("g")
+        text.tlm.textViewportLayoutController.layoutViewport()
+        let tall = text.lineFrames(in: clip.bounds).first?.2 ?? 0
+        clip.scroll(to: NSPoint(x: 0, y: tall - 5 * Fonts.lineH)); c.code.scroll.reflectScrolledClipView(clip)
+        ctrl("d", 2)
+        let top = text.lineFrames(in: clip.bounds).first { $0.0 == text.caretLine }.map { Int((($0.1 - clip.bounds.minY) / Fonts.lineH).rounded()) }
+        say("KEYLIVE wrapped line over the top row=\(top ?? -1)")
+        c.code.show(c.code.docs.last!)
     }
 
     /// The scenario VHOLD (09 V2-38; I 3.5, 3.6): the key input's pure part, handed events made here (KeyFake) and the

@@ -67,13 +67,13 @@ def main() -> int:
         defaults, i = read_list(table, m.end())
         end = table.find("\n", i) if "\n" in table[i:] else len(table)
         rest = strip_comment(table[i:end])
-        fps = None
-        f = rest.find("fps: [")
-        if f >= 0:
-            fps, _ = read_list(rest, f + len("fps: "))
+        own = {}
+        for p in ("fps", "vim"):
+            f = rest.find(p + ": [")
+            own[p] = read_list(rest, f + len(p + ": "))[0] if f >= 0 else defaults
         flags = [w for w in ("reserved", "hold") if re.search(rf"\b{w}: true", rest)]
         keys = lambda ks: ", ".join(f"`{k}`" for k in ks) or "—"   # noqa: E731
-        rows.append((raw[name], scope, keys(defaults), keys(fps if fps is not None else defaults),
+        rows.append((raw[name], scope, keys(defaults), keys(own["fps"]), keys(own["vim"]),
                      "押している間" if "hold" in flags else ("予約（まだ動かない）" if "reserved" in flags else "")))
     body = ["# keys.json に書ける操作の名前", "",
             "`Sources/Keys.swift` の `KeyMap.table` から `python3 tools/keys-doc.py` で作った一覧です（手で直さないでください）。",
@@ -87,11 +87,12 @@ def main() -> int:
             "- overlay: 重なって出る一覧（`?` のキー一覧、プロジェクト・セッションの一覧、凡例など）",
             "- chat: チャットの欄の入力欄と、その中の読むだけの箱",
             "- pointer: クリック・右クリック・ホイールの形（マウスのボタン mouse3〜8 は、ほかの効く所のキーと一緒に書きます）",
-            "", "| 名前 | 効く所 | classic の既定 | fps の既定 | 注 |", "|---|---|---|---|---|"]
+            "", "`g g`・`space p` のように空白で区切ったものは、その順に続けて押すキーです。効く所が global・review・board で、「押している間」でない操作にだけ書けます。",
+            "", "| 名前 | 効く所 | classic の既定 | fps の既定 | vim の既定 | 注 |", "|---|---|---|---|---|---|"]
     # every action once: the names made are the enum's raw values, and each KeyDef( is a row
     assert {r[0] for r in rows} == set(raw.values()), set(raw.values()) ^ {r[0] for r in rows}
     assert len(rows) == table.count("KeyDef(") == len({r[0] for r in rows}), (len(rows), table.count("KeyDef("))
-    body += [f"| `{a}` | {s} | {c} | {f} | {n} |" for a, s, c, f, n in rows]
+    body += [f"| `{a}` | {s} | {c} | {f} | {v} | {n} |" for a, s, c, f, v, n in rows]
     out = "\n".join(body) + "\n"
     if "--check" in sys.argv[1:]:
         ok = OUT.exists() and OUT.read_text() == out

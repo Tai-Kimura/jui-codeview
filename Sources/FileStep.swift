@@ -67,8 +67,9 @@ nonisolated(unsafe) var vStepChains = 0
 extension MainController {
     static let fileStepSettleSec: TimeInterval = 0.15
     static let closedTabLimit = 10
-    /// the actions whose presses make a run and whose holds and releases it waits for (I2i; ↑↓ in the list, I3b)
-    static let stepActions: Set<KeyAction> = [.fileNext, .filePrev, .cursorUp, .cursorDown]
+    /// the actions whose presses make a run and whose holds and releases it waits for (I2i; ↑↓ in the list, I3b, and
+    /// its half pages, 15.11)
+    static let stepActions: Set<KeyAction> = [.fileNext, .filePrev, .cursorUp, .cursorDown, .pageHalfUp, .pageHalfDown]
 
     func stepBeep() { vStepBeeps += 1; appBeep() }
 
@@ -178,10 +179,10 @@ extension MainController {
         }
     }
 
-    /// I3b (03 15.3): ↑ (d -1) / ↓ (d 1) in the left list: the selection moves one row, every row as before (a folder,
-    /// a screen, a review, the fold and the jump too; at either end it stays, with no beep, and nothing changes), in a
-    /// run as ⇧W ⇧S's: nothing opens while the keys go on, the row stopped on does what it did when selected
-    /// (listTarget) at the stop or the release, in the run's tab. The list made again in the middle of the run: as
+    /// I3b (03 15.3): ↑ (d -1) / ↓ (d 1) in the left list (15.11: more rows at once, half of those shown): the
+    /// selection moves, every row as before (a folder, a screen, a review, the fold and the jump too; at either end it
+    /// stays, with no beep, and nothing changes), in a run as ⇧W ⇧S's: nothing opens while the keys go on, the row
+    /// stopped on does what it did when selected (listTarget) at the stop or the release, in the run's tab. The list made again in the middle of the run: as
     /// ⇧W ⇧S's (rejoinRun)
     func listStep(_ d: Int) {
         rejoinRun()
@@ -195,11 +196,12 @@ extension MainController {
     }
 
     /// the keys stopped 0.15 s (03 15.3; I2i): while a step key is held (⇧W ⇧S, ↑↓ in the list; its key down, its
-    /// button not let go) nothing opens, the run only notes that it is due, and the stop waits again (a release that
-    /// does not come, as the key input's away, opens it then); else what the list stopped on opens
+    /// button not let go) or a sequence of keys waits (15.11: ]f ]f, j then gt), nothing opens, the run only notes that
+    /// it is due, and the stop waits again (a release that does not come, as the key input's away, opens it then); else
+    /// what the list stopped on opens
     func fileStepStop() {
         guard let run = fileRun, run.target != nil else { stepClock.cancel(); return }
-        if input.holding(MainController.stepActions) {
+        if input.waiting != nil || input.holding(MainController.stepActions) {
             run.due = true
             stepClock.after(MainController.fileStepSettleSec) { [weak self] in self?.fileStepStop() }
             return
@@ -212,7 +214,7 @@ extension MainController {
     /// release); a tap waits for the stop
     func fileStepReleased(_ t: KeyInput.Tap) {
         guard MainController.stepActions.contains(t.action), let run = fileRun, run.target != nil, t.repeated || run.due else { return }
-        if input.holding(MainController.stepActions) { run.due = true; return }
+        if input.waiting != nil || input.holding(MainController.stepActions) { run.due = true; return }
         fileStepSettle()
     }
 

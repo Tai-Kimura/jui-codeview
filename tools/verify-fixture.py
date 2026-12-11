@@ -468,6 +468,7 @@ def scenario_config(repo, case):
             "stills": "short" if case in BOARD_CASES else "full",
             "noRecord": "docs/screens/json/login.spec.json",
             "tabFiles": TAB_FILES,
+            "longFile": "ios/Tests/Generated/JsonuiBranchRuntime.swift",     # 03 15.11: more lines than a window shows
             "tags": {"changed": ["onSubmit", "onEmailChanged", "POST /members"], "new": ["EmailNormalizer"],
                      "rows": {"onSubmit": ["500"]}, "label": "feat/register-409"},
         },

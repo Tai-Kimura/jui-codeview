@@ -2,3 +2,4 @@ build/
 *.local.json
 .DS_Store
 __pycache__/
+/docs/plans/

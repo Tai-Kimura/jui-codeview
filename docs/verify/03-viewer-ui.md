@@ -749,8 +749,10 @@ struct PagePos {
 | cursor.down | global | down, j | | :1471・1481 |
 | cursor.left / cursor.right | global | left / right | | :1472・1473 |
 | item.open / item.fold | global | return / space | | :1474・1475 |
+| fold.open / fold.close | global | —（vim は z o / z c） | | 15.11。折りたたみを開く / 閉じる（item.fold は開閉を替える） |
 | attention.next | global | —（fps は space） | | 依頼 I の I8 で足した（章 11 の 5m。押し続けは効かない） |
 | page.top / page.bottom | global | home / end | | :1477・1476 |
+| page.halfDown / page.halfUp | global | —（vim は ctrl+d / ctrl+u） | | 15.11。半画面送る（繰り返す） |
 | line.start / line.end | global | 0 / $ | | :1515・1516 |
 | noise.toggle | global | z | | :1489 |
 | file.quickOpen | global | o, ctrl+p, cmd+p | | :1443・1458・1490 |
@@ -793,6 +795,7 @@ struct PagePos {
 | session.slot1〜session.slot10 | global | —（fps は 1〜9・0。0 が 10 番） | | 依頼 I の I5。その番号のセッションへ（もう一度ですぐ押すと入力欄へ） |
 | session.assign1〜session.assign10 | global | —（fps は opt+1〜opt+9・opt+0） | | 依頼 I の I5。今の送り先をその番号に |
 | session.previous / session.nextWaiting | global | —（fps は q / shift+q） | | 依頼 I の I5。直前の番号 / 次の回答待ち・返事あり |
+| session.list | global | —（vim は space s） | | 15.11。セッションの一覧を開き、閉じるまで出したまま（session.board は押している間だけ） |
 | session.follow | global | —（fps は shift+o） | | 依頼 I の I13（15.7）。チャットの送り先のセッションが書き換えるファイルを、1 つのタブで追って開く。もう一度で止める。別のプロジェクトのタブでは断る |
 | feed.toggle | global | — | | 依頼 I の I10（15.9）。隅の通知の列を出す・隠す（× と見出しの「通知」と同じ）。既定のキーは classic・fps とも無し（keys.json で付けられる）。別のプロジェクトのタブの上でも効く |
 | chat.talk（押している間） | global | —（fps は t, T, mouse4） | | 依頼 I の I7（15.10、12 の 18 節）。押している間に聞き取り、離すと送る。取り消しの Esc は表に無い（受け口の前の口で取る） |
@@ -842,6 +845,7 @@ struct PagePos {
   - マウス: `クリック`・`ホイール`、ボタンは `マウスのボタン 4`（修飾の記号は前に付く: `⇧⌘マウスのボタン 3`）。⌥ だけの形は `⌥`。ボタンと ⌥ だけの形は、文言の種類（3.5.5）では first だけに数える・`右クリック`（修飾は前に付く: `⌥右クリック`・`⇧⌘右クリック`）。
   - 例: `⇧⌘P`・`Ctrl-P`・`⌥⌘E`・`⇧Tab`・`⇧↓`・`⌘Enter`・`⌘+`・`⌥⌘0`・`⌘クリック`。
   - ラベルは配置ごと（`label(_ p: KeyPreset)`）。fps では、lead の無い大文字の英字にも ⇧ を付ける（`J` → `⇧J`。「W」だけでは `w` と見分けにくいため。15.1）。classic は上のまま。
+- 続けて押すキー（15.11）は `"g g"`・`"space p"`・`"ctrl+w w"` のように、空白 1 つで区切る（`KeySeq.parse`。2〜4 つ。`Chord.parse` では前から読めない形なので、今までの書き方の意味は変わらない）。
 - 見本（`KeyMap.chordSamples`。T18 の `KEYCHECK chords`）: 書いたもの → 正規形 / ラベル。見本ごとに fps のラベルも持ち、表の自己確認はその配置のラベルで比べる（fps で違うのは `J` → `⇧J`、`shift+w` → `W` / `⇧W`。ほかに `w`・`ß`・`{`・`shift+space` の見本もある）。
   - `ctrl+shift+p` → `ctrl+P` / `Ctrl-⇧P`、`opt+E` → `opt+E` / `⌥⇧E`、`opt+e` → `opt+e` / `⌥E`、`Command+Shift+P` → `cmd+shift+p` / `⇧⌘P`
   - `ESC` → `escape` / `Esc`、`shift+tab` → `shift+tab` / `⇧Tab`、`J` → `J` / `J`、`cmd+plus` → `cmd+plus` / `⌘+`、`ctrl+ß` → `ctrl+ß` / `Ctrl-ß`、`alt+enter` → `opt+return` / `⌥Enter`
@@ -890,7 +894,7 @@ chat(box: true):   lead(ev, [chat.toggle, chat.leave, chat.edit.copy]) ?? lead(e
 
 #### 3.5.5 文言の型
 
-キーを含む文言は、表から作る（D10）。既定のキーのときは、前と同じ文字になる。fps の時は、上・下の組（一覧の窓の案内、`?` の 01 の行、構成図の案内）を上・下の順（`w s`）にし、`?` のいちばん上に配置の 1 行を出し、`?` の一覧を 15.2 の並びと行の作りにする（15.1・15.2）。
+キーを含む文言は、表から作る（D10）。既定のキーのときは、前と同じ文字になる。fps の時は、上・下の組（一覧の窓の案内、`?` の 01 の行、構成図の案内）を上・下の順（`w s`）にし、`?` のいちばん上に配置の 1 行を出し（vim の時も出す）、`?` の一覧を 15.2 の並びと行の作りにする（15.1・15.2）。
 
 `Sources/Keys.swift` の `KeyText`:
 
@@ -1039,10 +1043,11 @@ fps では（15.2 の作り）: 01・11・12・13・14・31 の英字のグル�
   1. 知っている id を表の順に見る。知らない名前は、名前の順で最後に見る。知らない id は `unknown-id`、予約の id は `reserved` で、使わない。文字の配列でない（`"z"`、数を含む配列など）は `not-a-list`、読めないキーが 1 つでもあれば `bad-chord`（最初の読めないキーを文に書く。キーボードの操作にマウスの形（`click`・`wheel`・`rightclick`）を書いた時と、その逆、マウスの操作にほかの形（pointer.jump に `wheel`、pointer.zoom に `click`、pointer.panel に `cmd+click`）を書いた時も `bad-chord`）、pointer の操作にクリックかホイールの形で ⌘ を含まないものを書けば `pointer-needs-cmd`（右クリックは ⌘ が要らない）、マウスでは効かない修飾（⌃、pointer.zoom の ⇧）を含む形を書けば `pointer-mods`（3.5.7）で、どれも既定のまま。I2 から（15.5）: ⌥ だけの形を押している間でない操作に書いた時、マウスのボタンを窓（dialog・overlay）か canvas の操作に書いた時も `bad-chord`（読めないキーとマウスの形の確かめの後）、押している間の操作に ⌘ で始まるキーを書けば `hold-cmd`（pointer-mods の後）。1 つの id は、この順で最初の問題だけを出す。同じキーが 2 つあれば、黙って 1 つにする。同じ名前を bindings に 2 回書いた時は、どちらか一方だけが使われ、知らせは出ない（JSON を読む所で 1 つになる）。
   2. 書いたキーのうち、ほかの操作の固定のキーで、付けられない範囲（3.5.2）のものは `fixed` で外す。残りが既定を全部置き換える。全部外れて空になってもよい（`[]` は固定のキー以外を外す）。
   3. 同じ scope の中の重なりを解く。表の順に操作 A を見て、A のキーの順に、同じ scope でそのキーを持つほかの操作を探す。ファイルに書いた操作の中で、表の順に最初のものが勝つ。負けた操作が既定でそのキーを持っていたなら `conflict-default`、ファイルに書いていたなら `conflict-file`。負けた側からそのキーを外す。押している間の操作と押した時の操作は重ならない（同じキーの 1 つずつは組。15.5）ので、重なりは押している間の操作どうしと、ほかの操作どうしで別に解く。重なりは、操作ごとのキーの書いた形の Set で比べる（長いファイルでもキーを 1 つずつ比べない）。scope をまたぐ重なりは探す順（3.5.4）で前が効き、知らせない（D12）。ただし、チャットの欄の読むだけの箱が見る `KeyMap.boxActions`（chat.toggle・chat.leave・chat.edit.copy）の間は、scope が違っても同じ scope と同じに解いて知らせる。箱はこの 3 つを 1 つの列で引くので、どれが効くかが表の並びで黙って決まり、もう一方が影で隠れるため（12 の 5.2、keys-b）。
+     続けて押すキーの始まりと、ほかのキーの重なりも、ここで解く（15.11）。
   4. ファイルに書いた操作が自分の固定のキーを書いていなければ、一覧の後ろに足し、`fixed-kept` を出す。
 - 入力欄のある一覧（quick・find・pfind・goto）では、overlay の操作のうち Esc・Enter・↑・↓ と、⌘・⌃ の付いたキーだけが効く。ほかのキー（space・tab・←→・Home・End・PageUp・PageDown・delete、⌘・⌃ の無い文字）は入力欄に入る（D6）。overlay の操作にそういうキーを書いても、問題にはしない（ほかの一覧では効く）。
-- 問題の並び: ファイルの結果（preset の問題もここ。15.1）→ repeat の問題（15.5）→ 1・2・4 を操作ごとに表の順（知らない id は名前の順で最後）→ 3 の重なり。
-- 標準エラー（`log()`）: 起動のたびに `KEYMAP read=<readAs> path=<path|->` を 1 行。そのすぐ後に `KEYMAP preset=<fps|classic> from=<keys.json|default|scenario>` を 1 行（15.1）。path= は行の残り全部で、制御文字だけを `\u{XX}` にする（`KeyMap.shownPath`。40 字の切りはせず、空白はそのまま）。問題ごとに `KEYMAP problem=<code> id=<id|-> chord=<…> <文>`。chord の欄は、unknown-id・reserved・not-a-list は `-`、fixed・bad-chord・pointer-needs-cmd・pointer-mods は書いたままのキー、fixed-kept は残した固定のキーの正規形、conflict-default・conflict-file は重なったキーの正規形、ファイルの結果（unreadable・format・newer）は `id=- chord=-`。hold-cmd は書いたままのキー。bad-repeat は id が `repeat.<項目>` で chord が書いた値（数は短い形、ほかは JSON の形）、知らない項目は `id=repeat.<名前> chord=-`、object でない repeat と repeat-classic は `id=repeat chord=-`（15.5）。空の欄は `""`（`chord=""`）。1 件の問題は必ず 1 行で、id・chord の欄は 1 語になる。
+- 問題の並び: ファイルの結果（preset の問題もここ。15.1）→ repeat の問題（15.5）→ 1・2・4 を操作ごとに表の順（知らない id は名前の順で最後）→ 3 の重なり（続けて押すキーの重なりはその後で、keys.json の 2 つの重なりが先。15.11）。
+- 標準エラー（`log()`）: 起動のたびに `KEYMAP read=<readAs> path=<path|->` を 1 行。そのすぐ後に `KEYMAP preset=<fps|classic|vim> from=<keys.json|default|scenario>` を 1 行（15.1）。path= は行の残り全部で、制御文字だけを `\u{XX}` にする（`KeyMap.shownPath`。40 字の切りはせず、空白はそのまま）。問題ごとに `KEYMAP problem=<code> id=<id|-> chord=<…> <文>`。chord の欄は、unknown-id・reserved・not-a-list は `-`、fixed・bad-chord・pointer-needs-cmd・pointer-mods は書いたままのキー、fixed-kept は残した固定のキーの正規形、conflict-default・conflict-file は重なったキーの正規形、ファイルの結果（unreadable・format・newer）は `id=- chord=-`。hold-cmd は書いたままのキー。bad-repeat は id が `repeat.<項目>` で chord が書いた値（数は短い形、ほかは JSON の形）、知らない項目は `id=repeat.<名前> chord=-`、object でない repeat と repeat-classic は `id=repeat chord=-`（15.5）。空の欄は `""`（`chord=""`）。1 件の問題は必ず 1 行で、id・chord の欄は 1 語になる。
 - 書いたまま出す文字（読めないキー、知らない名前。`KeyMap.shown`）: 制御文字（`CharacterSet.controlCharacters`）と空白は `\u{XX}`（16 進の大文字、2 桁以上）にし、40 文字を超えれば 40 文字までで切って `…` を付ける（`\u{XX}` の途中では切らない）。知らせの文と、標準エラー・`VERIFY keymap problem=…` の id・chord の欄の両方。例: `ctrl+\u{20}a\u{01}bbbbbbbbbbbbbbbbbbb…`（次の `\u{01}` が 40 字目にまたがるので、その手前で切る）、`board\u{20}toggle`。
 - 問題の文（キーはラベルで書く。読めないキーは書いたまま「」で囲む）:
 
@@ -1061,6 +1066,7 @@ fps では（15.2 の作り）: 01・11・12・13・14・31 の英字のグル�
 | bad-chord（⌥ だけの形を、押している間でない操作に。15.5） | tab.close には「opt」（修飾キーだけの形）は書けません。修飾キーだけの形は、押している間の操作だけに書けます。tab.close は既定のままにしています。 |
 | bad-chord（マウスのボタンを、窓の操作に。15.5） | overlay.close は窓の中の操作なので、マウスのボタン（「mouse3」）は書けません。窓が出ている間は、ボタンでは何もしません。overlay.close は既定のままにしています。 |
 | bad-chord（マウスのボタンを、canvas の操作に。15.5） | canvas.pageDown はキーでだけ動く操作なので、マウスのボタン（「mouse5」）は書けません。canvas.pageDown は既定のままにしています。 |
+| bad-chord（続けて押すキーを、書けない操作に。15.11） | overlay.close には続けて押すキー（「z z」）は書けません。書けるのは、ページで押した時に効く操作（docs/keys.md の効く所が global・review・board で、「押している間」でないもの）だけです。overlay.close は既定のままにしています。 |
 | pointer-needs-cmd | pointer.jump の「opt+click」は ⌘ を含まないので使えません。pointer.jump は既定のままにしています。 |
 | pointer-mods | pointer.zoom の「cmd+shift+wheel」は、マウスでは効かない修飾キー（⌃、ホイールでの ⇧）を含むので使えません。pointer.zoom は既定のままにしています。 |
 | hold-cmd（15.5） | chat.talk は押している間の操作なので、⌘ で始まるキー（「cmd+t」）は書けません。⌘ を押している間は、キーを離したことが届かないためです。chat.talk は既定のキーのままにしています。 |
@@ -1069,11 +1075,12 @@ fps では（15.2 の作り）: 01・11・12・13・14・31 の英字のグル�
 | fixed（?） | ? はキー一覧を出すキーなので、ほかの操作には使えません（history.forward）。 |
 | fixed-kept | ⌘Q は外せないので、残しています（app.quit）。（Esc・? も同じ形） |
 | conflict-default | w を tab.close に使うため、peek.open から外しました。 |
+| conflict-default（続けて押すキーの始まり。15.11） | g は「gg」（page.top）の始まりなので、board.toggle には使えません。board.toggle から外しました。 ／ Space を item.fold に使うため、Space で始まる「Space a」「Space d」「Space u」「Space p」 ほか 18 件は使えません。（外した操作が続く。1 つのキーで外した分は 1 件にまとめる） |
 | conflict-file | i が column.rail と column.nav の両方に指定されています。column.rail に使います。 |
 | bad-repeat（15.5） | keys.json の repeat の delay「0.01」は使えません。0.05〜2 秒の数で書いてください。delay は既定の 0.2 秒のままにしています。（fastAfter も秒の形。rate・fastRate は「keys.json の repeat の rate「"20"」は使えません。1 秒あたりの回数（1〜100）で書いてください。rate は既定の 20 回のままにしています。」の形。知らない項目は「keys.json の repeat に「speed」という項目はありません。この指定は使っていません。」、object でない repeat は「keys.json の repeat が { } で囲んだ形になっていません。繰り返しの速さは既定のままにしています。」） |
 | repeat-classic（15.5） | keys.json の repeat は fps の配置だけで効きます。classic では OS の繰り返しを使っています。 |
 
-- `?` の一覧の知らせ（`KeyHints.notice()`）: 問題が無ければ `[]`。あれば 1 行目が `keys.json について`、続けて `・<文>` を最初の 5 件まで、6 件以上なら `ほか <残りの数> 件`。`openHelp` は、空でなければ本文の前に置く（各行 `Pal.vOrangeText`・`Fonts.ui`、最後に空の行を 1 つ）。fps の時は、その上に配置の 1 行（15.1）。高さは本文から測る。
+- `?` の一覧の知らせ（`KeyHints.notice()`）: 問題が無ければ `[]`。あれば 1 行目が `keys.json について`、続けて `・<文>` を最初の 5 件まで、6 件以上なら `ほか <残りの数> 件`。`openHelp` は、空でなければ本文の前に置く（各行 `Pal.vOrangeText`・`Fonts.ui`、最後に空の行を 1 つ）。fps と vim の時は、その上に配置の 1 行（15.1）。高さは本文から測る。
 - 読めて問題が無ければ、画面には何も出さない（標準エラーの `KEYMAP read=ok` だけ。6 節の 6）。
 
 #### 3.5.7 マウス
@@ -2701,6 +2708,8 @@ VDUMP row 500 kind=excluded state=excluded bars=NNNN caption='検証対象外（
 20. 押している間の操作（15.5。純粋な表なので、1 の `VKEYMAP` の起動で出す）: `VDUMP begin VKEYMAP-hold` の `KEYHOLD` の行が `K-hold.txt`（手で書いたもの）と完全に一致する。`KeyGrid.holds` が、予約の行（I7 からは無い。I2 の 4 つのうち board.freeLook は I11 から、chat.wheel は I12 から、session.board は I6 から、chat.talk は I7 から本物の行なので、もとから本物）を本物にした（`KeyMap.apply` の `live`）メモリの上の表に、4 つの場合（fps の予定のキー、問題の出る書き方、重なり、classic）の bindings を当て、問題と、書いた id と focus.next・focus.prev・board.toggle・mode.tree の `KEYTABLE` の行を出し、続けて fps の予定のキーの表で、押した時の操作と押している間の操作（`KeyMap.press`）、⌥ だけ（`KeyMap.modifiersHold`）を引く。⌥ だけは、I11 から scope が board なので、構成図の文脈（`page.code.board`）で board.freeLook に合い、`page.nav.board`・`page.code.file`・`page.nav.none`・`overlay` では合わない（`-`）。 I7 から、チャットの入力欄（`page.chat.input`）の `mouse4` の押しで chat.talk を引く行（`KEYHOLD press page.chat.input mouse4 plain -> tap=- hold=chat.talk`）を足した（ボタンだけは入力欄でも global の押している間の操作を引く。15.10）。
 21. マウスのボタン（15.5）: `KEYMAP_MOUSE_INPUT`（fps。`Mouse6`・`shift+mouse8` の書き方、history.back の `mouse5` を tab.close へ、窓・canvas・pointer の操作のボタン、読めない `mouse2`・`cmd+mouse9`、board.freeLook の `mouse4`（I11 の前は予約の id の問題、I11 からは押している間の操作のボタン）。board.freeLook の `mouse4` は、I7 から fps の既定の chat.talk の `mouse4` と scope をまたいで重なるが、知らせず、chat.talk も持ったまま（3.5.6 の 3、D12。構成図では board.freeLook が先に見つかる）。I11b の予約の押している間の操作の `mouse8`（予約の id の問題 `reserved`。chat.wheel・session.board・chat.talk と移した）は、I7 で予約の操作が無くなったので外した。予約の道は試験の空き）で files の段を起動し、`VERIFY keymap` の行と、書いた id と history.back・chat.talk（scope をまたいで残る既定）の `KEYTABLE` の行が `K-mouse.txt` と完全に一致する。入力のバイトが変わらない。
 22. fps の繰り返しの速さ（15.5）: `KEYMAP_REPEAT_FILES` の 4 つ（fps で全部の項目が範囲の中、fps で範囲の外・文字・true・知らない名前と上の端の値と綴りを誤った id、fps で object でない repeat、classic で repeat）で repeat の段を起動し、名前、`VERIFY keymap` の行、`KEYTIMING` の行、標準エラーの `KEYMAP` の行を続けたものが `K-repeat-fps.txt` と完全に一致する。入力のバイトが変わらない。
+23. vim（15.11）: `KEYMAP_VIM_INPUT`（preset vim だけ）で vim の段を起動する。グリッド・表・文言・印の文言が `K-vim-grid.txt`・`K-vim-table.txt`・`K-vim-text.txt`・`K-vim-probe.txt` と、`KEYSEQ` の行（キーの受け口だけ: 最後まで合った時・途中でやめた時・押し続けた時・ほかの場所）が `K-vim-seqs.txt` と、`KEYLIVE` と `SEQ` の行（窓を通した時: 帯の文、フォーカスと窓とマウス、待つ間に来た文、別のレビューに替わった時、待つ間に止まった行、2 つ続けたプロジェクトの切り替え、半画面（折り返したページとホイールの後も）、折りたたみ、セッションの一覧）が `K-vim-live.txt` と完全に一致する。README の vim の表が一覧の行と同じ。
+24. 続けて押すキーの書き方（15.11）: `KEYMAP_SEQS_FILES` の 3 つ（classic で、書ける形・書けない形・重なり。vim で、単独のキーを書いて既定の続けて押すキーが外れる形。vim で、keys.json の 2 つが重なり、外れた方のために既定が外れない形）で files の段を起動し、`VERIFY keymap` の行と、書いた id と board.toggle・item.fold・noise.toggle・page.top・jump.binding の `KEYTABLE` の行が `K-seqs.txt` と完全に一致する。
 - 消すのは、自分が作った入力のファイル（`build/verify-out/keymap/` の下）と statedir の keys.json と、各段の prefs.json だけ（`os.remove`。files の fifo・link も。フォルダは消さない）。T18 の errors と statedir の段は KEYMAP の行を見る。REVIEW の確かめは `KEYMAP read=off path=-` と `KEYMAP preset=classic from=scenario` の 2 行だけを通す（04 の 13。15.1）。
 
 ## 12. 要試作
@@ -3227,15 +3236,15 @@ VDUMP row 500 kind=excluded state=excluded bars=NNNN caption='検証対象外（
 
 ### 15.1 2 つの配置（I1）
 
-- 既定のキーの組を 2 つ持つ。今までの **classic** と、左手を WASD に置く **fps**（`KeyPreset`）。表（3.5.2）の各行は classic の既定を持ち、fps で違う時だけ fps の既定（`KeyDef.fps`）を持つ。固定のキー（⌘Q・Esc・?）は両方で同じ。
+- 既定のキーの組を 2 つ持つ。今までの **classic** と、左手を WASD に置く **fps**（`KeyPreset`。3 つ目の vim は 15.11）。表（3.5.2）の各行は classic の既定を持ち、fps で違う時だけ fps の既定（`KeyDef.fps`）を持つ。固定のキー（⌘Q・Esc・?）は両方で同じ。
 - **既定の fps は I-default で有効にする。** それまでは、keys.json が無く、シナリオでもない起動の配置も classic（`KeyPreset.launchDefault`。この 1 行だけが既定を決める。起動の道は `KeyPreset.forLaunch` を通る）。main に入るたびに依頼者のアプリを入れ替えるので、途中で fps が既定になると、後のコミットで入る操作（番号・`q`・`⇧WASD` など）のキーが空いたまま、毎日の配置が替わってしまうため。I-default では、この定数と、期待の行（`K-preset.txt` の `KEYPRESET launch-default=` と `KEYPRESET launch scenario=0 read=off -> … from=default` の 2 行）と、README の 3 か所（「既定のキー」の冒頭の「書かない時は classic です。」、見出し `### classic（preset を書かない時）`、「キーの設定」の `preset` の行の「書かない時は classic です。」）だけを替える。ソースで替わるのは `launchDefault` の 1 行だけ。I-default で有効にした（`launchDefault` は `.fps`。keys.json の `preset` があればそちらが先で、シナリオの既定は classic のまま。README の fps の見出しに「preset を書かない時」を移した。09 の V6-37）。
 - 選び方（`KeyPreset.choose(def:scenario:read:written:)`。純粋な関数で、T18 の 17 の `KEYPRESET` の表で見る）:
-  - keys.json を読めて（`read=ok`）、いちばん外の `"preset"` が `"fps"` か `"classic"` なら、それ（出どころ `keys.json`）。
+  - keys.json を読めて（`read=ok`）、いちばん外の `"preset"` が `"fps"`・`"classic"`・`"vim"` のどれかなら、それ（出どころ `keys.json`）。
   - それ以外は既定。シナリオでは classic（出どころ `scenario`。今のシナリオのキーは全部 classic で書いてあるので、シナリオの既定は I-default の後も classic）。シナリオでなければ `launchDefault`（出どころ `default`）。
-  - `"preset"` が `"fps"`・`"classic"` でない時（大文字の `"FPS"`、空の文字、数・`null`・配列・object も）は、keys.json の問題 `preset` を、問題の並びの先頭に出し、既定を使う。chord の欄は、文字なら書いたまま（`KeyMap.shown`）、文字でなければ `-`。文は「キーの設定（keys.json）の preset「…」はこの版にありません。<既定の配置> の配置を使っています。」（文字でないものは JSON の形）。
+  - `"preset"` が配置の名前でない時（大文字の `"FPS"`、空の文字、数・`null`・配列・object も）は、keys.json の問題 `preset` を、問題の並びの先頭に出し、既定を使う。chord の欄は、文字なら書いたまま（`KeyMap.shown`）、文字でなければ `-`。文は「キーの設定（keys.json）の preset「…」はこの版にありません。<既定の配置> の配置を使っています。」（文字でないものは JSON の形）。
   - 読めなかった keys.json（unreadable・format・newer）の preset は見ない。
   - `bindings` は、選んだ配置の既定の上に、今と同じ決まり（3.5.6）で当てる。重なりの問題の文のキーのラベルも、その配置のもの。
-- 標準エラー: `KEYMAP read=…` のすぐ後に、どの起動でも `KEYMAP preset=<fps|classic> from=<keys.json|default|scenario>` を 1 行。シナリオで keys.json を読まない起動の標準エラーは、`KEYMAP read=off path=-` と `KEYMAP preset=classic from=scenario` の 2 行（T18 の 12、`tools/review-fixture.py` の標準エラーの確かめ）。
+- 標準エラー: `KEYMAP read=…` のすぐ後に、どの起動でも `KEYMAP preset=<fps|classic|vim> from=<keys.json|default|scenario>` を 1 行。シナリオで keys.json を読まない起動の標準エラーは、`KEYMAP read=off path=-` と `KEYMAP preset=classic from=scenario` の 2 行（T18 の 12、`tools/review-fixture.py` の標準エラーの確かめ）。
 - fps の既定は、I-fps-design の 2.1〜2.4 の fps の列のうち、今ある操作のもの。まだ無い操作（session・chat.talk など。file・tab は I3、app は I4、attention.next は I8 で入った。15.3・15.4）へ移るキーは、その操作のコミットまでどの操作にも付けない（fps では classic から外れるだけになる）。fps で classic と違う既定:
 
 | id | classic | fps |
@@ -3287,7 +3296,7 @@ VDUMP row 500 kind=excluded state=excluded bars=NNNN caption='検証対象外（
 - ラベル: fps では ⇧ 付きの英字を `⇧W` と書く（3.5.3）。
 - 文言（3.5.5）:
   - fps では、上・下の組を上・下の順にする: 一覧の窓の案内（`↑↓ / w s`）、`?` の 01 の行（`↑↓ w s`。左・右は `← → a d`（15.2）。fps の行番号は 15.2 の並び。classic では 04 の行）、構成図の案内（`↑↓ w s → 部品を選ぶ`）。最初のキーに戻る時も上・下の順。classic は今のまま（`j k`）。
-  - `?` の一覧のいちばん上に、fps の時だけ「キーの配置: fps（keys.json の preset で classic に戻せます）」の 1 行（`KeyHints.presetLine`、`Pal.comment`）。その下に keys.json の知らせ（3.5.6）、空の行、一覧。classic では出さない。
+  - `?` の一覧のいちばん上に、fps の時は「キーの配置: fps（keys.json の preset で classic に戻せます）」、vim の時は「キーの配置: vim（keys.json の preset で fps・classic に替えられます）」の 1 行（`KeyHints.presetLine`、`Pal.comment`）。その下に keys.json の知らせ（3.5.6）、空の行、一覧。classic では出さない。
   - 一覧の並びと、fps の行の作り（押せるキーが「—」に見えないようにする）は 15.2（I1b）。
 - README の「既定のキー」は、`### fps` と `### classic` の 2 つの表。どちらも、その配置の `?` の一覧の行（`KeyHints.helpRows()`。AI の印の 2 行を除く）と同じで、T18 の 18 が行ごとに確かめる。
 - 試験: classic の期待のファイルは変えない（`K-errors-stderr.txt` に配置の行を足しただけ）。fps は T18 の 17〜19（11.2）。
@@ -3355,7 +3364,7 @@ I-fps-design の 3.1 の作り（`Sources/FileStep.swift`）。新しい操作�
 
 I-fps-design の 3.2。`Sources/Places.swift`。
 
-- **プロジェクトを替える（project.next・project.prev）**: fps は `⇧⌘D`・`⇧⌘A` と `}`・`{`、classic は `}`・`{`（どちらも I1 から）。並びは viz の並び（`projects`）で、端では回る。繰り返さない（`repeats` を付けない）。押すとすぐ、見出しの名前を替える（`pendingProject`）。ページの読み込み（`selectProject`）は、最後に押してから 0.3 秒何も押さなかった時に、最後に選んだプロジェクトだけ（`VSettle`。続けて押した時に通り過ぎたプロジェクトは読み込まない）。プロジェクトの一覧の窓の `}`・`{` も同じ道を通る（窓を閉じてから押したことになる）。一覧の窓で選んだ時は、待っている切り替えを取り消して、すぐ替える。一覧の窓で今のプロジェクトを選び直した時は、入り直さない（最後のページを開き直さないので、カーソルは動かない。I4b）。
+- **プロジェクトを替える（project.next・project.prev）**: fps は `⇧⌘D`・`⇧⌘A` と `}`・`{`、classic は `}`・`{`（どちらも I1 から）。並びは viz の並び（`projects`）で、端では回る。繰り返さない（`repeats` を付けない）。押すとすぐ、見出しの名前を替える（`pendingProject`）。ページの読み込み（`selectProject`）は、替えるキーを最後に押してから 0.3 秒後に（間にほかのキーを押しても延びない）、最後に選んだプロジェクトだけ（`VSettle`。続けて押した時に通り過ぎたプロジェクトは読み込まない）。プロジェクトの一覧の窓の `}`・`{` も同じ道を通る（窓を閉じてから押したことになる）。一覧の窓で選んだ時は、待っている切り替えを取り消して、すぐ替える。一覧の窓で今のプロジェクトを選び直した時は、入り直さない（最後のページを開き直さないので、カーソルは動かない。I4b）。
 - **今のアプリ（`appNow()`）**: アプリは画面の一覧の行と同じ単位（jui.config.json のあるフォルダ。`Project.apps`）。次の順で決める。
   1. `app.next`・`app.prev` で選んで、読み込みを待っているアプリ（`pendingApp`）。
   2. 開いているページのアプリ（構成図・部品の詳細はそのアプリ、ファイルは `p.app(for:)`）。今のプロジェクトのタブの時だけ。
@@ -3377,7 +3386,7 @@ I-fps-design の 3.2。`Sources/Places.swift`。
   - シナリオでは、`--state-dir` がある時だけ読み書きする（prefs.json と同じ）。`tools/run-verify.py` の ui の起動と `tools/measure.py` は、prefs.json と同じく、起動の前に places.json を消す（プロジェクトを替えたシナリオの後の起動で、最後のページが開かないように）。
 - **続けて押した時（`VSettle`）**: 押すたびに待ちを 0.3 秒に戻し、最後に押した仕事だけを残す。待っている間にプロジェクトを一覧の窓で選んだ時は、その仕事を捨てる。シナリオでは時計を差し替える（`fakeNow`。タイマーを使わず、`advance(_:)` で進めた時に期限の来た仕事を行う）。
 - **待っている切り替えを取り消す時（`cancelSwitch`。I4b）**: 待ちを捨て、`pendingProject`・`pendingApp` を消して、見出しを今のプロジェクトとアプリに戻す。
-  - 押した時と違うページが出た時（`docChanged`。押した時に出ていたページ `switchFromDoc` と比べる。切り替えそのものが開くページは、待ちが終わってから開くので取り消さない）。
+  - 押した時と違うページが出た時（`docChanged`。押した時に出ていたページ `switchFromDoc` と比べる。切り替えそのものが開くページは、待ちが終わってから開くので取り消さない。使う人が開いたのでないページ（`navQuiet`。一つ前に替えたプロジェクトの読み込みが終わって出た最後のページ、作り終わったレビューなど）も取り消さない。`]p ]p` の 2 つ目の `p` の後に、1 つ目のプロジェクトのページが出る時がある）。
   - 窓（`present`。プロジェクトの一覧・ファイルを開く・キーの一覧など）か、送信・マージの確認の窓（`presentConfirm`）が出た時。
   - ウィンドウを閉じる時（`windowWillClose`）。
   - そのうえ、待ちが終わった時に窓・確認の窓・その準備（`actions.busy`）のどれかがあれば、何もしない（見出しを戻すだけ）。
@@ -3595,3 +3604,32 @@ I-fps-design の P7。仕様は build/reports/req/I10-spec.md（設計書と違�
 - **許可**（`TalkPermissions`。シナリオは偽）: 起動の時には聞かない。初めて 0.3 秒押し続けた時にマイクの許可を OS に聞き（その回は聞き取らず、帯に「許可したら、もう一度押してください。」。許可の窓でフォーカスが移っても取り消しにしない）、マイクを許可した後の次の押しで音声認識の許可を同じく聞く。0.3 秒より前に離せば聞かない（⌥ だけの源でも。改め 3-8）。断られていれば警告音と、システム設定の「プライバシーとセキュリティ」を案内する文（設定を開くボタンは置かない）。Info.plist に NSMicrophoneUsageDescription・NSSpeechRecognitionUsageDescription。build.sh は `-framework AVFoundation -framework Speech` をつなぐ（配置先 14.0 のまま。macOS 26 の物は weak で引く）。
 - **帯**（`TalkBandView`）: ページ（コードの面）の下の中央に重ねる（レイアウトは動かさない。幅は文の長さに合わせて 320〜720。spec のページで右の欄が開いている時は、ページの幅から右の欄の幅を引いた所の中央に置き、その幅 −80 を上限にする（右の欄の下のボタンにかからない。later-b））。左から、マイクの記号、「聞き取り中 0:04」→「文字にしています…」、音の大きさの 5 本の棒、「→ <name> · 離すと送る」、聞き取り途中の文（長ければ頭を省く）、「Esc で取り消す」。終わった後 2 秒だけ結果の文。音は警告音だけ。目のような形は使わない。クリックは下へ通す（`hitTest` は nil）。動かす・閉じるは無い。
 - **ヘルプ**: chat.talk の行（キーの欄「t マウスのボタン 4 を押している間」、説明「話して、離すと送る（Esc で取り消す）」）と、ボタンがある時の注（KEYTEXT `help.talkWhileMoving`: 動きながら話す時はボタンを使う）。README の fps の表、classic の注、許可と設定の段落。
+
+### 15.11 vim の配置と、続けて押すキー
+
+配置を足す計画（手元だけの `docs/plans/`。git には入れない）の段階 1。キーを順に押す形（`gg`・`]c`・`Space p`）の受け口を作り、3 つ目の配置 **vim** を足した。classic と fps の既定は変えない。既定の配置は fps のまま。emacs・wordstar は後の段階。
+
+- **配置**: `KeyPreset.vim`。表の行は classic の既定を持ち、vim で違う時だけ `KeyDef.vim` を持つ。もとは classic で、vim の動きのキーと、それに押し出される操作だけを動かす。一覧は `docs/keys.md` と README。
+  - `g`・`z`・`[`・`]`・Space・Ctrl-W は続けて押すキーの始まりなので、単独ではどの操作にも付けない。
+  - 数字だけのキーは空けておく（`10j` のような回数を後で入れるため。0 は行頭）。セッションの番号は Space と数字、チェーンの枠は ⌘ と数字。
+  - レビューの判断は Space a・Space d・Space u。1 つのキー（classic の a・d・u）のままだと、`za` の z や Ctrl-D・Ctrl-U の Ctrl を打ちそこねた時に、承認・差し戻し・保留になるため。
+  - 終了は ⌘Q だけ（`q` は窓を閉じる）。Ctrl-I と Tab は別のキーとして読む（`KeyEv` が Tab を keyCode で先に見る）。
+  - 押し続けた時の繰り返しは、classic と同じく OS のもの（`repeat` は fps だけ）。
+- **形**（`KeySeq`・`KeyBind`）: 操作のキーの一覧の 1 つの項目が、キー 1 つか、続けて押すキー。一覧は今と同じ「どれでもよいキー」。書けるのは review・board・global の、押している間でない操作だけ（一覧・確認の窓・入力欄では使えない）。使えるのはキーボードのキーだけで、Esc は入れられない。⌘Q を含むものと、`?` で始まるものは `fixed`。
+- **待つ間**（`KeyInput.waiting`）:
+  - 最後まで合った時だけ、その操作を 1 回行う。途中では何もしない。
+  - 時間切れは無い。時間で切ると、遅れて押した 2 つ目のキーが単独のキーとして効く（z の後の a など）。
+  - 続きに無いキーは警告音で、待ちをやめる。そのキーを別の操作として読み直さない。メニューが先に受けるキーはメニューのもので、通常の起動の ⌘Q は待つ間でも 1 回で終了する（D8）。メニューの無いシナリオでは ⌘Q も続きに無いキーで、もう一度押せば終了する。
+  - Esc はやめるだけ。マウスを押す・チャットの入力欄にフォーカスが移る・一覧や確認の窓が出る・アプリや窓を離れる・送信の準備中、でもやめる。マウスの押しは、やめた後にいつもどおり効く。
+  - 待つ間に、効くキーの違うページになった時（フォーカスがコードにあり、レビューか構成図が前に出た・前から消えた時。`KeyMap.sameKeys`）と、レビューや構成図が別のレビュー・構成図に替わった時（`KeyMap.ownKeys`・`KeyInput.pageChanged`）は、次のキーを取って警告音でやめる（見ていなかったページの承認などに効かないように。先にやめると、次のキーが単独で効いてしまう）。ファイルと差分のように同じキーが効くページの間や、フォーカスが一覧にある時は、フォーカスやプロジェクトが替わってもそのまま続ける。`]p ]p` を速く押すと、1 つ目の切り替え（0.3 秒。15.4）が 2 つ目の `]` と `p` の間に来るが、`p` は替わった先から次へ進む。
+  - 一覧で止まった行を開くこと（0.15 秒、`fileStepStop`・`fileStepReleased`）は、待つ間は延ばす。延ばさないと、`]f ]f` を速く押した時に、途中のファイルを開いてしまう。待ちが終われば、次の期限で開く（マウスの押しで終わった時は、15.3 のとおり開かない）。プロジェクト・アプリの切り替えは延ばさない（見出しは替わっているのに前のプロジェクトのままの時間が、いくらでも長くなるため）。
+  - 待つ間に来た知らせの文（セッションを追う（15.7）の文と、番号（15.6）の文）は、帯が続きのキーを出していて見えないので、待ちが終わった時に出し、その次のキーで消す。待つ前から出ていた文は、最初のキーで消す。
+  - OS の繰り返しは、途中のキーでも最後のキーでも数えない（`gg` は g を 2 回押した時だけ）。修飾だけの押しは待ちをやめない（⌥ だけの board.freeLook は始まらない）。
+  - 入力欄にフォーカスがある間は始まらないので、日本語の変換中のキーは取らない。
+- **表示**: 待つ間、ステータスバーの左は「g …  Esc でやめる   g 先頭へ   d バインディングへ   t 次のタブ   T 前のタブ」（`KeyHints.waiting`。操作の短い名前は `KeyHints.actionWords`。セッションの番号 10 個は「1〜9・0」にまとめる）。ラベルは、修飾の無い文字だけなら並べ（gg、]c）、ほかは空白で区切る（Space p、Ctrl-W w）。`?` の一覧・画面のヒントにも同じラベルで出る。一覧のいちばん下は、開く前に押した物なら「gg → page.top」、合わなかった時「gx → なし」。一覧を出している間は続けて押すキーは始まらないので、1 つずつ、ページで押した時の物を出す（始まりになるキーは「g … → 続くキーを待つ」、その次のキーは単独の操作）。
+- **重なり**（`KeyMap.seqConflicts`）: 続けて押すキーの始まりが、同じページで探す別のキー（単独のキー・押している間のキー・短い並び）と同じなら、両方は使えない。keys.json に書いた方が勝ち、両方書いたなら表で先の方が勝つ。両方が keys.json のものを先に解く（負けて外れるキーのために、配置の既定が外れないように）。文は 3.5.6。配置の既定どうしは `KEYCHECK sequences ok`、表示の名前の抜けは `KEYCHECK sequence-words ok` で見る。
+- **新しい操作**（classic・fps の既定は無し。どの配置でも keys.json で付けられる）:
+  - page.halfDown・page.halfUp: コードは見えている高さの半分だけ送り、カーソルは、画面の中の同じ高さに来た行へ移る（行数では数えない。折り返した行は何段にもなるため）。カーソルが見えていない時（ホイールで送った後）は、近い側の端にあるものとして数える（上の端にかかる長い行にカーソルがある時も、上の端）。段が 1 つも残らず隠れかけた行には付けず、その下の行にする。それ以上送れない端では、残りの分だけカーソルが動き、最後は最初・最後の行に着く。spec の表示と構成図は面だけ送り、選択は動かない。左の一覧・右の列は、見えている行の半分だけ選択が動く（行の高さは行ごとに違うので、見えている行を数える。左の一覧で開くのは ↑↓ と同じく止まった時）。
+  - fold.open・fold.close: 開いている・閉じている時は何もしない。一覧の fold.close は、閉じる物が無い行では、その行が入っているフォルダを選んで閉じる。
+  - session.list: 15.8 の一覧を、離しても閉じない形で開く。
+- **試験**: T18 の 23（`K-vim-*.txt`。グリッド・表・文言に加えて、`KEYSEQ` はキーの受け口だけ、`KEYLIVE` は窓を通した動き）と 24（`K-seqs.txt`。keys.json に書いた続けて押すキーの問題）、V2-46 の `VHELP-vim`。
