@@ -37,6 +37,7 @@ KEYTEXT overlay.find Enter で探す · n / ⇧N 次・前 · Esc 閉じる
 KEYTEXT overlay.pfind Enter で探す · 結果は ↑↓ と Enter · Esc 閉じる
 KEYTEXT overlay.goto Enter で移動 · Esc 閉じる
 KEYTEXT overlay.peek Esc 閉じる
+KEYTEXT overlay.helpScroll ↑↓ / w s で送る · Esc 閉じる
 KEYTEXT overlay.bind ↑↓ 選ぶ · Enter で開く · Esc 閉じる（いまは 1 件目を開いています）
 KEYTEXT overlay.vsession ↑↓ / w s で選ぶ · Enter で決める · Esc でやめる
 KEYTEXT overlay.sessions ↑↓ / w s で選ぶ · 1〜9・0 で跳ぶ · ⌥1〜⌥0 で番号を付ける · Enter で選ぶ · 離すと閉じる
@@ -179,6 +180,7 @@ KEYTEXT overlay.find «overlay.pick» で探す · «find.next:char» / «find.p
 KEYTEXT overlay.pfind «overlay.pick» で探す · 結果は «overlay.up:named»«overlay.down:named» と «overlay.pick» · «overlay.close» 閉じる
 KEYTEXT overlay.goto «overlay.pick» で移動 · «overlay.close» 閉じる
 KEYTEXT overlay.peek «overlay.close» 閉じる
+KEYTEXT overlay.helpScroll «overlay.up:named»«overlay.down:named» / «overlay.up:char» «overlay.down:char» で送る · «overlay.close» 閉じる
 KEYTEXT overlay.bind «overlay.up:named»«overlay.down:named» 選ぶ · «overlay.pick» で開く · «overlay.close» 閉じる（いまは 1 件目を開いています）
 KEYTEXT overlay.vsession «overlay.up:named»«overlay.down:named» / «overlay.up:char» «overlay.down:char» で選ぶ · «overlay.pick» で決める · «overlay.close» でやめる
 KEYTEXT overlay.sessions «overlay.up:named»«overlay.down:named» / «overlay.up:char» «overlay.down:char» で選ぶ · «overlay.slot1»〜«overlay.slot9»・«overlay.slot10» で跳ぶ · «overlay.assign1»〜«overlay.assign10» で番号を付ける · «overlay.pick» で選ぶ · 離すと閉じる
@@ -193,7 +195,7 @@ KEYTEXT help#07 «app.next»  «app.prev» | 次・前のアプリ
 KEYTEXT help#08 «session.slot1»〜«session.slot9»・«session.slot10» | 番号のセッションへ（もう一度ですぐ押すと入力欄へ）· «session.assign1»〜«session.assign10» で今の送り先をその番号に · «session.previous» 直前 · «session.nextWaiting» 次の回答待ち
 KEYTEXT help#09  | ⇧WASD で走っている途中は、⇧ を離してから数字を押す。よく話すセッションは、左手の届く 1〜4 に割り当てる
 KEYTEXT help#10 «session.board» を押し続ける | セッションの一覧
-KEYTEXT help#11 «chat.talk» マウスのボタン 4 を押している間 | 話して、離すと送る（Esc で取り消す）
+KEYTEXT help#11 «chat.talk» マウスのボタン 4 を押している間 | 話して、離すと送る（«input.cancel» で取り消す）
 KEYTEXT help#12  | 動きながら話す時は、マウスのボタン 4 を使う（«chat.talk» を押している間は «cursor.right:char» が押しにくいため）
 KEYTEXT help#13 «chat.toggle» | チャットの欄を開く・閉じる
 KEYTEXT help#14 «chat.send»  «chat.newline»  «chat.leave» | チャットの入力欄: 送る / 改行 / ページへ戻る · «chat.sendLeave» で送ってページへ · «chat.sendFromPage» でページから送る

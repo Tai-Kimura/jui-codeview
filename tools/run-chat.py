@@ -6273,6 +6273,54 @@ def tk_main(problems):
     need(problems, len(find(lines, "TALK no-script")) == 0, "T-TK no-script")
 
 
+@case("T-TK-LK")
+def tk_layouts(problems):
+    """03 15.12: emacs's Ctrl-G and wordstar's Ctrl-U (input.cancel) give up the words being spoken and chat.wheel's cards,
+    as Esc: M and V are held with their ⇧, so the key comes with ⇧ too. Nothing is sent, there or at the release; the
+    key is taken (no beep of page.cancel). fps has no such key: Ctrl-G while speaking leaves it speaking, and it is sent.
+    keys.json's q for input.cancel gives up on the page (also as Q, with ⇧M held), and is a letter in the chat's input"""
+    def run(preset: str, ch: str, code: int, talk: tuple[str, int, list]) -> list[str]:
+        t, tcode, tmods = talk
+        cancel = lambda n, kind: tk_ev(n, kind, ["ctrl", "shift"], ch.upper(), code)
+        steps = [{"do": "open"}, {"do": "target", "id": SID}, {"do": "close"},
+                 tk_at("lk0", 0), tk_say("取り消す文", "取り消す"), tk_ev("lk1-shift", "flags", tmods), tk_ev("lk1-down", "down", tmods, t, tcode),
+                 tk_at("lk1-1s", 1), cancel("lk1-cancel", "down"), cancel("lk1-cancel-up", "up"), tk_at("lk1-2s", 2),
+                 tk_ev("lk1-up", "up", tmods, t, tcode), tk_ev("lk1-noshift", "flags", []), tk_at("lk1-after", 5),
+                 *wh_press("lk2"), wh_ev("lk2-cancel", "down", ["ctrl", "shift"], ch.upper(), code),
+                 wh_ev("lk2-cancel-up", "up", ["ctrl", "shift"], ch.upper(), code), *wh_let_go("lk2-up")]
+        return wh_run("lk-" + preset, steps, keys_json={"format": "jui-codeview-keys", "version": 1, "preset": preset})[0]
+    for preset, ch, code in (("emacs", "g", 5), ("wordstar", "u", 32)):
+        lines = run(preset, ch, code, ("M", 46, ["shift"]))
+        tk_check(problems, f"T-TK-LK {preset}", lines, [
+            ("lk1-1s", dict(run="1", sent="0")),
+            ("lk1-cancel", dict(run="0", sent="0", beep="0", band=json.dumps("取り消しました。", ensure_ascii=False))),
+            ("lk1-after", dict(run="0", sent="0", beep="0"))])
+        wheel = {n: next((l for l in lines if l.startswith(f"VWHEEL {n} ")), "") for n in ("lk2", "lk2-cancel", "lk2-up-noshift")}
+        got = {n: (field(l, "open"), field(l, "sent"), field(l, "beep")) for n, l in wheel.items()}
+        need(problems, got == {"lk2": ("1", "0", "0"), "lk2-cancel": ("0", "0", "0"), "lk2-up-noshift": ("0", "0", "0")}, f"T-TK-LK {preset} cards {got}")
+        need(problems, not any(l.startswith("CHAT send ") for l in lines), f"T-TK-LK {preset} sends")
+        hint = f"Ctrl-{ch.upper()} で取り消す"
+        need(problems, hint in next((l for l in lines if l.startswith("TALK lk1-1s ")), ""), f"T-TK-LK {preset}: the band without {hint}")
+    lines = run("fps", "g", 5, ("t", 17, []))
+    tk_check(problems, "T-TK-LK fps", lines, [("lk1-cancel", dict(run="1", sent="0")), ("lk1-up", dict(run="0", sent="1"))])
+    say = lambda n, at: [tk_at(n + "-0", at), tk_say("取り消す文", "取り消す", holdFinal=True), tk_ev(n + "-down", "button", button=4),
+                         tk_at(n + "-1s", at + 1), tk_ev(n + "-up", "buttonUp", button=4)]
+    q = lambda n, ch, mods: [tk_ev(n, "down", mods, ch, 12), tk_ev(n + "-up", "up", mods, ch, 12)]
+    steps = [{"do": "open"}, {"do": "target", "id": SID}, {"do": "focusTo", "which": "page"}, *say("lk3", 0), *q("lk3-q", "q", []),
+             *say("lk4", 10), *q("lk4-q", "Q", ["shift"]), {"do": "focusTo", "which": "input"}, *say("lk5", 20), *q("lk5-q", "q", []),
+             tk_ev("lk5-g", "down", ["ctrl"], "g", 5)]
+    lines = wh_run("lk-own", steps, keys_json={"format": "jui-codeview-keys", "version": 1, "preset": "emacs",
+                                               "bindings": {"input.cancel": ["q", "ctrl+g"]}})[0]
+    tk_check(problems, "T-TK-LK q", lines, [
+        ("lk3-up", dict(run="2", sent="0")), ("lk3-q", dict(run="0", sent="0", focus="page")),
+        ("lk4-up", dict(run="2", sent="0")), ("lk4-q", dict(run="0", sent="0")),
+        ("lk5-up", dict(run="2", sent="0", focus="input")), ("lk5-q", dict(run="2", sent="0", focus="input")), ("lk5-g", dict(run="0", sent="0"))])
+    # the band names the key that cancels where the focus is
+    for n, hint in (("lk3-1s", "q で取り消す"), ("lk5-1s", "Ctrl-G で取り消す")):
+        line = next((l for l in lines if l.startswith(f"TALK {n} ")), "")
+        need(problems, "  " + hint in line, f"T-TK-LK q: the band at {n} without {hint}: {line[:300]}")
+
+
 @case("T-RC")
 def rc_gate(problems):
     """05 11.3 (a): the scenario REC (the video's frames) sends only, and only when its sandbox holds the fake viz's

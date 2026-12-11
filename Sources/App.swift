@@ -94,6 +94,8 @@ final class MainWindow: NSWindow {
         // 03 15.11: a mouse's press gives a waiting sequence up, then acts as ever (after followDoor, which keeps the
         // follow's word that came while it waited)
         if e.type == .leftMouseDown || e.type == .rightMouseDown || e.type == .otherMouseDown { controller?.endSequence("mouse") }
+        // 15.12: a click after a search: find.forward opens the window again (the other buttons count in handleInput)
+        if e.type == .leftMouseDown || e.type == .rightMouseDown { controller?.pressNo += 1 }
         if let c = controller {
             switch e.type {
             case .keyDown, .keyUp:
@@ -155,6 +157,33 @@ final class MainWindow: NSWindow {
 }
 
 final class Flipped: Plate {}
+
+/// 03 15.12: the keys that go on with a waiting sequence, over the status bar, when its line has no room for them
+/// (MainController.seqBandUpdate): each key with its words whole, row after row. Clicks go to what is under it
+final class SeqBand: NSView {
+    var items: [NSAttributedString] = [] { didSet { needsDisplay = true } }
+    static let rowH: CGFloat = 20, gap: CGFloat = 18, side: CGFloat = 12
+    override var isFlipped: Bool { true }
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    /// each item's place at a width
+    func places(_ width: CGFloat) -> [NSPoint] {
+        var x = Self.side, y: CGFloat = 6
+        return items.map { i in
+            let w = ceil(i.size().width)
+            if x > Self.side, x + w > width - Self.side { x = Self.side; y += Self.rowH }
+            defer { x += w + Self.gap }
+            return NSPoint(x: x, y: y)
+        }
+    }
+    func rows(_ width: CGFloat) -> Int { Set(places(width).map(\.y)).count }
+    func height(_ width: CGFloat) -> CGFloat { CGFloat(rows(width)) * Self.rowH + 12 }
+    override func draw(_ dirty: NSRect) {
+        Pal.bgCur.setFill(); bounds.fill()
+        Pal.chromeLine.setFill(); NSRect(x: 0, y: 0, width: bounds.width, height: 1).fill()
+        for (i, p) in zip(items, places(bounds.width)) { i.draw(at: NSPoint(x: p.x, y: p.y + (Self.rowH - i.size().height) / 2)) }
+    }
+    override func viewDidChangeEffectiveAppearance() { needsDisplay = true }
+}
 
 /// 11 1.1: a button in the top row that hides or shows a side column (the symbol in Pal.fg while the column is shown,
 /// in Pal.comment while it is hidden; the ground turns Pal.bgCur under the pointer)
@@ -357,6 +386,15 @@ final class Overlay: Plate, NSTableViewDataSource, NSTableViewDelegate, NSTextFi
     /// called last by closeOverlay (05 6.3: the session list hands the confirmation dialog back)
     var onDismiss: (() -> Void)?
     var contentHeight: CGFloat = 0
+    /// 03 15.12: the key list's text (its rows, contentHeight) in a window lower than it: what is over, and how far it is
+    /// scrolled (↑↓ by 40 pt, the wheel)
+    private let bodyClip = Flipped()
+    var bodyOver: CGFloat { kind == "help" && contentHeight > 0 ? max(0, contentHeight - (bounds.height - 70)) : 0 }
+    var bodyScroll: CGFloat = 0 { didSet { if bodyScroll != oldValue { needsLayout = true } } }
+    func scrollBody(by d: CGFloat) { bodyScroll = max(0, min(bodyOver, bodyScroll + d)) }
+    override func scrollWheel(with e: NSEvent) {
+        if bodyOver > 0 { scrollBody(by: -e.scrollingDeltaY * (e.hasPreciseScrollingDeltas ? 1 : 15)) } else { super.scrollWheel(with: e) }
+    }
     /// I6 (03 15.8): the list's own row view (the session list's columns); nil: LineCell
     var cell: ((NSTableView, Int) -> NSView)?
     /// I6: a line over the list and one under it (the session list's 「viz につながりません…」 and its note line); each
@@ -396,7 +434,9 @@ final class Overlay: Plate, NSTableViewDataSource, NSTableViewDelegate, NSTextFi
         addSubview(titleLabel)
         body.isHidden = true
         body.isSelectable = true
-        addSubview(body)
+        bodyClip.color = .clear; bodyClip.layer?.masksToBounds = true
+        bodyClip.addSubview(body)
+        addSubview(bodyClip)
         if let input {
             input.placeholderString = placeholder
             input.font = Fonts.code
@@ -451,7 +491,9 @@ final class Overlay: Plate, NSTableViewDataSource, NSTableViewDelegate, NSTextFi
     override func layout() {
         super.layout()
         titleLabel.frame = NSRect(x: 16, y: 10, width: bounds.width - 32, height: 20)
-        body.frame = NSRect(x: 16, y: 40, width: bounds.width - 32, height: bounds.height - 70)
+        bodyClip.frame = NSRect(x: 16, y: 40, width: bounds.width - 32, height: bounds.height - 70)
+        bodyClip.isHidden = body.isHidden                         // a list's rows are under it
+        body.frame = NSRect(x: 0, y: -min(bodyScroll, bodyOver), width: bounds.width - 32, height: bounds.height - 70 + bodyOver)
         var y: CGFloat = 38
         if let input { input.frame = NSRect(x: 14, y: y, width: bounds.width - 28, height: 26); y += 34 }
         if !lead.isHidden { lead.frame = NSRect(x: 16, y: y, width: bounds.width - 32, height: 16); y += 22 }
@@ -481,6 +523,7 @@ final class Overlay: Plate, NSTableViewDataSource, NSTableViewDelegate, NSTextFi
     func controlTextDidChange(_ n: Notification) { if let f = filter, let input { setItems(f(input.stringValue)) } }
     func move(_ d: Int) {
         if let l = content as? LegendView { l.scroll(by: CGFloat(d) * 40); return }
+        if bodyOver > 0 { scrollBody(by: CGFloat(d) * 40); return }
         guard !items.isEmpty else { return }
         let r = max(0, min(items.count - 1, table.selectedRow + d))
         table.selectRowIndexes(IndexSet(integer: r), byExtendingSelection: false); table.scrollRowToVisible(r)
@@ -627,6 +670,35 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     var wideSaved: (Bool, Bool)?
     var seenMap: [String: String] = [:]
     var findTerm = ""
+    /// 03 15.12: the presses so far (keys but their repeats, a sequence as one, buttons, clicks), and the press and the page
+    /// of the last search that found something: page.cancel right after it goes back to where it began; on: it was one of
+    /// find.forward and find.backward, and the next press of one of them goes on from it
+    var pressNo = 0
+    var searched: (press: Int, page: String?, from: SearchStart, on: Bool)?
+    let seqBand = SeqBand(frame: .zero)          // 03 15.12: a waiting sequence's keys the status bar has no room for
+    var seqTimer: Timer?
+    /// where a search began: the caret, the scroll and the line at the top; or the figure's selection, scroll (at its
+    /// scale), folds and the part its arrows take back (11 5h.5). page.cancel goes back there; and the document it is in
+    struct SearchStart {
+        weak var doc: CodeDoc?
+        weak var figure: SpecVisual?
+        let range: NSRange, scroll: NSPoint, top: (line: Int, off: CGFloat)?
+        let item: Int?, offset: NSPoint, scale: Int, folded: Set<Int>, lastPick: String?
+        init(_ code: CodePane) {
+            doc = code.current; figure = code.specOn?.v
+            range = code.text.selectedRange(); scroll = code.scroll.contentView.bounds.origin
+            top = figure == nil ? code.topLine() : nil
+            item = figure?.sel; offset = NSPoint(x: figure?.offsetX ?? 0, y: figure?.offsetY ?? 0); scale = VZoom.pct
+            folded = figure?.folded ?? []; lastPick = figure?.verify?.lastPick
+        }
+        /// itself, or nil when that page is not in front, or was built again (its items and its lines are others)
+        func still(_ code: CodePane) -> SearchStart? {
+            guard let doc, doc === code.current, figure === code.specOn?.v else { return nil }
+            return figure != nil || NSMaxRange(range) <= (code.text.string as NSString).length ? self : nil
+        }
+    }
+    /// the page in front, by its tab's key and its project (nil: none)
+    var frontPage: String? { code.current.map { $0.pageKey + "|" + ($0.projectId ?? "") } }
     var timers: [Timer] = []
     var lastVizPoll = Date.distantPast
     var reliefTimer: Timer?
@@ -781,9 +853,11 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         chat.frame = NSRect(x: 0, y: b.height - 22 - ch, width: b.width, height: ch)
         layoutNav()
         scrim.frame = root.bounds
-        if let o = overlay { o.frame = o.bottomRows.map { bottomListFrame(o, rows: $0) } ?? overlayFrame(o) }
+        if let o = overlay, o.kind == "help" { fitHelp(o) }
+        else if let o = overlay { o.frame = o.bottomRows.map { bottomListFrame(o, rows: $0) } ?? overlayFrame(o) }
         if let cf = confirm { cf.frame = confirmFrame(cf) }
         feedPlace()                                                   // I10 (15.9 3)
+        seqBandUpdate()                                               // 15.12
     }
     func windowDidResize(_ n: Notification) { layoutRoot() }
     func layoutNav() {
@@ -1001,7 +1075,8 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         if chatTyping { s.add(VText.typing + "    ", Pal.mMod, Fonts.uiBold) }      // I5 (1): the left end
         // 03 15.11: while a sequence waits, its keys so far and the keys that go on, in place of the page's line
         if let w = input.waiting {
-            s.append(Self.waitingLine(w))
+            seqBandUpdate()                                           // 15.12: its keys over the bar: not here too
+            s.append(seqBand.superview != nil ? Self.waitingHead(w) : Self.waitingLine(w))
         } else if let d = code.current, d.isVerify {
             s.append(verifyStatus(d))
         } else if let d = code.current, let p = current {
@@ -1049,6 +1124,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
             }
         }
         if input.waiting != nil { putStatus(s); return }
+        seqBandUpdate()
         if vForeignNote { s.add("  ·  " + VText.foreignRefused, Pal.wait, Fonts.ui) }      // 12 2.1 (6i)
         if let n = vChatPlaceNote { s.add("  ·  " + n, Pal.wait, Fonts.ui) }                // 12 12 (I9)
         if let n = vFollowNote { s.add("  ·  " + n, Pal.wait, Fonts.ui) }                   // 03 15.7 (I13)
@@ -1058,10 +1134,40 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     }
     /// the line of a waiting sequence; how to give it up comes before the keys, which a narrow window cuts at the end
     static func waitingLine(_ w: KeyInput.Waiting) -> NSAttributedString {
-        let s = NSMutableAttributedString(), t = KeyHints.waiting(w)
-        s.add(t.keys, Pal.mMod, Fonts.uiBold); s.add("  Esc でやめる", Pal.comment, Fonts.ui)
-        for n in t.next { s.add("   ", Pal.comment, Fonts.ui); s.add(n.key, Pal.binding, Fonts.uiMono); s.add(" " + n.word, Pal.fg, Fonts.ui) }
+        let s = waitingHead(w)
+        for n in waitingItems(w) { s.add("   ", Pal.comment, Fonts.ui); s.append(n) }
         return s
+    }
+    static func waitingHead(_ w: KeyInput.Waiting) -> NSMutableAttributedString {
+        let s = NSMutableAttributedString()
+        s.add(KeyHints.waiting(w).keys, Pal.mMod, Fonts.uiBold); s.add("  \(KeyText.k(.inputCancel) ?? "Esc") でやめる", Pal.comment, Fonts.ui)
+        return s
+    }
+    /// each key that goes on with a waiting sequence and its words
+    static func waitingItems(_ w: KeyInput.Waiting) -> [NSAttributedString] {
+        KeyHints.waiting(w).next.map { n in
+            let s = NSMutableAttributedString()
+            s.add(n.key, Pal.binding, Fonts.uiMono); s.add(" " + n.word, Pal.fg, Fonts.ui)
+            return s
+        }
+    }
+    /// 03 15.12: the keys of a sequence waiting that the status bar's line has no room for, all of them over the bar in as
+    /// many rows as they take; not at once (0.4 s), so that a sequence typed through shows nothing. None waiting: gone
+    func seqBandUpdate() {
+        guard let w = input.waiting, Self.waitingLine(w).size().width > status.label.bounds.width - 4 else {
+            seqTimer?.invalidate(); seqTimer = nil
+            if seqBand.superview != nil { seqBand.removeFromSuperview() }
+            return
+        }
+        if seqBand.superview != nil { seqBandShow(); return }
+        if seqTimer == nil { seqTimer = uiTimer(0.4) { [weak self] in self?.seqTimer = nil; self?.seqBandShow(); self?.updateStatus() } }
+    }
+    func seqBandShow() {
+        guard let w = input.waiting else { return }
+        seqBand.items = Self.waitingItems(w)
+        let b = root.bounds, h = seqBand.height(b.width)
+        seqBand.frame = NSRect(x: 0, y: b.height - status.frame.height - h, width: b.width, height: h)
+        if seqBand.superview == nil { root.addSubview(seqBand) }
     }
     /// the status bar with its left line s
     private func putStatus(_ s: NSAttributedString) {
@@ -1672,7 +1778,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     func overlayFrame(_ o: Overlay) -> NSRect {
         let b = root.bounds
         let w: CGFloat = min(o.preferredWidth ?? 820, b.width - 80)
-        let h: CGFloat = o.fitsRows ? min(b.height - 120, o.rowsHeight) : o.kind == "legend" ? min(b.height - 80, o.contentHeight + 84) : (o.kind == "help" ? 640 : (o.kind == "peek" ? 420 : min(560, b.height - 120)))
+        let h: CGFloat = o.fitsRows ? min(b.height - 120, o.rowsHeight) : o.kind == "legend" ? min(b.height - 80, o.contentHeight + 84) : (o.kind == "help" ? (o.contentHeight > 0 ? min(b.height - 52, o.contentHeight + 84) : 640) : (o.kind == "peek" ? 420 : min(560, b.height - 120)))
         return NSRect(x: (b.width - w) / 2, y: 52, width: w, height: h)
     }
     func present(_ o: Overlay) {
@@ -1844,16 +1950,67 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         present(o)
     }
 
-    func openFind() {
-        let o = Overlay(kind: "find", title: "ファイル内を探す", withInput: true, placeholder: "語（大小を区別しない）", hintText: KeyHints.find)
+    /// the in-page find's window; up (15.12, find.backward): Enter searches up from the caret
+    func openFind(up: Bool = false) {
+        let o = Overlay(kind: "find", title: "ファイル内を探す" + (up ? "（上へ）" : ""), withInput: true, placeholder: "語（大小を区別しない）", hintText: KeyHints.find)
         o.input?.stringValue = findTerm
-        o.onSubmitText = { [weak self] s in self?.findTerm = s; self?.closeOverlay(); self?.findNext(1, fromStart: true) }
+        o.onSubmitText = { [weak self] s in self?.findTerm = s; self?.closeOverlay(); if up { self?.search(-1) } else { self?.search(1, fromStart: true) } }
         present(o)
         o.frame = NSRect(x: o.frame.minX, y: o.frame.minY, width: o.frame.width, height: 110)
     }
-    func findNext(_ dir: Int, fromStart: Bool = false) {
-        if let s = code.specOn { if !findTerm.isEmpty, !s.find(findTerm, fromStart ? 1 : dir) { appBeep() }; return }
-        guard !findTerm.isEmpty, let d = code.current else { return }
+    /// 03 15.12 (find.forward, find.backward; Emacs' Ctrl-S, Ctrl-R): pressed right after a search of theirs, in the page it
+    /// moved in, the next match down (1) or up (-1); else the find's window
+    func searchOn(_ d: Int) {
+        if justSearched?.on == true { search(d, on: true) } else { openFind(up: d < 0) }
+    }
+    /// the last search when it moved at the press before this one (or at this one), in the page in front
+    private var justSearched: (press: Int, page: String?, from: SearchStart, on: Bool)? {
+        searched.flatMap { $0.press >= pressNo - 1 && $0.page == frontPage ? $0 : nil }
+    }
+    /// the same in the find's window (overlay.findNext, overlay.findPrev): what is typed there is searched for at once. From
+    /// a match shown (a range selected) on to the next one, not to it again
+    func searchFrom(_ o: Overlay, _ d: Int) {
+        guard let t = o.input?.stringValue, !t.isEmpty else { appBeep(); return }
+        findTerm = t
+        closeOverlay()
+        search(d, fromStart: d > 0 && code.text.selectedRange().length == 0, on: true)
+    }
+    /// a search of the page (the window's Enter, find.next and find.prev, find.forward and find.backward), and where it
+    /// began, for page.cancel: the first one's place while they follow one another. on: find.forward and find.backward go on
+    /// from it without the window
+    func search(_ d: Int, fromStart: Bool = false, on: Bool = false) {
+        let here = justSearched?.from.still(code) ?? SearchStart(code)
+        searched = findNext(d, fromStart: fromStart) ? (pressNo, frontPage, here, on) : nil
+    }
+    /// 03 15.12 (page.cancel; Emacs' Ctrl-G): right after a search, back to the place it began at, when the page is still the
+    /// one it was made in (not built again: its items and lines are others); else, with the focus on the board, what
+    /// board.deselect does; else a beep
+    func pageCancel(onBoard: Bool) {
+        if let s = justSearched?.from.still(code) {
+            searched = nil
+            if let f = code.specOn, let v = f.v {
+                if v.folded != s.folded { v.folded = s.folded; v.layout(width: f.canvas.bounds.width) }      // a match in a fold opened them
+                if let i = s.item { f.select(i) } else { _ = verifyDeselect(); v.verify?.lastPick = s.lastPick }
+                f.needsLayout = true; f.layoutSubtreeIfNeeded()       // the pane under the page, as high as that item's again
+                // another scale since (a pinch, the wheel): the offsets were the other's, and the selection is in sight
+                if s.scale == VZoom.pct { f.canvas.setOffset(s.offset.y); f.canvas.setOffsetX(s.offset.x) }
+            } else {
+                code.text.setSelectedRange(s.range)
+                code.putLine(s.top?.line, off: s.top?.off ?? 0, at: s.scroll)
+            }
+        } else if !onBoard || !boardBack() { appBeep() }
+    }
+    /// 11 5h.4, 5i (E18), 5k: one layer a press: the right pane's part, else the selection, else the related-only filter;
+    /// false with none of them
+    func boardBack() -> Bool { verifyEndPanel() || verifyDeselect() || verifyRelatedOff() }
+    /// the next match down (1) or up (-1), round at the end; false: none (a beep), or nothing to look for
+    @discardableResult func findNext(_ dir: Int, fromStart: Bool = false) -> Bool {
+        if let s = code.specOn {
+            if findTerm.isEmpty { return false }
+            if s.find(findTerm, fromStart ? 1 : dir) { return true }
+            appBeep(); return false
+        }
+        guard !findTerm.isEmpty, let d = code.current else { return false }
         let ns = d.text as NSString
         let cur = code.text.selectedRange()
         var r: NSRange
@@ -1865,9 +2022,49 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
             r = ns.range(of: findTerm, options: [.caseInsensitive, .backwards], range: NSRange(location: 0, length: cur.location))
             if r.location == NSNotFound { r = ns.range(of: findTerm, options: [.caseInsensitive, .backwards]) }
         }
-        guard r.location != NSNotFound else { appBeep(); return }
+        guard r.location != NSNotFound else { appBeep(); return false }
         code.goTo(displayLine: d.lineIndex(forOffset: r.location), select: false)
         code.text.setSelectedRange(r)
+        return true
+    }
+
+    /// 03 15.12 (tab.list; Emacs' Ctrl-X b): the open tabs, the one shown last first and the one in front at the end, so that
+    /// Enter at once goes to the tab before; what is typed leaves those with it in their name, then those with it in
+    /// their path, then those with its letters in order in their name
+    func openTabs() {
+        guard !code.docs.isEmpty else { stepBeep(); return }
+        let front = code.current
+        let tabs = code.docs.filter { $0 !== front }.sorted { $0.visitedAt > $1.visitedAt } + code.docs.filter { $0 === front }
+        let o = Overlay(kind: "tabs", title: "開いているタブ", withInput: true, placeholder: "名前で絞り込む（\(tabs.count) 枚）", hintText: KeyHints.quick)
+        func rank(_ d: CodeDoc, _ q: String) -> Int? {
+            let name = d.title.lowercased()
+            if q.isEmpty || name.contains(q) { return 0 }
+            if d.rel.lowercased().contains(q) { return 1 }
+            var left = Substring(q)
+            for ch in name where ch == left.first { left.removeFirst() }
+            return left.isEmpty ? 2 : nil
+        }
+        let rows = { [weak self] (q: String) -> [OverlayItem] in
+            guard let self else { return [] }
+            let q = q.lowercased().trimmingCharacters(in: .whitespaces)
+            let hits = tabs.compactMap { d in rank(d, q).map { ($0, d) } }
+            return (0...2).flatMap { n in hits.filter { $0.0 == n }.map(\.1) }.map { d in
+                let owner = self.otherProjectTab(d) ? self.projects.first { $0.id == d.projectId }?.name ?? "" : ""
+                let dir = (d.rel as NSString).deletingLastPathComponent
+                let t = line([(d.title, d.generated ? Pal.gen : Pal.fg, Fonts.ui), (d === front ? "  いまのタブ" : "", Pal.comment, Fonts.uiSmall),
+                              (owner.isEmpty ? "" : "   " + owner, Pal.gen, Fonts.uiSmall), (dir.isEmpty ? "" : "   " + dir, Pal.comment, Fonts.uiSmall)], mid: 0)
+                // the tab, or its page and project: its document may have been built again while the list was up
+                return OverlayItem(title: t) { [weak self] in
+                    guard let self else { return }
+                    self.closeOverlay()
+                    if let i = self.code.docs.firstIndex(where: { $0.tab === d.tab || $0.pageKey == d.pageKey && $0.projectId == d.projectId }) { self.code.select(i) }
+                    else { self.stepBeep() }
+                }
+            }
+        }
+        o.filter = rows
+        o.setItems(rows(""))
+        present(o)
     }
 
     func openProjectFind() {
@@ -1896,12 +2093,25 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
 
     func openHelp() {
         let o = Overlay(kind: "help", title: "キー（両方の形で同じ）", withInput: false, hintText: KeyHints.closeOnly)
+        o.preferredWidth = helpWidth
+        fitHelp(o)
+        present(o)
+    }
+    /// 15.12: the key list's text, its height and its frame in the window as it is now (opened, the window's size, the last
+    /// input). Higher than the window, it scrolls (↑↓, the wheel), and its hint says so
+    func fitHelp(_ o: Overlay) {
         let t = helpText()
         o.bodyText = t
-        present(o)
-        let need = t.boundingRect(with: NSSize(width: o.frame.width - 32, height: 2000), options: [.usesLineFragmentOrigin]).height
-        o.frame.size.height = ceil(need) + 84
+        // the label draws inside 2 points at each side
+        o.contentHeight = ceil(t.boundingRect(with: NSSize(width: helpBodyWidth - 4, height: 4000), options: [.usesLineFragmentOrigin]).height)
+        o.frame = overlayFrame(o)
+        o.bodyScroll = min(o.bodyScroll, o.bodyOver)
+        o.needsLayout = true
+        let h = o.bodyOver > 0 ? KeyHints.helpScroll : KeyHints.closeOnly
+        if o.hint.stringValue != h { o.hint.stringValue = h }
     }
+    /// 15.12: the key list's width: emacs's and wordstar's keys are long, and so is their column
+    var helpWidth: CGFloat { keymap.preset.ctrlMoves ? 1080 : 820 }
 
     /// the help's body: the layout's line in fps and vim (15.1), keys.json's problems (03 3.5.6), the rows, and under them,
     /// after a blank line, the last input (15.5)
@@ -1915,6 +2125,11 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         ps.tabStops = [NSTextTab(textAlignment: .left, location: col)]
         ps.defaultTabInterval = col
         ps.headIndent = col
+        // a sequence in a description stays on one line ("Ctrl-C w": its space and the hyphen after Ctrl do not break)
+        let seqs = Set(keymap.seqs.values.joined().map { $0.label(keymap.preset) }).filter { $0.contains(" ") }
+        let whole = { (v: String) in
+            seqs.reduce(v) { $0.replacingOccurrences(of: $1, with: $1.replacingOccurrences(of: " ", with: "\u{a0}")) }.replacingOccurrences(of: "Ctrl-", with: "Ctrl\u{2011}")
+        }
         let t = NSMutableAttributedString()
         for l in KeyHints.presetLine { t.add(l + "\n", Pal.comment, Fonts.ui) }
         let notice = KeyHints.notice()
@@ -1922,7 +2137,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         if !KeyHints.helpHead().isEmpty { t.add("\n", Pal.fg, Fonts.ui) }
         for (k, v) in rows {
             let at = t.length
-            t.add(k + "\t", Pal.binding, Fonts.uiMono); t.add(v + "\n", Pal.fg, Fonts.ui)
+            t.add(k + "\t", Pal.binding, Fonts.uiMono); t.add(whole(v) + "\n", Pal.fg, Fonts.ui)
             t.addAttribute(.paragraphStyle, value: ps, range: NSRange(location: at, length: t.length - at))
         }
         t.add("\n" + VText.lastInput(lastInput?.label, lastInput?.action?.rawValue), Pal.comment, Fonts.ui)
@@ -1937,7 +2152,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     }
 
     /// the help's body width, as overlayFrame will give it (its text is made before it is placed)
-    var helpBodyWidth: CGFloat { min(820, root.bounds.width - 80) - 32 }
+    var helpBodyWidth: CGFloat { min(helpWidth, root.bounds.width - 80) - 32 }
 
     func peekLine() {
         if code.specOn != nil { peekSpecItem(); return }
@@ -2225,6 +2440,8 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         var seen = canvas || confirm != nil || !(overlay == nil || helpBefore) ? nil : KeyInput.noted(e, keymap, pageContext())
         // 12 5.2 4-1: composing text in the chat's input: the key is the input method's (its Return confirms; no send)
         if e.type == .keyDown, case .chat(box: false) = ctx, composing(window) { return false }
+        // 15.12: a search goes on only at the next press (a sequence, all its keys, is one)
+        if !canvas, input.waiting == nil, KeyMap.freshPress(e) != nil { pressNo += 1 }
         // 12 14.5: another press while chat.wheel's cards are up closes them unsent; Esc goes no further
         if !canvas, chatWheelPress(e) { armInput(); return true }
         // I7 (03 15.10): Esc while speaking or making its text: talk.cancel, before any other Esc
@@ -2233,7 +2450,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         defer { lastInputEvent = nil }
         let waited = input.waiting != nil
         // 15.11: the review or the board another than the one the sequence began on (a project's, 0.3 s after ]p)
-        let page = code.current.map { $0.pageKey + "|" + ($0.projectId ?? "") }
+        let page = frontPage
         if waited, page != seqPage, KeyMap.ownKeys(ctx) { input.pageChanged() }
         defer { if !waited { seqPage = page } }
         var own: Bool?
@@ -2282,13 +2499,20 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         // the press that opened the help is not its last input (I2 9); under the help each press is written at once
         if let seen, s.seq == nil, helpBefore || overlay?.kind != "help" {
             lastInput = seen
-            if helpBefore, let o = overlay, o.kind == "help" { o.bodyText = helpText() }
+            if helpBefore, let o = overlay, o.kind == "help" { fitHelp(o) }
         }
         armInput()
         if s.taken || inDialog && e.type == .keyDown { return true }
         if let own { return own }
         // 12 5.2 4-4, 4-5: in the chat panel the input takes the rest; a box eats it
         if case .chat(let box) = ctx, e.type == .keyDown { return box }
+        // 15.12: emacs's and wordstar's Ctrl and ⌥ keys with no action: not AppKit's, which would move the text
+        // (a figure's own page keys, where keys.json gives them one, are the canvas's)
+        if case .page = ctx, s.outs.isEmpty, keymap.keepsCtrl(e),
+           !(window.firstResponder === code.spec.canvas && keymap.resolve(e, .canvas) != nil) {
+            if KeyMap.freshPress(e) != nil { appBeep() }
+            return true
+        }
         return !canvas && e.type == .keyDown ? (overlay.map { $0.input == nil } ?? false) : false
     }
     /// what the key input decided, done: a tap and a repeat's tick as the action (the canvas's, the dialog's, the
@@ -2470,7 +2694,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         guard inFront(), !composing(window), !stripTakes(e) else { return false }     // I9c: as the window's door
         switch KeyInput.buttonTap(e, keymap, inputContext()) {
         case .fileNext?, .filePrev?: return true
-        case .cursorUp?, .cursorDown?, .pageHalfUp?, .pageHalfDown?: return listStepping()
+        case let a? where MainController.listMoves.contains(a): return listStepping()
         default: return false
         }
     }
@@ -2511,6 +2735,10 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         case .overlayNextProject: if o.kind == "vsession" || o.kind == "sessions" { return true }; closeOverlay(); cycleProject(1)
         case .overlayPrevProject: if o.kind == "vsession" || o.kind == "sessions" { return true }; closeOverlay(); cycleProject(-1)
         case .overlayCloseLegend: if o.kind == "legend" { closeOverlay(); return true }; return o.input == nil
+        // 03 15.12: in the in-page find a search for what is typed; in another list the next row or the one before
+        case .overlayFindNext, .overlayFindPrev:
+            let d = a == .overlayFindNext ? 1 : -1
+            if o.kind == "find" { searchFrom(o, d) } else { o.move(d) }
         default: return o.input == nil
         }
         return true
@@ -2536,7 +2764,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
     func perform(_ a: KeyAction) -> Bool {
         // 03 15.3: any other action ends a run of ⇧W ⇧S, and of ↑↓ in the left list (I3b: they go on with it); what the
         // list stopped on opens first, so the action acts on it
-        let listMove = [.cursorUp, .cursorDown, .pageHalfUp, .pageHalfDown].contains(a) && listStepping()
+        let listMove = MainController.listMoves.contains(a) && listStepping()
         if a != .fileNext && a != .filePrev && !listMove { fileStepInterrupt(keep: true) }
         followPerform(a)                                    // 03 15.7 (I13) 3.1: all but 3.4's stop the follow
         defer { followPerformed(a) }                        // I13c: a number, q, ⇧Q that changed the chat's target
@@ -2548,8 +2776,10 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         case .fileQuickOpen: openQuick()
         case .findOpen: openFind()
         case .findProject: openProjectFind()
-        case .findNext: findNext(1)
-        case .findPrev: findNext(-1)
+        case .findNext: search(1)
+        case .findPrev: search(-1)
+        case .findForward: searchOn(1)       // 03 15.12
+        case .findBackward: searchOn(-1)
         case .gotoLine: if code.current?.isVerify == true { appBeep() } else { openGoto() }
         case .historyBack: goBack()
         case .historyForward: goFwd()
@@ -2560,6 +2790,7 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         case .tabNext: tabStep(1)
         case .tabPrev: tabStep(-1)
         case .tabReopen: reopenTab()
+        case .tabList: openTabs()            // 03 15.12
         case .appQuit: NSApp.terminate(nil)
         // I5 (03 15.6): the sessions' numbers, q, ⇧Q; the page's send of the chat's words
         case .sessionSlot1, .sessionSlot2, .sessionSlot3, .sessionSlot4, .sessionSlot5, .sessionSlot6, .sessionSlot7,
@@ -2594,9 +2825,10 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         case .itemFold: if inCode, let s = code.specOn { s.toggleFold(); return true }; if !inCode { outline.expandSelected(!(outline.selected.map { outline.outline.isItemExpanded($0) } ?? false)) }
         case .foldOpen, .foldClose:          // 03 15.11
             if inCode { code.specOn?.setFold(open: a == .foldOpen) } else { outline.foldSelected(open: a == .foldOpen) }
-        case .pageHalfDown, .pageHalfUp:
-            let d = a == .pageHalfDown ? 1 : -1
-            if inCode { code.halfPage(d) } else if listMove { listStep(d * outline.halfRows) } else { outline.move(d * outline.halfRows) }
+        case .pageHalfDown, .pageHalfUp, .pageDown, .pageUp:      // 03 15.11, 15.12
+            let d = a == .pageHalfDown || a == .pageDown ? 1 : -1, whole = a == .pageDown || a == .pageUp
+            let rows = d * (whole ? outline.pageRows : outline.halfRows)
+            if inCode { code.turnPage(d, whole: whole) } else if listMove { listStep(rows) } else { outline.move(rows) }
         case .attentionNext: attentionNext()
         case .pageBottom: code.pageScroll(toEnd: true)
         case .pageTop: code.pageScroll(toEnd: false)
@@ -2629,9 +2861,8 @@ final class MainController: NSObject, NSWindowDelegate, NSSplitViewDelegate {
         case .tagPrev: if !verifyNextChange(-1) { appBeep() }
         case .boardScrollStart: if !verifyScrollX(toEnd: false) { appBeep() }
         case .boardScrollEnd: if !verifyScrollX(toEnd: true) { appBeep() }
-        // 11 5h.4, 5i (E18), 5k: one layer a press: the right pane's part, else the selection, else the related-only
-        // filter; with none of them, a beep
-        case .boardDeselect: if !verifyEndPanel() && !verifyDeselect() && !verifyRelatedOff() { appBeep() }
+        case .boardDeselect: if !boardBack() { appBeep() }
+        case .pageCancel: pageCancel(onBoard: inCode && code.current?.view == .board)      // 03 15.12
         case .reviewApprove: reviewKey(.approve)
         case .reviewSendBack: reviewKey(.fix)
         case .reviewHold: reviewKey(.hold)

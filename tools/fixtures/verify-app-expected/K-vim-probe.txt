@@ -23,6 +23,7 @@ KEYTEXT overlay.find «overlay.pick» で探す · «find.next:char» / «find.p
 KEYTEXT overlay.pfind «overlay.pick» で探す · 結果は «overlay.up:named»«overlay.down:named» と «overlay.pick» · «overlay.close» 閉じる
 KEYTEXT overlay.goto «overlay.pick» で移動 · «overlay.close» 閉じる
 KEYTEXT overlay.peek «overlay.close» 閉じる
+KEYTEXT overlay.helpScroll «overlay.up:named»«overlay.down:named» / «overlay.down:char» «overlay.up:char» で送る · «overlay.close» 閉じる
 KEYTEXT overlay.bind «overlay.up:named»«overlay.down:named» 選ぶ · «overlay.pick» で開く · «overlay.close» 閉じる（いまは 1 件目を開いています）
 KEYTEXT overlay.vsession «overlay.up:named»«overlay.down:named» / «overlay.down:char» «overlay.up:char» で選ぶ · «overlay.pick» で決める · «overlay.close» でやめる
 KEYTEXT overlay.sessions «overlay.up:named»«overlay.down:named» / «overlay.down:char» «overlay.up:char» で選ぶ · «overlay.slot1»〜«overlay.slot9»・«overlay.slot10» で跳ぶ · «overlay.assign1»〜«overlay.assign10» で番号を付ける · «overlay.pick» で選ぶ · 離すと閉じる
@@ -57,7 +58,7 @@ KEYTEXT help#27 «review.approve»  «review.sendBack»  «review.hold» | レ�
 KEYTEXT help#28 «session.slot1»〜9・0 | 番号のセッションへ（もう一度ですぐ押すと入力欄へ）· «session.assign1»〜«session.assign10» で今の送り先をその番号に · «session.previous» 直前 · «session.nextWaiting» 次の回答待ち
 KEYTEXT help#29 «session.board» を押し続ける | セッションの一覧
 KEYTEXT help#30 «session.list» | セッションの一覧（閉じるまで出したまま）
-KEYTEXT help#31 «chat.talk» マウスのボタン 4 を押している間 | 話して、離すと送る（Esc で取り消す）
+KEYTEXT help#31 «chat.talk» マウスのボタン 4 を押している間 | 話して、離すと送る（«input.cancel» で取り消す）
 KEYTEXT help#32  | 動きながら話す時は、マウスのボタン 4 を使う（«chat.talk» を押している間は «cursor.right:char» が押しにくいため）
 KEYTEXT help#33 «chat.toggle» | チャットの欄を開く・閉じる
 KEYTEXT help#34 «chat.focus» | チャットの入力欄へ

@@ -25,6 +25,7 @@ KEYTEXT overlay.find Enter で探す · n / N 次・前 · Esc 閉じる
 KEYTEXT overlay.pfind Enter で探す · 結果は ↑↓ と Enter · Esc 閉じる
 KEYTEXT overlay.goto Enter で移動 · Esc 閉じる
 KEYTEXT overlay.peek Esc 閉じる
+KEYTEXT overlay.helpScroll ↑↓ / j k で送る · Esc 閉じる
 KEYTEXT overlay.bind ↑↓ 選ぶ · Enter で開く · Esc 閉じる（いまは 1 件目を開いています）
 KEYTEXT overlay.vsession ↑↓ / j k で選ぶ · Enter で決める · Esc でやめる
 KEYTEXT overlay.sessions 

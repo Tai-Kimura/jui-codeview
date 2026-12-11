@@ -9,6 +9,8 @@
 # the list's numbers and ⌥ numbers (overlay.slot1 to 10, overlay.assign1 to 10).
 # I10 (03 15.9): feed.toggle allows (it shows or hides the feed; nothing of the tab is read).
 # 03 15.11: the half pages and fold.open, fold.close allow (as the moves and item.fold), session.list as session.board.
+# 03 15.12: the whole pages, the two searches and page.cancel allow as the half pages and find.next, tab.list as tab.next;
+# the find window's next and previous as the list's own keys, input.cancel as Esc.
 dialog.cancel allow
 dialog.press allow
 dialog.primary allow
@@ -30,6 +32,8 @@ overlay.pick allow
 overlay.nextProject allow
 overlay.prevProject allow
 overlay.closeLegend allow
+overlay.findNext allow
+overlay.findPrev allow
 overlay.slot1 allow
 overlay.slot2 allow
 overlay.slot3 allow
@@ -82,6 +86,9 @@ page.top allow
 page.bottom allow
 page.halfDown allow
 page.halfUp allow
+page.down allow
+page.up allow
+page.cancel allow
 line.start allow
 line.end allow
 noise.toggle allow
@@ -102,6 +109,8 @@ history.forward allow
 find.open allow
 find.next allow
 find.prev allow
+find.forward allow
+find.backward allow
 find.project allow
 goto.line allow
 change.next allow
@@ -123,6 +132,7 @@ file.prev refuse
 tab.next allow
 tab.prev allow
 tab.reopen allow
+tab.list allow
 board.toggle refuse
 legend.open refuse
 board.changedOnly allow
@@ -181,6 +191,7 @@ chat.talk refuse
 session.board allow
 board.freeLook allow
 chat.wheel refuse
+input.cancel allow
 pointer.jump refuse
 pointer.zoom allow
 pointer.panel allow

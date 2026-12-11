@@ -183,8 +183,8 @@ extension MainController {
         updateStatus()
     }
 
-    /// 12 14.5: a fresh press while the cards are up (not the held key's own): the cards close unsent first. Esc is
-    /// not handed on (true: taken); any other key's press goes on to its action. A click, and a mouse's other button
+    /// 12 14.5: a fresh press while the cards are up (not the held key's own): the cards close unsent first. Esc (or
+    /// another key of input.cancel: 03 15.12) is not handed on (true: taken); any other key's press goes on to its action. A click, and a mouse's other button
     /// (I12k), keeps the panel the press opened: on a card drawn it is taken (true; its release too, chatWheelEatUp),
     /// so that nothing under the card (the panel's send or canned buttons, the place a button adds) gets it; elsewhere
     /// a click goes on to the view under the pointer after this, a button to its own action
@@ -194,7 +194,7 @@ extension MainController {
         guard let p = KeyMap.freshPress(e), p != w.place else { return false }
         if e.type == .otherMouseDown { return chatWheelClick(e, w) }
         chatWheelEnd(send: false)
-        return KeyMap.isEscape(e)
+        return keymap.givesUp(e)
     }
 
     /// 12 14.5 (I12g, I12h): the button 3 the tab strip takes, with the cards up: they close unsent as a click does

@@ -61,6 +61,7 @@ final class CodeDoc {
     var lastFileLine = 1
     var maxCols = 80
     var visitedAt = Date()
+    var tab = NSObject()                // the tab it is in: kept when a document is put in another's place (CodePane.replace)
     // readability additions
     var wrap = false                    // soft wrap at the pane width (prose files, diffs)
     var hang: [Int: Int] = [:]          // display line -> hanging indent (columns) for its wrapped continuation lines
@@ -1975,6 +1976,8 @@ final class CodePane: NSView {
         guard let i = docs.firstIndex(where: { $0 === old }) else { return }
         forgetMap(old)
         docs[i] = new
+        new.visitedAt = old.visitedAt       // built again, not shown again (the list of tabs, the tab a close goes to)
+        new.tab = old.tab
         if reuse === old { reuse = new }
         if follow === old { follow = new }
         if current === old { current = nil; show(new) } else { refreshTabs() }
@@ -2199,22 +2202,30 @@ final class CodePane: NSView {
         if let s = v.sel, let a = exact(s.0, s.1), let b = exact(s.2, s.3), b >= a { range = NSRange(location: a, length: b - a) }
         let caretLine = anchor ?? d.lineIndex(forOffset: 0)
         text.setSelectedRange(range ?? NSRange(location: Int(d.lineStarts[min(caretLine, d.lineCount - 1)]), length: 0))
-        // the scroll put, the viewport laid out there; TextKit 2 may move the scroll as it lays out a viewport far from
-        // the last one (its estimate of where it is), so the place is measured again and put once more when it moved.
-        // The kept line laid out where it is (lineTopAt), not from the head (I13b 6)
+        putLine(v.top || v.fileLine <= 0 ? nil : anchor, off: v.off, at: NSPoint(x: v.x, y: v.top ? 0 : v.y))
+    }
+    /// display line l put with its top off below the top of what is shown; l nil: the scroll p (its x in both).
+    /// The scroll put, the viewport laid out there; TextKit 2 may move the scroll as it lays out a viewport far from the
+    /// last one (its estimate of where it is), so the place is measured again and put once more when it moved. The line
+    /// laid out where it is (lineTopAt), not from the head (I13b 6)
+    func putLine(_ l: Int?, off: CGFloat, at p: NSPoint) {
         func put() {
-            var y = v.y
-            if v.top { y = 0 } else if v.fileLine > 0, let a = anchor, let t = lineTopAt(a) { y = t - v.off }
+            let y = l.flatMap { lineTopAt($0) }.map { $0 - off } ?? p.y
             let maxY = max(0, text.frame.height - scroll.contentView.bounds.height)      // after the layout it asked
             let maxX = max(0, text.frame.width - scroll.contentView.bounds.width)
-            let to = NSPoint(x: min(max(0, v.x), maxX), y: min(maxY, max(0, y)))
+            let to = NSPoint(x: min(max(0, p.x), maxX), y: min(maxY, max(0, y)))
             scroll.contentView.scroll(to: to)
             scroll.reflectScrolledClipView(scroll.contentView)
             text.tlm.textViewportLayoutController.layoutViewport()
         }
         put()
-        if let a = anchor, v.fileLine > 0, let t = fragTop(a), abs(t - v.off - scroll.contentView.bounds.minY) > 0.5 { put() }
+        if let l, let t = fragTop(l), abs(t - off - scroll.contentView.bounds.minY) > 0.5 { put() }
         colorVisible()
+    }
+    /// the display line at the top of what is shown, and its top below it (negative: partly above), for putLine
+    func topLine() -> (line: Int, off: CGFloat)? {
+        let vis = scroll.contentView.bounds
+        return text.lineFrames(in: vis).first { $0.1 + $0.2 > vis.minY }.map { ($0.0, $0.1 - vis.minY) }
     }
 
     /// first visible column (1-based) when scrolled sideways, else nil
@@ -2328,16 +2339,18 @@ final class CodePane: NSView {
     }
 
     /// 03 15.11 (page.halfDown, page.halfUp): the text half of what is shown down (1) or up (-1), as vim's Ctrl-D and
-    /// Ctrl-U. The caret goes to the line now at its height in the window (a line wrapped takes several rows, so it is
-    /// not counted in lines); a caret out of sight (the wheel) counts as at the edge it is past. At an end, where the text
-    /// moves less, it goes on by the rest, to the first or last line
-    func halfPage(_ d: Int) {
-        if let s = specOn { s.canvas.halfPage(d); return }
+    /// Ctrl-U; 15.12 (page.down, page.up; whole): what is shown but for two rows, as Emacs' Ctrl-V. The caret goes to the
+    /// line now at its height in the window (a line wrapped takes several rows, so it is not counted in lines); a caret out
+    /// of sight (the wheel) counts as at the edge it is past. At an end, where the text moves less, it goes on by the rest,
+    /// to the first or last line
+    func turnPage(_ d: Int, whole: Bool) {
+        if let s = specOn { s.canvas.turnPage(d, whole: whole); return }
         guard let doc = current else { return }
         hideLineLayer()
         text.tlm.textViewportLayoutController.layoutViewport()       // a scrollRangeToVisible not laid out yet moves first
         let clip = scroll.contentView, from = clip.bounds.minY
-        let by = CGFloat(max(1, Int(clip.bounds.height / Fonts.lineH / 2)) * d) * Fonts.lineH
+        let shown = clip.bounds.height / Fonts.lineH
+        let by = CGFloat(max(1, whole ? Int(shown) - 2 : Int(shown / 2)) * d) * Fonts.lineH
         // the lines in sight; the empty line after the last newline, which is in the fragment of the line above it, too
         func lines() -> [(Int, CGFloat)] {
             let l = text.lineFrames(in: clip.bounds), out = l.map { ($0.0, $0.1) }, end = doc.lineCount - 1

@@ -126,7 +126,8 @@ enum TalkText {
     static let micDenied = "マイクを使う許可が無いので、聞き取れません。システム設定の『プライバシーとセキュリティ』→『マイク』でオンにしてください。"
     static let speechDenied = "音声認識を使う許可が無いので、聞き取れません。システム設定の『プライバシーとセキュリティ』→『音声認識』でオンにしてください。"
     static let noMicrophone = "マイクを開けなかったので、聞き取れません。"
-    static let cancelHint = "Esc で取り消す"
+    /// 03 15.12: the key that cancels where the focus is (typing: the chat's input, where a letter is typed)
+    static func cancelHint(typing: Bool) -> String { ((typing ? keymap.cancelLabel() : KeyText.k(.inputCancel)) ?? "Esc") + " で取り消す" }
     static let releaseSends = "離すと送る"
     static let releasePuts = "離すと入力欄に入れる"     // 改め 3-9: with the setting on
     static let short = "押している間だけ聞き取ります。"
@@ -616,7 +617,7 @@ extension MainController {
         if r.target == nil { parts.append(TalkText.noTargetYet) }
         else { parts.append(r.cannot.map { TalkText.cannotYet(r.name, $0) } ?? (TalkText.to(r.name) + " · " + (prefs.p.chatTalkToInput ? TalkText.releasePuts : TalkText.releaseSends))) }
         if !r.heard.isEmpty { parts.append(r.heard) }
-        parts.append(TalkText.cancelHint)
+        parts.append(TalkText.cancelHint(typing: talkTyping))
         talkState.band.bars = r.listening && r.listener?.isOpen != false
         talkState.band.text = parts.joined(separator: "  ")
         talkLayoutBand()
@@ -685,14 +686,17 @@ extension MainController {
         return RunLoop.current.currentMode == .eventTracking
     }
 
-    /// Esc (03 15.10: before the key input, no row of the table) while speaking or making its text: nothing sent,
+    /// Esc, or another key of input.cancel (03 15.10, 15.12: before the key input) while speaking or making its text: nothing sent,
     /// nothing put in the input
     func talkCancelPress(_ e: NSEvent) -> Bool {
         // 改め 3-2: a list or a dialog up takes its Esc (its text goes on being made, and ends as always)
-        guard talkState.run != nil, overlay == nil, confirm == nil, KeyMap.isEscape(e), KeyMap.freshPress(e) != nil else { return false }
+        guard talkState.run != nil, overlay == nil, confirm == nil, KeyMap.freshPress(e) != nil else { return false }
+        guard keymap.givesUp(e, typing: talkTyping) else { return false }
         talkEnd(.cancelled)
         return true
     }
+    /// the focus in the chat's input: a letter is typed there, not input.cancel's (03 15.12)
+    var talkTyping: Bool { if case .chat(box: false) = inputContext() { return true }; return false }
 
     /// the press that began it ended without its release (I 3.6): away from CodeView, a menu, ⌘, the release lost.
     /// Making its text already: it goes on

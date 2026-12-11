@@ -911,9 +911,9 @@ final class SpecCanvas: NSView {
         }
         return true
     }
-    /// 03 15.11 (page.halfDown, page.halfUp): the figure half of what is shown down (1) or up (-1); the selection stays,
-    /// as with the page keys
-    func halfPage(_ d: Int) { setOffset((v?.offsetY ?? 0) + CGFloat(d) * bounds.height / 2) }
+    /// 03 15.11 (page.halfDown, page.halfUp): the figure half of what is shown down (1) or up (-1), 15.12 (page.down, page.up;
+    /// whole): as the page keys; the selection stays, as with them
+    func turnPage(_ d: Int, whole: Bool) { setOffset((v?.offsetY ?? 0) + CGFloat(d) * bounds.height * (whole ? 0.9 : 0.5)) }
 }
 
 // MARK: - the selected item's details, under the figure

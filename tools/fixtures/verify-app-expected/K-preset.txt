@@ -91,3 +91,63 @@ KEYPRESET def=vim scenario=1 read=ok written=1 -> classic from=scenario problem=
 KEYPRESET def=vim scenario=1 read=ok written=null -> classic from=scenario problem=preset chord=-
 KEYPRESET def=vim scenario=1 read=ok written=["fps"] -> classic from=scenario problem=preset chord=-
 KEYPRESET def=vim scenario=1 read=ok written={"preset":"fps"} -> classic from=scenario problem=preset chord=-
+KEYPRESET def=emacs scenario=0 read=off written=- -> emacs from=default
+KEYPRESET def=emacs scenario=0 read=missing written=- -> emacs from=default
+KEYPRESET def=emacs scenario=0 read=unreadable written=- -> emacs from=default
+KEYPRESET def=emacs scenario=0 read=format written="fps" -> emacs from=default
+KEYPRESET def=emacs scenario=0 read=newer written="fps" -> emacs from=default
+KEYPRESET def=emacs scenario=0 read=ok written=- -> emacs from=default
+KEYPRESET def=emacs scenario=0 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=emacs scenario=0 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=emacs scenario=0 read=ok written="FPS" -> emacs from=default problem=preset chord=FPS
+KEYPRESET def=emacs scenario=0 read=ok written="wasd" -> emacs from=default problem=preset chord=wasd
+KEYPRESET def=emacs scenario=0 read=ok written="" -> emacs from=default problem=preset chord=""
+KEYPRESET def=emacs scenario=0 read=ok written=1 -> emacs from=default problem=preset chord=-
+KEYPRESET def=emacs scenario=0 read=ok written=null -> emacs from=default problem=preset chord=-
+KEYPRESET def=emacs scenario=0 read=ok written=["fps"] -> emacs from=default problem=preset chord=-
+KEYPRESET def=emacs scenario=0 read=ok written={"preset":"fps"} -> emacs from=default problem=preset chord=-
+KEYPRESET def=emacs scenario=1 read=off written=- -> classic from=scenario
+KEYPRESET def=emacs scenario=1 read=missing written=- -> classic from=scenario
+KEYPRESET def=emacs scenario=1 read=unreadable written=- -> classic from=scenario
+KEYPRESET def=emacs scenario=1 read=format written="fps" -> classic from=scenario
+KEYPRESET def=emacs scenario=1 read=newer written="fps" -> classic from=scenario
+KEYPRESET def=emacs scenario=1 read=ok written=- -> classic from=scenario
+KEYPRESET def=emacs scenario=1 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=emacs scenario=1 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=emacs scenario=1 read=ok written="FPS" -> classic from=scenario problem=preset chord=FPS
+KEYPRESET def=emacs scenario=1 read=ok written="wasd" -> classic from=scenario problem=preset chord=wasd
+KEYPRESET def=emacs scenario=1 read=ok written="" -> classic from=scenario problem=preset chord=""
+KEYPRESET def=emacs scenario=1 read=ok written=1 -> classic from=scenario problem=preset chord=-
+KEYPRESET def=emacs scenario=1 read=ok written=null -> classic from=scenario problem=preset chord=-
+KEYPRESET def=emacs scenario=1 read=ok written=["fps"] -> classic from=scenario problem=preset chord=-
+KEYPRESET def=emacs scenario=1 read=ok written={"preset":"fps"} -> classic from=scenario problem=preset chord=-
+KEYPRESET def=wordstar scenario=0 read=off written=- -> wordstar from=default
+KEYPRESET def=wordstar scenario=0 read=missing written=- -> wordstar from=default
+KEYPRESET def=wordstar scenario=0 read=unreadable written=- -> wordstar from=default
+KEYPRESET def=wordstar scenario=0 read=format written="fps" -> wordstar from=default
+KEYPRESET def=wordstar scenario=0 read=newer written="fps" -> wordstar from=default
+KEYPRESET def=wordstar scenario=0 read=ok written=- -> wordstar from=default
+KEYPRESET def=wordstar scenario=0 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=wordstar scenario=0 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=wordstar scenario=0 read=ok written="FPS" -> wordstar from=default problem=preset chord=FPS
+KEYPRESET def=wordstar scenario=0 read=ok written="wasd" -> wordstar from=default problem=preset chord=wasd
+KEYPRESET def=wordstar scenario=0 read=ok written="" -> wordstar from=default problem=preset chord=""
+KEYPRESET def=wordstar scenario=0 read=ok written=1 -> wordstar from=default problem=preset chord=-
+KEYPRESET def=wordstar scenario=0 read=ok written=null -> wordstar from=default problem=preset chord=-
+KEYPRESET def=wordstar scenario=0 read=ok written=["fps"] -> wordstar from=default problem=preset chord=-
+KEYPRESET def=wordstar scenario=0 read=ok written={"preset":"fps"} -> wordstar from=default problem=preset chord=-
+KEYPRESET def=wordstar scenario=1 read=off written=- -> classic from=scenario
+KEYPRESET def=wordstar scenario=1 read=missing written=- -> classic from=scenario
+KEYPRESET def=wordstar scenario=1 read=unreadable written=- -> classic from=scenario
+KEYPRESET def=wordstar scenario=1 read=format written="fps" -> classic from=scenario
+KEYPRESET def=wordstar scenario=1 read=newer written="fps" -> classic from=scenario
+KEYPRESET def=wordstar scenario=1 read=ok written=- -> classic from=scenario
+KEYPRESET def=wordstar scenario=1 read=ok written="fps" -> fps from=keys.json
+KEYPRESET def=wordstar scenario=1 read=ok written="classic" -> classic from=keys.json
+KEYPRESET def=wordstar scenario=1 read=ok written="FPS" -> classic from=scenario problem=preset chord=FPS
+KEYPRESET def=wordstar scenario=1 read=ok written="wasd" -> classic from=scenario problem=preset chord=wasd
+KEYPRESET def=wordstar scenario=1 read=ok written="" -> classic from=scenario problem=preset chord=""
+KEYPRESET def=wordstar scenario=1 read=ok written=1 -> classic from=scenario problem=preset chord=-
+KEYPRESET def=wordstar scenario=1 read=ok written=null -> classic from=scenario problem=preset chord=-
+KEYPRESET def=wordstar scenario=1 read=ok written=["fps"] -> classic from=scenario problem=preset chord=-
+KEYPRESET def=wordstar scenario=1 read=ok written={"preset":"fps"} -> classic from=scenario problem=preset chord=-

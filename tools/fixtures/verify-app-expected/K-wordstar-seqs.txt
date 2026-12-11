@@ -1,0 +1,78 @@
+# 03 15.12 (T18 23), the preset wordstar: the key input alone: each press, what it decided, the keys waiting after it (wait)
+KEYSEQ scene done
+KEYSEQ Ctrl-k -> SEQ wait Ctrl-K taken wait="Ctrl-K"
+KEYSEQ d -> TAP tab.close taken
+KEYSEQ Ctrl-q -> SEQ wait Ctrl-Q taken wait="Ctrl-Q"
+KEYSEQ f -> TAP find.open taken
+KEYSEQ Ctrl-q -> SEQ wait Ctrl-Q taken wait="Ctrl-Q"
+KEYSEQ r -> TAP page.top taken
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ 3 -> TAP session.slot3 taken
+KEYSEQ Ctrl-k -> SEQ wait Ctrl-K taken wait="Ctrl-K"
+KEYSEQ t -> TAP tab.list taken
+KEYSEQ Ctrl-k -> SEQ wait Ctrl-K taken wait="Ctrl-K"
+KEYSEQ Ctrl-d -> TAP tab.close taken
+KEYSEQ Ctrl-q -> SEQ wait Ctrl-Q taken wait="Ctrl-Q"
+KEYSEQ Ctrl-f -> TAP find.open taken
+KEYSEQ Ctrl-q -> SEQ wait Ctrl-Q taken wait="Ctrl-Q"
+KEYSEQ Ctrl-r -> TAP page.top taken
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ Ctrl-3 -> TAP session.slot3 taken
+KEYSEQ Ctrl-k -> SEQ wait Ctrl-K taken wait="Ctrl-K"
+KEYSEQ Ctrl-t -> TAP tab.list taken
+KEYSEQ scene decisions
+KEYSEQ Ctrl-k -> SEQ wait Ctrl-K taken wait="Ctrl-K"
+KEYSEQ Ctrl-x -> SEQ unknown Ctrl-K Ctrl-X taken
+KEYSEQ Ctrl-k -> SEQ wait Ctrl-K taken wait="Ctrl-K"
+KEYSEQ x -> TAP app.quit taken
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ Ctrl-e -> SEQ unknown Ctrl-O Ctrl-E taken
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ e -> TAP editor.open taken
+KEYSEQ a -> -
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ Ctrl-a -> SEQ unknown Ctrl-O Ctrl-A taken
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ a -> TAP review.approve taken
+KEYSEQ d -> -
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ Ctrl-d -> SEQ unknown Ctrl-O Ctrl-D taken
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ d -> TAP review.sendBack taken
+KEYSEQ h -> -
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ Ctrl-h -> SEQ unknown Ctrl-O Ctrl-H taken
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ h -> TAP review.hold taken
+KEYSEQ scene given up
+KEYSEQ Ctrl-k -> SEQ wait Ctrl-K taken wait="Ctrl-K"
+KEYSEQ Ctrl-u -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-u -> TAP page.cancel
+KEYSEQ Ctrl-o -> SEQ wait Ctrl-O taken wait="Ctrl-O"
+KEYSEQ Ctrl-u -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-u -> TAP page.cancel
+KEYSEQ Ctrl-q -> SEQ wait Ctrl-Q taken wait="Ctrl-Q"
+KEYSEQ esc -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-q -> SEQ wait Ctrl-Q taken wait="Ctrl-Q"
+KEYSEQ u -> SEQ unknown Ctrl-Q u taken
+KEYSEQ Ctrl-q -> SEQ wait Ctrl-Q taken wait="Ctrl-Q"
+KEYSEQ Ctrl-z -> SEQ unknown Ctrl-Q Ctrl-Z taken
+KEYSEQ Ctrl-q -> SEQ wait Ctrl-Q taken wait="Ctrl-Q"
+KEYSEQ Ctrl-⇧U -> SEQ cancel reason=esc taken
+KEYSEQ scene late
+KEYSEQ e -> -
+KEYSEQ x -> -
+KEYSEQ s -> -
+KEYSEQ d -> -
+KEYSEQ r -> -
+KEYSEQ c -> -
+KEYSEQ l -> TAP legend.open
+KEYSEQ q -> -
+KEYSEQ k -> TAP cursor.up
+KEYSEQ o -> TAP file.quickOpen
+KEYSEQ a -> -
+KEYSEQ scene windows
+KEYSEQ ctrl in list e:TAP overlay.up l:TAP overlay.findNext u:TAP overlay.close x:TAP overlay.down
+KEYSEQ ctrl in typing l:TAP overlay.findNext u:TAP overlay.close
+KEYSEQ ctrl in dialog c:TAP dialog.pageDown d:TAP dialog.next e:TAP dialog.up r:TAP dialog.pageUp s:TAP dialog.prev u:TAP dialog.cancel x:TAP dialog.down
+KEYSEQ ctrl in chat u:TAP chat.leave

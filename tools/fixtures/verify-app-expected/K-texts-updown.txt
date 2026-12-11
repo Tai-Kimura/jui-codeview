@@ -28,6 +28,7 @@ KEYTEXT overlay.find Enter で探す · ⌥G / ⌥⇧G 次・前 · Esc 閉じ�
 KEYTEXT overlay.pfind Enter で探す · 結果は Ctrl-N Ctrl-P と Enter · Esc 閉じる
 KEYTEXT overlay.goto Enter で移動 · Esc 閉じる
 KEYTEXT overlay.peek Esc 閉じる
+KEYTEXT overlay.helpScroll j ← で送る · Esc 閉じる
 KEYTEXT overlay.bind j ← 選ぶ · Enter で開く · Esc 閉じる（いまは 1 件目を開いています）
 KEYTEXT overlay.vsession j ← で選ぶ · Enter で決める · Esc でやめる
 KEYTEXT overlay.sessions 
@@ -157,6 +158,7 @@ KEYTEXT overlay.find «overlay.pick» で探す · «find.next» / «find.prev»
 KEYTEXT overlay.pfind «overlay.pick» で探す · 結果は «overlay.down:field» «overlay.up:field» と «overlay.pick» · «overlay.close» 閉じる
 KEYTEXT overlay.goto «overlay.pick» で移動 · «overlay.close» 閉じる
 KEYTEXT overlay.peek «overlay.close» 閉じる
+KEYTEXT overlay.helpScroll «overlay.down» «overlay.up» で送る · «overlay.close» 閉じる
 KEYTEXT overlay.bind «overlay.down» «overlay.up» 選ぶ · «overlay.pick» で開く · «overlay.close» 閉じる（いまは 1 件目を開いています）
 KEYTEXT overlay.vsession «overlay.down» «overlay.up» で選ぶ · «overlay.pick» で決める · «overlay.close» でやめる
 KEYTEXT overlay.sessions 

@@ -1,0 +1,92 @@
+# 03 15.12 (T18 23), the preset emacs: the key input alone: each press, what it decided, the keys waiting after it (wait)
+KEYSEQ scene done
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-f -> TAP file.quickOpen taken
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ b -> TAP tab.list taken
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-b -> TAP tab.list taken
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ p -> SEQ wait Ctrl-X p taken wait="Ctrl-X p"
+KEYSEQ p -> TAP project.switcher taken
+KEYSEQ ⌥g -> SEQ wait ⌥G taken wait="⌥G"
+KEYSEQ g -> TAP goto.line taken
+KEYSEQ ⌥g -> SEQ wait ⌥G taken wait="⌥G"
+KEYSEQ ⌥g -> TAP goto.line taken
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ 3 -> TAP session.slot3 taken
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-c -> TAP app.quit taken
+KEYSEQ scene review
+KEYSEQ a -> -
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ Ctrl-a -> SEQ unknown Ctrl-C Ctrl-A taken
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ a -> TAP review.approve taken
+KEYSEQ d -> -
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ Ctrl-d -> SEQ unknown Ctrl-C Ctrl-D taken
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ d -> TAP review.sendBack taken
+KEYSEQ u -> -
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ Ctrl-u -> SEQ unknown Ctrl-C Ctrl-U taken
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ u -> TAP review.hold taken
+KEYSEQ scene given up
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-g -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-g -> TAP page.cancel
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ Ctrl-g -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-g -> TAP page.cancel
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ esc -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ z -> SEQ unknown Ctrl-X z taken
+KEYSEQ z -> TAP noise.toggle
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ Ctrl-g -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-⇧G -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ Ctrl-e -> SEQ unknown Ctrl-C Ctrl-E taken
+KEYSEQ scene ctrl+c gives up
+KEYSEQ problem fixed-kept input.cancel escape Esc は外せないので、残しています（input.cancel）。
+KEYSEQ problem conflict-default input.cancel ctrl+x\u{20}ctrl+c Ctrl-C を input.cancel に使うため、「Ctrl-X Ctrl-C」は使えません。app.quit から外しました。
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-c -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-g -> SEQ unknown Ctrl-X Ctrl-G taken
+KEYSEQ scene ctrl+shift+g gives up
+KEYSEQ problem fixed-kept input.cancel escape Esc は外せないので、残しています（input.cancel）。
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-⇧G -> SEQ cancel reason=esc taken
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-g -> SEQ unknown Ctrl-X Ctrl-G taken
+KEYSEQ scene keys.json's own ctrl+x ctrl+g
+KEYSEQ Ctrl-x -> SEQ wait Ctrl-X taken wait="Ctrl-X"
+KEYSEQ Ctrl-g -> TAP diff.toggleView taken
+KEYSEQ Ctrl-c -> SEQ wait Ctrl-C taken wait="Ctrl-C"
+KEYSEQ Ctrl-g -> SEQ cancel reason=esc taken
+KEYSEQ scene q gives up
+KEYSEQ problem fixed-kept input.cancel escape Esc は外せないので、残しています（input.cancel）。
+KEYSEQ q=true typing=false ⇧Q=true typing=false ctrl+g=true typing=true esc=true typing=true r=false typing=false
+KEYSEQ scene late
+KEYSEQ n -> -
+KEYSEQ p -> -
+KEYSEQ f -> TAP board.changedOnly
+KEYSEQ b -> -
+KEYSEQ a -> -
+KEYSEQ e -> -
+KEYSEQ v -> -
+KEYSEQ s -> -
+KEYSEQ r -> -
+KEYSEQ g -> -
+KEYSEQ x -> -
+KEYSEQ c -> -
+KEYSEQ scene windows
+KEYSEQ ctrl in list g:TAP overlay.close n:TAP overlay.down p:TAP overlay.up r:TAP overlay.findPrev s:TAP overlay.findNext
+KEYSEQ ctrl in typing g:TAP overlay.close n:TAP overlay.down p:TAP overlay.up r:TAP overlay.findPrev s:TAP overlay.findNext
+KEYSEQ ctrl in dialog b:TAP dialog.prev f:TAP dialog.next g:TAP dialog.cancel n:TAP dialog.down p:TAP dialog.up v:TAP dialog.pageDown
+KEYSEQ ctrl in chat g:TAP chat.leave

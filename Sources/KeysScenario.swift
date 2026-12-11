@@ -117,13 +117,15 @@ extension Scenario {
         t("overlay.pfind", KeyHints.pfind)
         t("overlay.goto", KeyHints.goto)
         t("overlay.peek", KeyHints.closeOnly)
+        t("overlay.helpScroll", KeyHints.helpScroll)
         t("overlay.bind", KeyHints.bindList)
         t("overlay.vsession", KeyHints.vsession)
         t("overlay.sessions", KeyHints.sessionBoard)              // I6 (03 15.8; no key for session.board: an empty text)
         c.setFocus(.nav)
         key("?")
         // the layout's line in fps (15.1) as the help shows it, then the rows
-        let all = (c.overlay?.bodyText?.string ?? "").split(separator: "\n").filter { !$0.isEmpty }
+        // (15.12: a sequence's space in a description is one that does not break; here a plain one)
+        let all = (c.overlay?.bodyText?.string ?? "").replacingOccurrences(of: "\u{a0}", with: " ").replacingOccurrences(of: "\u{2011}", with: "-").split(separator: "\n").filter { !$0.isEmpty }
         for (i, l) in KeyHints.presetLine.enumerated() { t("help.top", probe ? l : (i < all.count ? String(all[i]) : "-")) }
         if probe {
             for (i, r) in KeyHints.helpRows().enumerated() { t(String(format: "help#%02d", i + 1), r.keys + " | " + r.desc) }
@@ -134,7 +136,9 @@ extension Scenario {
                 t(String(format: "help#%02d", i + 1), String(l))
             }
         }
-        t("overlay.help", c.overlay?.hint.stringValue ?? "-")
+        // 15.12: with its rows in sight the hint is how to close; the marks are longer than the keys, and so is the list
+        // (the rows over the window: overlay.helpScroll above, shown by VHELP-low)
+        t("overlay.help", (c.overlay?.bodyOver ?? 0) > 0 ? (c.overlay?.hint.stringValue == KeyHints.helpScroll ? KeyHints.closeOnly : "-") : c.overlay?.hint.stringValue ?? "-")
         key("\u{1b}", code: 53)
         t("dialog.plain", KeyHints.dialogPlain(pick: false))
         t("dialog.plainPick", KeyHints.dialogPlain(pick: true))
@@ -404,7 +408,8 @@ extension Scenario {
             vState("KEYMAP-fps-1-g-held")
             key("g")
             vWait({ self.vLoaded() }) { self.vState("KEYMAP-fps-2-g"); done() }
-        case "vim":                      // 15.11: the preset vim as fps above, the sequences alone, then through the window
+        // 15.11, 15.12: the preset vim, emacs or wordstar as fps above, the sequences alone, then through the window
+        case "vim", "emacs", "wordstar":
             say("VDUMP begin VKEYMAP-grid")
             for l in KeyGrid.lines(KeyResolve.resolve) { say(l) }
             say("VDUMP begin VKEYMAP-fulltable")
@@ -416,9 +421,9 @@ extension Scenario {
             vKeymapTexts()
             KeyText.probe = false
             say("VDUMP begin VKEYMAP-seqs")
-            vKeymapSeqs()
+            switch phase { case "vim": vKeymapSeqs(); case "emacs": vEmacsSeqs(); default: vWordstarSeqs() }
             say("VDUMP begin VKEYMAP-live")
-            vKeymapVim(done)
+            switch phase { case "vim": vKeymapVim(done); case "emacs": vEmacs(done); default: vWordstar(done) }
         case "repeat":                   // I 3.6: fps's repeat speed as keys.json's "repeat" left it
             say("KEYTIMING " + keymap.timing.line)
             done()
@@ -428,72 +433,54 @@ extension Scenario {
     }
 
     /// 15.11: the key input alone with vim's keys: presses made here (KeyFake), each line the press, what it decided and
-    /// the keys waiting after it
+    /// the keys waiting after it (SeqBench)
     func vKeymapSeqs() {
-        let vim = KeyMap.defaults(.vim)
+        let b = SeqBench(.vim)
         let nav = KeyContext.page(.nav, .none), review = KeyContext.page(.code, .review), board = KeyContext.page(.code, .board)
-        var inp = KeyInput(vim), t = 0.0
-        func scene(_ name: String) { KeyFake.down = []; KeyFake.buttons = []; inp = KeyInput(vim); t = 0; say("KEYSEQ scene \(name)") }
-        func note(_ what: String, _ outs: [KeyOut], _ taken: Bool) {
-            let wait = inp.waiting.map { " wait=\"" + KeySeq.label($0.keys, .vim) + "\"" } ?? ""
-            say("KEYSEQ \(what) -> " + (outs.isEmpty ? "-" : outs.map(\.line).joined(separator: ", ")) + (taken ? " taken" : "") + wait)
-        }
-        func send(_ what: String, _ e: NSEvent?, _ ctx: KeyContext, busy: Bool = false) {
-            guard let e else { say("KEYSEQ \(what) no event"); return }
-            t += 1
-            var s = inp.handle(e, ctx, busy: busy, at: t)
-            var outs = s.outs
-            if s.again { s = inp.handle(e, ctx, busy: busy, at: t); outs += s.outs }
-            note(what, outs, s.taken)
-        }
-        func press(_ ch: String, _ code: UInt16, _ ctx: KeyContext, _ m: KeyMods = [], busy: Bool = false) {
-            send(Chord.prefix(m) + (ch == "\u{1b}" ? "esc" : ch == " " ? "space" : ch == "\t" ? "tab" : ch), KeyFake.key(ch, code: code, m), ctx, busy: busy)
-            _ = KeyFake.key(ch, code: code, m, up: true).map { inp.handle($0, ctx, busy: busy, at: t + 0.1) }
-        }
-        scene("done")                    // each whole sequence acts once; ⇧ of T and the Ctrl held through Ctrl-W Ctrl-W
-        press("g", 5, nav); press("g", 5, nav)
-        press("g", 5, nav); press("t", 17, nav)
-        press("g", 5, nav); press("T", 17, nav, .shift)
-        press("w", 13, nav, .ctrl); press("w", 13, nav)
-        press("w", 13, nav, .ctrl); press("w", 13, nav, .ctrl)
-        press("]", 30, nav); press("c", 8, nav)
-        press(" ", 49, nav); press("\t", 48, nav)
-        press(" ", 49, nav); press("3", 20, nav)
-        scene("review")                  // the second key of one never acts alone: z a is the fold, not the approval
-        press("z", 6, review); press("a", 0, review)
-        press("a", 0, review); press("d", 2, review); press("u", 32, review); press("q", 12, review)
-        press(" ", 49, review); press("a", 0, review)
-        press(" ", 49, nav); press("a", 0, nav)
-        press("d", 2, review, .ctrl); press("u", 32, review, .ctrl)
-        scene("given up")                // Esc, a key that does not go on (it acts on nothing), ⌘Q, another page in front
-        press("g", 5, nav); press("\u{1b}", 53, nav); press("\u{1b}", 53, nav)
-        press("g", 5, nav); press("x", 7, nav); press("x", 7, nav)
-        press(" ", 49, nav); press("q", 12, nav, .cmd); press("q", 12, nav, .cmd)
-        press(" ", 49, nav); press("b", 11, board); press("b", 11, board)
+        b.scene("done")                    // each whole sequence acts once; ⇧ of T and the Ctrl held through Ctrl-W Ctrl-W
+        b.press("g", 5, nav); b.press("g", 5, nav)
+        b.press("g", 5, nav); b.press("t", 17, nav)
+        b.press("g", 5, nav); b.press("T", 17, nav, .shift)
+        b.press("w", 13, nav, .ctrl); b.press("w", 13, nav)
+        b.press("w", 13, nav, .ctrl); b.press("w", 13, nav, .ctrl)
+        b.press("]", 30, nav); b.press("c", 8, nav)
+        b.press(" ", 49, nav); b.press("\t", 48, nav)
+        b.press(" ", 49, nav); b.press("3", 20, nav)
+        b.scene("review")                  // the second key of one never acts alone: z a is the fold, not the approval
+        b.press("z", 6, review); b.press("a", 0, review)
+        b.press("a", 0, review); b.press("d", 2, review); b.press("u", 32, review); b.press("q", 12, review)
+        b.press(" ", 49, review); b.press("a", 0, review)
+        b.press(" ", 49, nav); b.press("a", 0, nav)
+        b.press("d", 2, review, .ctrl); b.press("u", 32, review, .ctrl)
+        b.scene("given up")                // Esc, a key that does not go on (it acts on nothing), ⌘Q, another page in front
+        b.press("g", 5, nav); b.press("\u{1b}", 53, nav); b.press("\u{1b}", 53, nav)
+        b.press("g", 5, nav); b.press("x", 7, nav); b.press("x", 7, nav)
+        b.press(" ", 49, nav); b.press("q", 12, nav, .cmd); b.press("q", 12, nav, .cmd)
+        b.press(" ", 49, nav); b.press("b", 11, board); b.press("b", 11, board)
         // the same focus: a page with keys of its own takes the key; one with the same keys (in a list, every one) goes on
-        press(" ", 49, .page(.code, .file)); press("a", 0, review); press("a", 0, review)
-        press("]", 30, .page(.code, .file)); press("c", 8, .page(.code, .diff))
-        press("]", 30, .page(.nav, .file)); press("f", 3, .page(.nav, .review))
-        press(" ", 49, nav); press("p", 35, nav, busy: true); press("p", 35, nav)
-        press("g", 5, nav); send("mouse5", KeyFake.button(5), nav); send("mouse5 up", KeyFake.button(5, up: true), nav)
-        press("g", 5, nav); note("away", inp.away("resign"), false); press("g", 5, nav)
-        scene("held")                    // the OS's repeat of a key held: gg is g pressed twice; a whole one's last key once
-        send("g", KeyFake.key("g", code: 5), nav); send("g repeat", KeyFake.key("g", code: 5, repeated: true), nav)
-        send("g up", KeyFake.key("g", code: 5, up: true), nav); send("g", KeyFake.key("g", code: 5), nav)
-        send("g repeat", KeyFake.key("g", code: 5, repeated: true), nav); send("g up", KeyFake.key("g", code: 5, up: true), nav)
-        send("ctrl+d", KeyFake.key("d", code: 2, .ctrl), nav); send("ctrl+d repeat", KeyFake.key("d", code: 2, .ctrl, repeated: true), nav)
-        send("ctrl+d up", KeyFake.key("d", code: 2, .ctrl, up: true), nav)
-        scene("pair")                    // Tab waiting for its hold (session.board): a sequence's first key ends it as Tab alone
-        send("tab", KeyFake.key("\t", code: 48), nav); press("g", 5, nav); press("g", 5, nav)
-        scene("other places")            // a list, the dialog, the chat's input: no sequence begins there
+        b.press(" ", 49, .page(.code, .file)); b.press("a", 0, review); b.press("a", 0, review)
+        b.press("]", 30, .page(.code, .file)); b.press("c", 8, .page(.code, .diff))
+        b.press("]", 30, .page(.nav, .file)); b.press("f", 3, .page(.nav, .review))
+        b.press(" ", 49, nav); b.press("p", 35, nav, busy: true); b.press("p", 35, nav)
+        b.press("g", 5, nav); b.send("mouse5", KeyFake.button(5), nav); b.send("mouse5 up", KeyFake.button(5, up: true), nav)
+        b.press("g", 5, nav); b.note("away", b.inp.away("resign"), false); b.press("g", 5, nav)
+        b.scene("held")                    // the OS's repeat of a key held: gg is g pressed twice; a whole one's last key once
+        b.send("g", KeyFake.key("g", code: 5), nav); b.send("g repeat", KeyFake.key("g", code: 5, repeated: true), nav)
+        b.send("g up", KeyFake.key("g", code: 5, up: true), nav); b.send("g", KeyFake.key("g", code: 5), nav)
+        b.send("g repeat", KeyFake.key("g", code: 5, repeated: true), nav); b.send("g up", KeyFake.key("g", code: 5, up: true), nav)
+        b.send("ctrl+d", KeyFake.key("d", code: 2, .ctrl), nav); b.send("ctrl+d repeat", KeyFake.key("d", code: 2, .ctrl, repeated: true), nav)
+        b.send("ctrl+d up", KeyFake.key("d", code: 2, .ctrl, up: true), nav)
+        b.scene("pair")                    // Tab waiting for its hold (session.board): a sequence's first key ends it as Tab alone
+        b.send("tab", KeyFake.key("\t", code: 48), nav); b.press("g", 5, nav); b.press("g", 5, nav)
+        b.scene("other places")            // a list, the dialog, the chat's input: no sequence begins there
         for (ctx, name) in [(KeyContext.overlay(typing: false), "list"), (.overlay(typing: true), "typing"), (.dialog(executing: false), "dialog"),
                             (.chat(box: false), "chat")] {
             say("KEYSEQ in \(name)")
-            press("g", 5, ctx); press(" ", 49, ctx); press("d", 2, ctx, .ctrl)
+            b.press("g", 5, ctx); b.press(" ", 49, ctx); b.press("d", 2, ctx, .ctrl)
         }
-        scene("modifier")                // ⌥ alone while one waits does not begin board.freeLook
-        press("g", 5, board); send("opt down", KeyFake.mods(.opt), board); note("the timer", inp.advance(to: t + 1, board, busy: false), false)
-        send("opt up", KeyFake.mods([]), board); press("g", 5, board)
+        b.scene("modifier")                // ⌥ alone while one waits does not begin board.freeLook
+        b.press("g", 5, board); b.send("opt down", KeyFake.mods(.opt), board); b.note("the timer", b.inp.advance(to: b.t + 1, board, busy: false), false)
+        b.send("opt up", KeyFake.mods([]), board); b.press("g", 5, board)
     }
 
     /// 15.11: vim's keys through the window: what a sequence shows in the status bar and what it does, the half pages,
@@ -1112,5 +1099,32 @@ extension Scenario {
                 done()
             }
         }
+    }
+}
+
+/// 15.11, 15.12: the key input alone with a layout's keys, for T18's KEYSEQ lines: the presses are made here (KeyFake) and
+/// handed to it, nothing is performed
+final class SeqBench {
+    let map: KeyMap
+    var inp: KeyInput, t = 0.0
+    convenience init(_ p: KeyPreset) { self.init(KeyMap.defaults(p)) }
+    init(_ m: KeyMap) { map = m; inp = KeyInput(m) }
+    func scene(_ name: String) { KeyFake.down = []; KeyFake.buttons = []; inp = KeyInput(map); t = 0; say("KEYSEQ scene \(name)") }
+    func note(_ what: String, _ outs: [KeyOut], _ taken: Bool) {
+        let wait = inp.waiting.map { " wait=\"" + KeySeq.label($0.keys, map.preset) + "\"" } ?? ""
+        say("KEYSEQ \(what) -> " + (outs.isEmpty ? "-" : outs.map(\.line).joined(separator: ", ")) + (taken ? " taken" : "") + wait)
+    }
+    func send(_ what: String, _ e: NSEvent?, _ ctx: KeyContext, busy: Bool = false) {
+        guard let e else { say("KEYSEQ \(what) no event"); return }
+        t += 1
+        var s = inp.handle(e, ctx, busy: busy, at: t)
+        var outs = s.outs
+        if s.again { s = inp.handle(e, ctx, busy: busy, at: t); outs += s.outs }
+        note(what, outs, s.taken)
+    }
+    /// a key pressed and let go
+    func press(_ ch: String, _ code: UInt16, _ ctx: KeyContext, _ m: KeyMods = [], busy: Bool = false) {
+        send(Chord.prefix(m) + (ch == "\u{1b}" ? "esc" : ch == " " ? "space" : ch == "\t" ? "tab" : ch), KeyFake.key(ch, code: code, m), ctx, busy: busy)
+        _ = KeyFake.key(ch, code: code, m, up: true).map { inp.handle($0, ctx, busy: busy, at: t + 0.1) }
     }
 }

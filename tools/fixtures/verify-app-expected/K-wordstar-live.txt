@@ -1,0 +1,69 @@
+# 03 15.12 (T18 23), the preset wordstar: the same through the window: the status bar's words (bar), the page, the screens, the searches, the tabs' list, the board
+KEYLIVE ctrl+q bar="Ctrl-Q …  Ctrl-U でやめる   r 先頭へ   c 末尾へ   s 行頭へ   d 行末へ   p 戻る   n 進む   f ファイル内検索   g プロジェクト内検索   i 行へ   . 次のファイル   , 前のファイル"
+KEYLIVE given up bar="-"
+KEYLIVE ctrl+k bar="Ctrl-K …  Ctrl-U でやめる   x 終了   l プロジェクト   f ツリー   e o ファイルを開く   d q タブを閉じる   . 次のタブ   , 前のタブ   t タブの一覧"
+KEYLIVE given up bar="-"
+KEYLIVE ctrl+o bar="Ctrl-O …  Ctrl-U でやめる   ] 次のアプリ   [ 前のアプリ   p 画面   g 変更   k 次の欄へ   n 次に見る所へ   j バインディングへ   e エディタで開く   r 右の列   b 構成図   l 凡例   m 全体図   c チャットへ   1〜9・0 番号のセッション   Tab 直前   w 回答待ち   s セッション一覧   f 追って開く"
+KEYLIVE given up bar="-"
+KEYLIVE esc bar="-"
+KEYLIVE z bar="-" beeps=1
+KEYLIVE bottom last=true
+KEYLIVE page down at the end last=true
+KEYLIVE top line=1 top=0
+KEYLIVE page up at the top line=1
+KEYLIVE down down down up JsonuiBranchRuntime.swift line=3 focus=code overlay=-
+KEYLIVE page down a screen but two=true caret at its height=true
+KEYLIVE page down again=true caret=true
+KEYLIVE page up twice top=0 line=3
+KEYLIVE ctrl+q ctrl+f overlay=find line=1
+KEYLIVE ctrl+l in the window overlay=- match="import" no=1
+KEYLIVE ctrl+l overlay=- match="import" no=2
+KEYLIVE ctrl+l overlay=- match="import" no=1
+KEYLIVE ctrl+u, back where it began overlay=- line=1
+KEYLIVE enter overlay=- match="import" no=1
+KEYLIVE ctrl+u, back where it began overlay=- line=2
+KEYLIVE ctrl+u again overlay=- line=2 beeps=1
+KEYLIVE a search far away moved=true
+KEYLIVE back line=true top=true
+KEYLIVE no action line=true top=true beeps=1
+KEYLIVE a search in the middle of long lines line=3001
+KEYLIVE back line=true top=true
+KEYLIVE list page down=true rows=true
+KEYLIVE list page up=true
+KEYLIVE figure page down=true
+KEYLIVE figure page up=true
+KEYLIVE keys.json's figure page down=true
+KEYLIVE a search in the figure opened=true moved=true
+KEYLIVE back as it was=true
+KEYLIVE tabs overlay=tabs row=0 of 3
+KEYLIVE tabs first is another=true last is this=true
+KEYLIVE enter home.spec.json line=1 focus=code overlay=-
+KEYLIVE tabs enter JsonuiBranchRuntime.swift line=112 focus=code overlay=-
+KEYLIVE tabs filtered=true
+KEYLIVE given up overlay=- row=-1 of 0
+KEYLIVE a tab built again meanwhile in front=true
+KEYLIVE a tab built again keeps its place=true
+KEYLIVE a tab closed meanwhile JsonuiBranchRuntime.swift line=112 focus=code overlay=- beeps=1
+KEYLIVE quick overlay=quick row=0 of 60
+KEYLIVE down overlay=quick row=0 of 60
+KEYLIVE up overlay=quick row=0 of 60
+KEYLIVE the searches' key overlay=quick row=1 of 60
+KEYLIVE given up overlay=- row=-1 of 0
+KEYLIVE sessions overlay=sessions row=-1 of 0
+KEYLIVE ctrl+q overlay=sessions row=-1 of 0
+KEYLIVE ctrl+k overlay=sessions row=-1 of 0
+KEYLIVE given up overlay=- row=-1 of 0
+KEYLIVE chat focus=chat
+KEYLIVE ctrl+q in the chat bar="-"
+KEYLIVE given up focus=code
+KEYLIVE board=true selected=true
+KEYLIVE a part selected=true
+KEYLIVE given up selected=false
+KEYLIVE again beeps=1
+KEYLIVE a search on the board from none selected=true moved=true sideways=true
+KEYLIVE back as it was=true
+KEYLIVE a search on the board from a part selected=true moved=true sideways=true
+KEYLIVE back as it was=true
+KEYLIVE another scale after the search moved=true back=true in sight=true
+KEYLIVE ctrl+k on the board bar="Ctrl-K …  Ctrl-U でやめる   x 終了   l プロジェクト   f ツリー   e o ファイルを開く   d q タブを閉じる   . 次のタブ   , 前のタブ   t タブの一覧"
+KEYLIVE a search on the board, built again in between found=true selected=false

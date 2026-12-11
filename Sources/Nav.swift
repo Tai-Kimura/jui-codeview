@@ -245,6 +245,8 @@ final class NavOutline: NSObject, NSOutlineViewDataSource, NSOutlineViewDelegate
     }
     /// 03 15.11: half of the rows shown (page.halfDown, page.halfUp)
     var halfRows: Int { max(1, outline.rows(in: outline.visibleRect).length / 2) }
+    /// 03 15.12: the rows shown but for two (page.down, page.up)
+    var pageRows: Int { max(1, outline.rows(in: outline.visibleRect).length - 2) }
     /// 03 15.11: fold.open opens the row chosen; fold.close closes it, or, when it is not open, the one it is in (chosen
     /// then), as vim's zc
     func foldSelected(open: Bool) {

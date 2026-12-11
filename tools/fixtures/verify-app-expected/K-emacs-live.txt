@@ -1,0 +1,93 @@
+# 03 15.12 (T18 23), the preset emacs: the same through the window: the status bar's words (bar), the page, the screens, the searches, the tabs' list, the board
+KEYLIVE ctrl+x bar="Ctrl-X …  Ctrl-G でやめる   Ctrl-C 終了   p … プロジェクト ほか 4 つ   d Ctrl-J ツリー   g 変更   o 次の欄へ   O 前の欄へ   Ctrl-F f ファイルを開く   k タブを閉じる   1 両方の列   → 次のタブ   ← 前のタブ   b Ctrl-B タブの一覧"
+KEYLIVE given up bar="-"
+KEYLIVE ctrl+c bar="Ctrl-C …  Ctrl-G でやめる   ] 次のアプリ   [ 前のアプリ   p 画面   e エディタで開く   v まとめ ↔ 時系列   r 右の列   b 構成図   l 凡例   m 全体図   c チャットへ   1〜9・0 番号のセッション   ⌥1〜⌥0 送り先をその番号に   Tab 直前   w 回答待ち   s セッション一覧   f 追って開く"
+KEYLIVE given up bar="-"
+KEYLIVE opt+g bar="⌥G …  Ctrl-G でやめる   n ⌥N 次に見る所へ   g ⌥G 行へ"
+KEYLIVE given up bar="-"
+KEYLIVE ctrl+h bar="Ctrl-H …  Ctrl-G でやめる   b キー一覧"
+KEYLIVE given up bar="-"
+KEYLIVE esc bar="-"
+KEYLIVE z bar="-" beeps=1
+KEYLIVE bottom last=true
+KEYLIVE page down at the end last=true
+KEYLIVE top line=1 top=0
+KEYLIVE page up at the top line=1
+KEYLIVE down down down up JsonuiBranchRuntime.swift line=3 focus=code overlay=-
+KEYLIVE page down a screen but two=true caret at its height=true
+KEYLIVE page down again=true caret=true
+KEYLIVE page up twice top=0 line=3
+KEYLIVE before the search JsonuiBranchRuntime.swift line=3 focus=code overlay=-
+KEYLIVE ctrl+s overlay=find line=3
+KEYLIVE ctrl+s with nothing typed overlay=find line=3 beeps=1
+KEYLIVE ctrl+s overlay=- match="import" no=1
+KEYLIVE ctrl+s overlay=- match="import" no=2
+KEYLIVE ctrl+s overlay=- match="import" no=1
+KEYLIVE ctrl+r overlay=- match="import" no=2
+KEYLIVE ctrl+g, back where it began overlay=- line=3
+KEYLIVE ctrl+g again overlay=- line=3 beeps=1
+KEYLIVE ctrl+s later overlay=find line=3
+KEYLIVE enter overlay=- match="import" no=1
+KEYLIVE ctrl+s after enter overlay=find match="import" no=1
+KEYLIVE ctrl+s from a match overlay=- match="import" no=2
+KEYLIVE ctrl+s after a move overlay=find line=9
+KEYLIVE ctrl+g closes it overlay=- line=9
+KEYLIVE ctrl+s ctrl+s overlay=- match="import" no=1
+KEYLIVE ctrl+s after a click overlay=find match="import" no=1
+KEYLIVE enter overlay=- match="import" no=1
+KEYLIVE cmd+g overlay=- match="import" no=2
+KEYLIVE ctrl+g, back where it began overlay=- line=1
+KEYLIVE ctrl+g after a click overlay=- match="import" no=1 beeps=1
+KEYLIVE ctrl+r title="ファイル内を探す（上へ）"
+KEYLIVE enter, up overlay=- match="import" no=2
+KEYLIVE ctrl+r with none overlay=- match="import" no=2 beeps=1
+KEYLIVE ctrl+r after none overlay=find match="import" no=2
+KEYLIVE ctrl+x y overlay=find line=1
+KEYLIVE ctrl+s in the window overlay=- match="import" no=1
+KEYLIVE ctrl+x y again overlay=- match="import" no=2
+KEYLIVE ctrl+x z, back where it began overlay=- line=1
+KEYLIVE a search far away moved=true
+KEYLIVE back line=true top=true
+KEYLIVE no action line=true top=true beeps=2
+KEYLIVE a search in the middle of long lines line=3001
+KEYLIVE back line=true top=true
+KEYLIVE list page down=true rows=true
+KEYLIVE list page up=true
+KEYLIVE figure page down=true
+KEYLIVE figure page up=true
+KEYLIVE keys.json's figure page down=true
+KEYLIVE a search in the figure opened=true moved=true
+KEYLIVE back as it was=true
+KEYLIVE tabs overlay=tabs row=0 of 3
+KEYLIVE tabs first is another=true last is this=true
+KEYLIVE enter home.spec.json line=1 focus=code overlay=-
+KEYLIVE tabs enter JsonuiBranchRuntime.swift line=112 focus=code overlay=-
+KEYLIVE tabs filtered=true
+KEYLIVE given up overlay=- row=-1 of 0
+KEYLIVE a tab built again meanwhile in front=true
+KEYLIVE a tab built again keeps its place=true
+KEYLIVE a tab closed meanwhile JsonuiBranchRuntime.swift line=112 focus=code overlay=- beeps=1
+KEYLIVE quick overlay=quick row=0 of 60
+KEYLIVE down overlay=quick row=1 of 60
+KEYLIVE up overlay=quick row=0 of 60
+KEYLIVE the searches' key overlay=quick row=1 of 60
+KEYLIVE the searches' key overlay=quick row=0 of 60
+KEYLIVE given up overlay=- row=-1 of 0
+KEYLIVE sessions overlay=sessions row=-1 of 0
+KEYLIVE ctrl+x overlay=sessions row=-1 of 0
+KEYLIVE ctrl+c overlay=sessions row=-1 of 0
+KEYLIVE given up overlay=- row=-1 of 0
+KEYLIVE chat focus=chat
+KEYLIVE ctrl+x in the chat bar="-"
+KEYLIVE given up focus=code
+KEYLIVE board=true selected=true
+KEYLIVE a part selected=true
+KEYLIVE given up selected=false
+KEYLIVE again beeps=1
+KEYLIVE a search on the board from none selected=true moved=true sideways=true
+KEYLIVE back as it was=true
+KEYLIVE a search on the board from a part selected=true moved=true sideways=true
+KEYLIVE back as it was=true
+KEYLIVE another scale after the search moved=true back=true in sight=true
+KEYLIVE ctrl+c on the board bar="Ctrl-C …  Ctrl-G でやめる   ] 次のアプリ   [ 前のアプリ   p 画面   e エディタで開く   v まとめ ↔ 時系列   r 右の列   b 構成図   l 凡例   m 全体図   c チャットへ   1〜9・0 番号のセッション   ⌥1〜⌥0 送り先をその番号に   Tab 直前   w 回答待ち   s セッション一覧   f 追って開く"
+KEYLIVE a search on the board, built again in between found=true selected=false

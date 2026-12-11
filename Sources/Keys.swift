@@ -11,6 +11,8 @@ enum KeyAction: String, CaseIterable {
     // overlay (MainController.performOverlay)
     case overlayClose = "overlay.close", overlayUp = "overlay.up", overlayDown = "overlay.down", overlayPick = "overlay.pick",
          overlayNextProject = "overlay.nextProject", overlayPrevProject = "overlay.prevProject", overlayCloseLegend = "overlay.closeLegend"
+    // 03 15.12: the in-page find's window: what is typed searched for down or up; the other lists do nothing with them
+    case overlayFindNext = "overlay.findNext", overlayFindPrev = "overlay.findPrev"
     // the session list's (I6, 03 15.8): its numbers and their assignments; the other lists do nothing with them
     case overlaySlot1 = "overlay.slot1", overlaySlot2 = "overlay.slot2", overlaySlot3 = "overlay.slot3",
          overlaySlot4 = "overlay.slot4", overlaySlot5 = "overlay.slot5", overlaySlot6 = "overlay.slot6",
@@ -32,18 +34,23 @@ enum KeyAction: String, CaseIterable {
          foldOpen = "fold.open", foldClose = "fold.close",          // 03 15.11 (vim's zo zc)
          attentionNext = "attention.next", pageTop = "page.top", pageBottom = "page.bottom",
          pageHalfDown = "page.halfDown", pageHalfUp = "page.halfUp", // 03 15.11 (vim's Ctrl-D Ctrl-U)
+         pageDown = "page.down", pageUp = "page.up",                 // 03 15.12 (Emacs' Ctrl-V, WordStar's Ctrl-C)
+         pageCancel = "page.cancel",                                 // 03 15.12 (Emacs' Ctrl-G on the page)
          lineStart = "line.start", lineEnd = "line.end",
          noiseToggle = "noise.toggle", fileQuickOpen = "file.quickOpen",
          chainSlot1 = "chain.slot1", chainSlot2 = "chain.slot2", chainSlot3 = "chain.slot3", chainSlot4 = "chain.slot4",
          chainSlot5 = "chain.slot5", chainSlot6 = "chain.slot6", chainSlot7 = "chain.slot7", chainSlot8 = "chain.slot8",
          chainSlot9 = "chain.slot9", jumpBinding = "jump.binding", jumpTest = "jump.test",
          historyBack = "history.back", historyForward = "history.forward", findOpen = "find.open", findNext = "find.next",
-         findPrev = "find.prev", findProject = "find.project", gotoLine = "goto.line", changeNext = "change.next",
+         findPrev = "find.prev",
+         findForward = "find.forward", findBackward = "find.backward",   // 03 15.12 (Emacs' Ctrl-S Ctrl-R)
+         findProject = "find.project", gotoLine = "goto.line", changeNext = "change.next",
          changePrev = "change.prev", editorOpen = "editor.open", locationCopy = "location.copy",
          specToggleView = "spec.toggleView", diffToggleView = "diff.toggleView", peekOpen = "peek.open",
          tabClose = "tab.close", tabCloseOrWindow = "tab.closeOrWindow", columnRail = "column.rail", columnNav = "column.nav",
          columnBoth = "column.both", screenNext = "screen.next", screenPrev = "screen.prev",
          fileNext = "file.next", filePrev = "file.prev", tabNext = "tab.next", tabPrev = "tab.prev", tabReopen = "tab.reopen",
+         tabList = "tab.list",                                           // 03 15.12 (Emacs' Ctrl-X b)
          boardToggle = "board.toggle",
          legendOpen = "legend.open", boardChangedOnly = "board.changedOnly", boardRelatedOnly = "board.relatedOnly",
          tagNext = "tag.next", tagPrev = "tag.prev",
@@ -83,6 +90,9 @@ enum KeyAction: String, CaseIterable {
     // chat.wheel is no longer reserved (I12: fps's ⇧V held), nor chat.talk (I7: fps's t, ⇧T and the button 4 held)
     // session.board is no longer reserved (I6: fps's Tab held, a pair with focus.next)
     case chatTalk = "chat.talk", sessionBoard = "session.board", boardFreeLook = "board.freeLook", chatWheel = "chat.wheel"
+    // 03 15.12: gives up what is under way: a sequence that waits for its next key, the words being spoken (chat.talk), the
+    // cards of chat.wheel; looked up only then
+    case inputCancel = "input.cancel"
     // pointer (the mouse: SpecCanvas, VerifyBoard, Code; 03 3.5.7)
     case pointerJump = "pointer.jump", pointerZoom = "pointer.zoom", pointerPanel = "pointer.panel"
     static func slot(_ n: Int) -> KeyAction? { (1...9).contains(n) ? KeyAction(rawValue: "chain.slot\(n)") : nil }
@@ -347,7 +357,7 @@ enum KeyGrid {
 
 // MARK: - the action table (03 3.5.2)
 
-enum KeyScope: String { case dialog, overlay, review, board, global, canvas, chat, pointer }
+enum KeyScope: String { case dialog, overlay, review, board, global, canvas, chat, waiting, pointer }
 
 struct KeyMods: OptionSet, Hashable {
     let rawValue: Int
@@ -546,7 +556,8 @@ struct Chord: Hashable {
         }
     }
     /// acts in a list's input field (quick, find, pfind, goto; 03 3.5.6 D6): Esc, Return, ↑, ↓, or led by ⌘ or ⌃.
-    /// The same rule as KeyMap.resolve's .overlay(typing: true); the other keys go into the field
+    /// The same rule as KeyMap.resolve's .overlay(typing: true); the other keys go into the field. wordstar leaves more to
+    /// it (KeyMap.actsInField)
     var actsInField: Bool {
         if !isKeyboard { return false }             // a click, a wheel turn, a button or a modifier alone is not typed
         if case .named(let n) = key, [.escape, .return, .up, .down].contains(n) { return true }
@@ -593,10 +604,15 @@ enum KeyBind {
     func isKind(_ k: KeyKind) -> Bool { switch self { case .chord(let c): return c.isKind(k); case .seq: return k == .first || k == .char } }
 }
 
-/// the layouts of default keys (03 3.5.2, 15.1): classic (the keys before I), fps (WASD and the keys moved around them)
-/// and vim (classic with vim's keys and what they push aside: 15.11). keys.json's "preset" picks one (3.5.6)
+/// the layouts of default keys (03 3.5.2, 15.1): classic (the keys before I), fps (WASD and the keys moved around them),
+/// vim (classic with vim's keys and what they push aside: 15.11), emacs and wordstar (classic with those editors' keys:
+/// 15.12, KeyLayouts). keys.json's "preset" picks one (3.5.6)
 enum KeyPreset: String, CaseIterable {
-    case classic, fps, vim
+    case classic, fps, vim, emacs, wordstar
+    /// 15.12: a sequence's keys after its first may be pressed with Ctrl still held (^K^D is ^K D), as in WordStar
+    var ctrlMayStay: Bool { self == .wordstar }
+    /// 15.12: the layouts whose moves are Ctrl's keys: the texts show those where another layout's letters are
+    var ctrlMoves: Bool { self == .emacs || self == .wordstar }
     /// the layout of a launch that is not a scenario and has no preset in keys.json: fps since I-default, the last
     /// of I's commits (classic before it, while the keys fps moves to were still empty). 03 15.1
     static let launchDefault: KeyPreset = .fps
@@ -624,7 +640,7 @@ enum KeyPreset: String, CaseIterable {
 }
 
 /// one row of the action table: the id, the scope it is looked up in, the default keys (classic's; fps's and vim's when
-/// they differ), the keys that cannot be taken off (keys.json cannot remove them nor give them to another action), whether
+/// they differ; emacs's and wordstar's are KeyLayouts', classic's when they have none there), the keys that cannot be taken off (keys.json cannot remove them nor give them to another action), whether
 /// it is reserved and its keys planned (classic's, may be none; fps's when they differ), whether a key held down
 /// repeats the action (03 3.6 of I: the moves, and the chat input's newline, undo and redo (12 5.2); any other action
 /// does nothing on the OS's repeat), and whether it acts while held: from the press to the release (hold; I 3.6)
@@ -651,7 +667,13 @@ struct KeyDef {
     var isReserved: Bool { reserved }
     /// the default keys of a layout
     func keys(_ p: KeyPreset) -> [String] {
-        switch p { case .classic: return defaults; case .fps: return fps ?? defaults; case .vim: return vim ?? defaults }
+        switch p {
+        case .classic: return defaults
+        case .fps: return fps ?? defaults
+        case .vim: return vim ?? defaults
+        case .emacs: return KeyLayouts.emacs[action] ?? defaults
+        case .wordstar: return KeyLayouts.wordstar[action] ?? defaults
+        }
     }
     /// the keys planned in a layout ([] when not reserved, isReserved, or none planned there)
     func plannedKeys(_ p: KeyPreset) -> [String] { isReserved ? (p == .fps ? (fpsPlanned ?? planned) : planned) : [] }
@@ -734,6 +756,8 @@ struct KeyMap {
         KeyDef(.overlayNextProject, .overlay, ["}"], fps: ["}", "cmd+shift+d"]),
         KeyDef(.overlayPrevProject, .overlay, ["{"], fps: ["{", "cmd+shift+a"]),
         KeyDef(.overlayCloseLegend, .overlay, ["l"]),
+        KeyDef(.overlayFindNext, .overlay, []),
+        KeyDef(.overlayFindPrev, .overlay, []),
         // I6 (03 15.8): the session list's numbers (fps 1–9 and 0, as the page's session.slotN) and the assignment of
         // the row chosen to a number (fps ⌥1–⌥0, as session.assignN); classic none
         KeyDef(.overlaySlot1, .overlay, [], fps: ["1"], vim: ["1"]),
@@ -789,6 +813,10 @@ struct KeyMap {
         // 15.11: half of what is shown, the caret (in a list, the row) going with it; no key in classic and fps
         KeyDef(.pageHalfDown, .global, [], vim: ["ctrl+d"], repeats: true),
         KeyDef(.pageHalfUp, .global, [], vim: ["ctrl+u"], repeats: true),
+        // 15.12: one screen but for two lines, in the same way; no key in classic, fps and vim
+        KeyDef(.pageDown, .global, [], repeats: true),
+        KeyDef(.pageUp, .global, [], repeats: true),
+        KeyDef(.pageCancel, .global, []),       // 15.12: back to where a search began, the board's selection off; no key there
         KeyDef(.lineStart, .global, ["0"], fps: ["^"], vim: ["0", "^"]),
         KeyDef(.lineEnd, .global, ["$"]),
         KeyDef(.noiseToggle, .global, ["z"], fps: ["h"], vim: ["z i"]),
@@ -809,6 +837,9 @@ struct KeyMap {
         KeyDef(.findOpen, .global, ["/", "cmd+f"]),
         KeyDef(.findNext, .global, ["n", "cmd+g"], repeats: true),
         KeyDef(.findPrev, .global, ["N", "cmd+shift+g"], repeats: true),
+        // 15.12: the find's window, or, pressed again after a search, the next match; no key in classic, fps and vim
+        KeyDef(.findForward, .global, []),      // held, it does not go on: its first press may have opened the window
+        KeyDef(.findBackward, .global, []),
         KeyDef(.findProject, .global, ["F", "cmd+shift+f"], fps: ["cmd+shift+f"]),
         KeyDef(.gotoLine, .global, [":", "cmd+l"]),
         KeyDef(.changeNext, .global, ["."], vim: ["] c", "."], repeats: true),
@@ -831,6 +862,7 @@ struct KeyMap {
         KeyDef(.tabNext, .global, [], fps: ["D", "shift+right", "ctrl+tab"], vim: ["g t", "ctrl+tab"], repeats: true),
         KeyDef(.tabPrev, .global, [], fps: ["A", "shift+left", "ctrl+shift+tab"], vim: ["g T", "ctrl+shift+tab"], repeats: true),
         KeyDef(.tabReopen, .global, [], fps: ["cmd+shift+t"], vim: ["cmd+shift+t"]),
+        KeyDef(.tabList, .global, []),                                      // 15.12: no key in classic, fps and vim
         KeyDef(.boardToggle, .global, ["g"], vim: ["space b"]),
         KeyDef(.legendOpen, .global, ["l"], vim: ["space l"]),
         KeyDef(.boardChangedOnly, .global, ["f"], fps: ["F"]),
@@ -899,6 +931,7 @@ struct KeyMap {
         // 12 14 (I12): the canned lines around the pointer while held, the one in the direction moved sent on the
         // release; fps ⇧V, classic none
         KeyDef(.chatWheel, .global, [], fps: ["V"], vim: ["V"], hold: true),
+        KeyDef(.inputCancel, .waiting, ["escape"], fixed: ["escape"]),
         KeyDef(.pointerJump, .pointer, ["cmd+click"]),
         KeyDef(.pointerZoom, .pointer, ["cmd+wheel"]),
         KeyDef(.pointerPanel, .pointer, ["rightclick"]),
@@ -915,6 +948,7 @@ struct KeyMap {
         .overlaySlot1, .overlaySlot2, .overlaySlot3, .overlaySlot4, .overlaySlot5, .overlaySlot6, .overlaySlot7, .overlaySlot8,
         .overlaySlot9, .overlaySlot10, .overlayAssign1, .overlayAssign2, .overlayAssign3, .overlayAssign4, .overlayAssign5,
         .overlayAssign6, .overlayAssign7, .overlayAssign8, .overlayAssign9, .overlayAssign10,
+        .overlayFindNext, .overlayFindPrev, .inputCancel,
         .canvasPageUp, .canvasPageDown,
         .chatSend, .chatNewline, .chatLeave, .chatEditCut, .chatEditCopy, .chatEditPaste, .chatEditSelectAll, .chatEditUndo, .chatEditRedo,
         .chatAttachImage,       // J2: the image is added to the input; nothing of the tab is read
@@ -924,8 +958,8 @@ struct KeyMap {
         // only and related only filters (6l: the tab's VerifyPage only, as Esc and the board's buttons), the part under
         // the pointer in its right pane while held (I11: board.freeLook, the same pane), the tab closed
         .cursorUp, .cursorDown, .cursorLeft, .cursorRight, .pageTop, .pageBottom, .pageHalfDown, .pageHalfUp,
-        .foldOpen, .foldClose, .lineStart, .lineEnd, .gotoLine,
-        .changeNext, .changePrev, .findOpen, .findNext, .findPrev, .itemFold, .locationCopy, .peekOpen,
+        .pageDown, .pageUp, .pageCancel, .foldOpen, .foldClose, .lineStart, .lineEnd, .gotoLine,
+        .changeNext, .changePrev, .findOpen, .findNext, .findPrev, .findForward, .findBackward, .itemFold, .locationCopy, .peekOpen,
         .boardZoomIn, .boardZoomOut, .boardZoomReset, .boardZoomFit, .boardScrollStart, .boardScrollEnd, .pointerZoom,
         .boardMap, .boardDeselect, .pointerPanel, .boardChangedOnly, .boardRelatedOnly, .boardFreeLook,
         .tabClose, .tabCloseOrWindow,
@@ -947,7 +981,7 @@ struct KeyMap {
         // and the tabs (03 15.3): the tab to the right or left (onto another project's tab too), and a closed tab opened
         // again (its own project's page; the page left goes on its own project's back). file.next and file.prev are
         // refused: a run opens the current project's files one after another in one tab, as J K open its screens
-        .tabNext, .tabPrev, .tabReopen,
+        .tabNext, .tabPrev, .tabReopen, .tabList,
     ]
     /// the actions decided by where the key lands, not by the list (12 2.1, 6i): item.open (Enter) is refused in the
     /// code column's page only; a row of the nav is the current project's and opens; the rail's rows are railActivated's
@@ -969,10 +1003,17 @@ struct KeyMap {
                       seqs: all { d in KeySeq.takes(d) ? d.keys(p).compactMap { KeySeq.parse($0) } : [] },
                       order: all { $0.keys(p).compactMap { KeyBind.parse($0)?.text } })
     }
-    private static let classicDefaults = made(.classic), fpsDefaults = made(.fps), vimDefaults = made(.vim)
+    private static let classicDefaults = made(.classic), fpsDefaults = made(.fps), vimDefaults = made(.vim),
+                       emacsDefaults = made(.emacs), wordstarDefaults = made(.wordstar)
     /// a layout's default keys, with nothing of keys.json
     static func defaults(_ p: KeyPreset) -> KeyMap {
-        switch p { case .classic: return classicDefaults; case .fps: return fpsDefaults; case .vim: return vimDefaults }
+        switch p {
+        case .classic: return classicDefaults
+        case .fps: return fpsDefaults
+        case .vim: return vimDefaults
+        case .emacs: return emacsDefaults
+        case .wordstar: return wordstarDefaults
+        }
     }
     /// whether a key held down repeats the action (03 3.6 of I)
     static func repeats(_ a: KeyAction) -> Bool { def[a]?.repeats ?? false }
@@ -1000,7 +1041,7 @@ struct KeyMap {
                 }.map(\.element)
             }
             var l: [KeyKind: String] = [:]
-            for k in KeyKind.allCases { if let b = binds.first(where: { $0.isKind(k) }) { l[k] = b.label(preset) } }
+            for k in KeyKind.allCases { if let b = binds.first(where: { isKind(d.action, $0, k) }) { l[k] = b.label(preset) } }
             labels[d.action] = l
         }
     }
@@ -1039,8 +1080,6 @@ struct KeyMap {
         default: return nil
         }
     }
-    /// 12 14.5 (I12): whether a press is Esc (its key's place, whatever the modifiers)
-    static func isEscape(_ e: NSEvent) -> Bool { e.type == .keyDown && e.keyCode == 53 }
     /// the first key's modifiers, for a scenario's synthesized click
     func pointerFlags(_ a: KeyAction) -> NSEvent.ModifierFlags {
         let m = chords[a]?.first?.mods ?? []
@@ -1052,7 +1091,12 @@ struct KeyMap {
         return f
     }
     /// the key whose label labelOf gives
-    func chordOf(_ a: KeyAction, _ k: KeyKind) -> Chord? { (chords[a] ?? []).first { $0.isKind(k) } }
+    func chordOf(_ a: KeyAction, _ k: KeyKind) -> Chord? { (chords[a] ?? []).first { isKind(a, .chord($0), k) } }
+    /// KeyBind.isKind, but the kind field as this layout takes it (actsInField; 15.12)
+    private func isKind(_ a: KeyAction, _ b: KeyBind, _ k: KeyKind) -> Bool {
+        if k == .field, case .chord(let c) = b { return actsInField(a, c) }
+        return b.isKind(k)
+    }
     func list(_ s: KeyScope) -> [(KeyAction, Chord)] { lists[s] ?? [] }
 
     /// the keys of a scope's actions that cannot be taken off (03 3.5.2)
@@ -1102,20 +1146,42 @@ struct KeyMap {
         let ev = e.type == .otherMouseDown ? KeyEv(key: .button(KeyMap.button(e)), mods: KeyMods(e.modifierFlags)) : KeyEv(e)
         return KeyMap.lead(ev, (chords[.chatTalk] ?? []).map { (KeyAction.chatTalk, $0) }) != nil
     }
+    /// 15.12: in emacs and wordstar a character with Ctrl, ⌥ or ⌘ is a key of its own, also in the dialog and the lists:
+    /// one that is none of theirs does nothing, not what the character alone does (⌘A on a link's dialog: a, "open
+    /// without asking from now on")
+    private func ownCtrl(_ ev: KeyEv) -> Bool {
+        guard preset.ctrlMoves, case .char = ev.key else { return false }
+        return !ev.mods.isDisjoint(with: [.ctrl, .opt, .cmd])
+    }
+    /// 15.12: in emacs and wordstar a character pressed with Ctrl or ⌥: on the page the window keeps one that has no
+    /// action (a beep), where AppKit would move the text by its own Ctrl keys (Ctrl-V, Ctrl-A)
+    func keepsCtrl(_ e: NSEvent) -> Bool {
+        guard preset.ctrlMoves, e.type == .keyDown else { return false }
+        let ev = KeyEv(e)
+        guard case .char(let c) = ev.key, KeyInput.readable(c) else { return false }
+        return !ev.mods.isDisjoint(with: [.ctrl, .opt]) && !ev.mods.contains(.cmd)
+    }
+    /// whether a key acts in a list's input field (Chord.actsInField). 15.12: in wordstar the field keeps its Ctrl keys (its
+    /// own editing: Ctrl-E the end of the line) but those that close the list or search
+    func actsInField(_ a: KeyAction, _ c: Chord) -> Bool {
+        c.actsInField && !(preset == .wordstar && c.lead == .ctrl && ![.overlayClose, .overlayFindNext, .overlayFindPrev].contains(a))
+    }
     /// the action done on a press and the key it matched (03 3.5.4)
     private func hit(_ ev: KeyEv, _ ctx: KeyContext) -> (KeyAction, Chord)? {
         switch ctx {
         case .dialog(let executing):
             if let a = KeyMap.lead(ev, KeyMap.fixedChords(.appQuit).map { (KeyAction.appQuit, $0) }) { return a }
             if executing { return nil }
-            return KeyMap.lead(ev, list(.dialog)) ?? KeyMap.bare(ev, list(.dialog))
+            return KeyMap.lead(ev, list(.dialog)) ?? (ownCtrl(ev) ? nil : KeyMap.bare(ev, list(.dialog)))
         case .overlay(let typing):
             let l = list(.overlay)
             // I6 (03 15.8): ⌥ with a digit is overlay.assign's; with its key taken off, the bare fallback does not make
             // it overlay.slot's (choosing a session where a number was meant to be given)
-            if !typing { return KeyMap.lead(ev, l) ?? KeyMap.bare(ev, ev.mods.contains(.opt) ? l.filter { $0.0.overlaySlotNumber == nil } : l) }
+            if !typing {
+                return KeyMap.lead(ev, l) ?? (ownCtrl(ev) ? nil : KeyMap.bare(ev, ev.mods.contains(.opt) ? l.filter { $0.0.overlaySlotNumber == nil } : l))
+            }
             if case .named(let n) = ev.key, [.escape, .return, .up, .down].contains(n) { return KeyMap.lead(ev, l) ?? KeyMap.bare(ev, l) }
-            if ev.mods.lead == .cmd || ev.mods.lead == .ctrl { return KeyMap.lead(ev, l) }
+            if ev.mods.lead == .cmd || ev.mods.lead == .ctrl { return KeyMap.lead(ev, l.filter { actsInField($0.0, $0.1) }) }
             return nil                                  // to the field (an ⌥ letter is a character there)
         case .page(let f, let p):
             for s in KeyMap.pageScopes(f, p) { if let h = KeyMap.lead(ev, list(s)) { return h } }
@@ -1171,6 +1237,37 @@ struct KeyMap {
         let n = hit.map { $0.1.chords[i].mods.count }.max() ?? 0
         return hit.filter { $0.1.chords[i].mods.count == n }
     }
+    /// the sequences waiting (going on) that the press, their key at i, goes on with (03 15.11). 15.12: in a layout where
+    /// Ctrl may stay (WordStar's), a key none of them has with Ctrl is the one without it (Ctrl-K Ctrl-D: Ctrl-K D); but
+    /// the key that gives a sequence up is that first (gives)
+    fileprivate func goesOn(_ w: [(KeyAction, KeySeq)], at i: Int, _ ev: KeyEv) -> [(KeyAction, KeySeq)] {
+        let hit = KeyMap.going(on: w, at: i, ev)
+        guard hit.isEmpty, preset.ctrlMayStay, ev.mods.contains(.ctrl), !gives(ev) else { return hit }
+        return KeyMap.going(on: w.filter { !KeyMap.noCtrl.contains($0.0) }, at: i, KeyEv(key: ev.key, mods: ev.mods.subtracting(.ctrl)))
+    }
+    /// 15.12: the actions whose sequence takes no Ctrl it is not written with: the review's decisions, quitting, the chat's
+    /// send and starting the editor. A Ctrl-K left waiting, then Ctrl-X to go down, does not quit: it beeps. (Closing a tab
+    /// takes it: ^K^D is how WordStar's hands write it, and tab.reopen takes it back)
+    private static let noCtrl: Set<KeyAction> = [.reviewApprove, .reviewSendBack, .reviewHold, .appQuit, .chatSendFromPage, .editorOpen]
+    /// 15.12: whether the press gives a waiting sequence up (input.cancel: Esc, with any modifiers, and the layout's)
+    /// (with ⇧ too: chat.talk is ⇧'s letter in some layouts, so ⇧ is down while one speaks): the key it is there, or nil
+    fileprivate func giver(_ ev: KeyEv) -> Chord? {
+        let l = list(.waiting)
+        if let h = KeyMap.lead(ev, l) ?? KeyMap.bare(ev, l) { return h.1 }
+        guard case .char(let ch) = ev.key else { return nil }
+        let low = KeyEv(key: .char(ch.lowercased()), mods: ev.mods.subtracting(.shift))
+        return (KeyMap.lead(low, l) ?? KeyMap.bare(low, l))?.1
+    }
+    fileprivate func gives(_ ev: KeyEv) -> Bool { giver(ev) != nil }
+    /// whether a key's press is input.cancel's: what is spoken, or chat.wheel's cards, given up by it (12 14.5, 03 15.10).
+    /// typing: in the chat's input, where only a key that types nothing is (keys.json may give it a letter, or Enter)
+    func givesUp(_ e: NSEvent, typing: Bool = false) -> Bool {
+        guard e.type == .keyDown, let c = giver(KeyEv(e)) else { return false }
+        return !typing || KeyMap.typesNothing(c)
+    }
+    private static func typesNothing(_ c: Chord) -> Bool { c.key == .named(.escape) || c.lead == .cmd || c.lead == .ctrl }
+    /// the first of input.cancel's keys that is one in the chat's input too, as the texts show it
+    func cancelLabel() -> String? { (chords[.inputCancel] ?? []).first(where: KeyMap.typesNothing)?.label(preset) }
     /// the action held while one modifier alone is held (I 3.6): its key is that modifier alone; on the page only
     fileprivate func modifiersHold(_ m: KeyMods, _ ctx: KeyContext) -> KeyAction? {
         guard case .page(let f, let p) = ctx else { return nil }
@@ -1204,14 +1301,14 @@ struct KeyMap {
     }
 
     /// the paths a key is looked up on (03 3.5.4): dialog (app.quit's fixed keys and dialog), overlay, page (review,
-    /// board and global), canvas, chat (the chat panel's input; 12 5.2 4)
+    /// board and global), canvas, chat (the chat panel's input; 12 5.2 4), waiting (while a sequence waits; 15.12)
     static let paths: [(String, [KeyScope])] = [("dialog", [.dialog]), ("overlay", [.overlay]), ("page", [.review, .board, .global]),
-                                                 ("canvas", [.canvas]), ("chat", [.chat])]
+                                                 ("canvas", [.canvas]), ("chat", [.chat]), ("waiting", [.waiting])]
     /// the scopes where the fixed key c of d cannot be given to another action (03 3.5.2): cmd+q every scope, ? the
     /// page's (review, board, global), escape d's own scope (overlay or dialog)
     static func fixedReach(_ d: KeyDef, _ c: Chord) -> [KeyScope] {
         switch c.text {
-        case "cmd+q": return [.dialog, .overlay, .review, .board, .global, .canvas, .chat, .pointer]
+        case "cmd+q": return [.dialog, .overlay, .review, .board, .global, .canvas, .chat, .waiting, .pointer]
         case "?": return [.review, .board, .global]
         default: return [d.scope]
         }
@@ -1295,7 +1392,8 @@ struct KeyMap {
         let m = defaults(p)
         if m.seqs.values.allSatisfy({ $0.isEmpty }) { return [] }
         let hits = seqConflicts(m.chords, m.seqs).map { "KEYCHECK sequences \($0.text) \($0.a.rawValue) \($0.b.rawValue)" }
-        let words = table.filter { !(m.seqs[$0.action] ?? []).isEmpty && KeyHints.actionWords[$0.action] == nil && $0.action.sessionSlotNumber == nil }
+        let words = table.filter { !(m.seqs[$0.action] ?? []).isEmpty && KeyHints.actionWords[$0.action] == nil
+                                      && $0.action.sessionSlotNumber == nil && $0.action.sessionAssignNumber == nil }
             .map { "KEYCHECK sequence-words \($0.action.rawValue)" }
         return (hits.isEmpty ? ["KEYCHECK sequences ok"] : hits) + (words.isEmpty ? ["KEYCHECK sequence-words ok"] : words)
     }
@@ -1316,11 +1414,11 @@ struct KeyMap {
         return out
     }
     /// a form an action does not take (I 3.5, 3.6): a modifier alone on an action not held ("mods"), a mouse's button
-    /// on a window's action or the canvas's ("window", "canvas"); nil when it takes it
+    /// on a window's action, the canvas's or the one that gives a sequence up ("window", "canvas"); nil when it takes it
     static func formProblem(_ d: KeyDef, _ c: Chord) -> String? {
         if c.key == .modifiers && !d.hold { return "mods" }
         if c.isButton && [.dialog, .overlay].contains(d.scope) { return "window" }
-        if c.isButton && d.scope == .canvas { return "canvas" }
+        if c.isButton && [.canvas, .waiting].contains(d.scope) { return "canvas" }
         return nil
     }
 
@@ -1374,7 +1472,8 @@ extension KeyMap {
                             "newer": "キーの設定（keys.json）はこの版より新しい形式です。既定のキーを使っています。"]
     /// what a fixed key is for, in the fixed problem's words
     static func fixedWhy(_ a: KeyAction) -> String {
-        switch a { case .appQuit: return "終了のキー"; case .appHelp: return "キー一覧を出すキー"; default: return "閉じるためのキー" }
+        switch a { case .appQuit: return "終了のキー"; case .appHelp: return "キー一覧を出すキー"
+                   case .inputCancel: return "途中でやめるキー"; default: return "閉じるためのキー" }
     }
 
     /// --keys FILE, else <state-dir>/keys.json; in a scenario only --keys. Read as Prefs.swift reads prefs.json
@@ -1591,6 +1690,18 @@ extension KeyMap {
                 continue
             }
             conflicts.append(KeyProblem(code: both ? "conflict-file" : "conflict-default", id: w, chord: shown(gone), text: text))
+        }
+        // 15.12: a key keys.json gives to input.cancel gives a sequence up: the layout's that go on with it go (one keys.json
+        // wrote stays, and is gone on with first: KeyInput.next)
+        if fromFile.contains(.inputCancel) {
+            for d in table where !fromFile.contains(d.action) {
+                for q in seqs[d.action] ?? [] {
+                    guard let c = (chords[.inputCancel] ?? []).first(where: { c in q.chords.dropFirst().contains { $0.text == c.text } }) else { continue }
+                    seqs[d.action]?.removeAll { $0.text == q.text }
+                    conflicts.append(KeyProblem(code: "conflict-default", id: KeyAction.inputCancel.rawValue, chord: shown(q.text),
+                        text: "\(c.label(preset)) を \(KeyAction.inputCancel.rawValue) に使うため、「\(q.label(preset))」は使えません。\(d.action.rawValue) から外しました。"))
+                }
+            }
         }
         for d in table where fromFile.contains(d.action) {
             for f in fixedChords(d.action) where !(chords[d.action] ?? []).contains(where: { $0.text == f.text }) {
@@ -1854,15 +1965,17 @@ struct KeyInput {
         guard was != nil || map.begins(ev, ctx) != nil else { return false }
         dropped.insert(src)
         s.taken = true
+        let n = was?.keys.count ?? 0
+        let left = was.map { map.goesOn($0.left, at: n, ev) } ?? map.begins(ev, ctx) ?? []
         if let w = was {
-            if ev.key == .named(.escape) { s.outs.append(.seqCancel("esc")); return true }
+            // 15.12: given up by its key (Esc; Ctrl-G in emacs, Ctrl-U in wordstar), but where keys.json wrote a sequence
+            // that goes on with that key (Esc is in none)
+            if left.isEmpty, map.gives(ev) { s.outs.append(.seqCancel("esc")); return true }
             // a page with other keys came in front meanwhile (the review, the board; a page that finished loading, a
             // project's), or another review: the key was meant for the one before, and given up before the press it would
             // act alone
             if w.moved || !KeyMap.sameKeys(w.ctx, ctx) { s.outs.append(.seqCancel("moved")); return true }
         }
-        let n = was?.keys.count ?? 0
-        let left = was.map { KeyMap.going(on: $0.left, at: n, ev) } ?? map.begins(ev, ctx) ?? []
         guard let key = left.first?.1.chords[n] else {
             var typed = Chord(key: ev.key, mods: ev.shown)
             if case .char(let c) = ev.key, !KeyInput.readable(c) { typed = Chord(key: .char("?"), mods: []) }     // F1
@@ -2230,7 +2343,7 @@ enum KeyText {
     /// .field when the first key that acts there is a named key (the first named key that does: no other kind names
     /// it); else nil
     static func fieldKind(_ a: KeyAction, _ kind: KeyKind) -> KeyKind? {
-        if keymap.chordOf(a, kind)?.actsInField == true { return kind }
+        if let c = keymap.chordOf(a, kind), keymap.actsInField(a, c) { return kind }
         guard let f = keymap.chordOf(a, .field) else { return nil }
         switch kind {
         case .first: return .field
@@ -2268,14 +2381,17 @@ enum KeyText {
         return "⌃" + Chord(key: .click, mods: c.mods).label(keymap.preset)
     }
     /// I5: session.slot1 … 10 or session.assign1 … 10 (make): when all ten are one prefix and their digit, "1〜9・0"
-    /// (short: "⌥1〜⌥0", as the handoff's line writes the assignments; sequences: "Space 1〜9・0"), else the keys there by spaces; nil when none
+    /// (short: "⌥1〜⌥0", as the handoff's line writes the assignments; sequences: "Space 1〜9・0", "Ctrl-C ⌥1〜⌥0"), else the keys there by spaces; nil when none
     static func sessionKeys(_ make: (Int) -> KeyAction?, short: Bool = false) -> String? {
         let ls = (1...10).map { keymap.labelOf(make($0)!, .first) }
         let have = ls.compactMap { $0 }
         if have.isEmpty { return nil }
         if have.count == 10, let first = ls[0], let p = Optional(String(first.dropLast())),
            (1...10).allSatisfy({ ls[$0 - 1] == p + ($0 == 10 ? "0" : "\($0)") }) {
-            if p.contains(" ") { return (probe ? mark(make(1)!, .first) : first) + "〜9・0" }
+            if let sp = p.lastIndex(of: " ") {
+                let m = p[p.index(after: sp)...]                    // the last key's modifier: "Ctrl-C ⌥1〜⌥0"
+                return (probe ? mark(make(1)!, .first) : first) + (m.isEmpty ? "〜9・0" : "〜\(m)0")
+            }
             if probe { func m(_ n: Int) -> String { mark(make(n)!, .first) }; return short ? m(1) + "〜" + m(10) : m(1) + "〜" + m(9) + "・" + m(10) }
             return short ? first + "〜" + ls[9]! : first + "〜" + ls[8]! + "・" + ls[9]!
         }
@@ -2305,11 +2421,14 @@ enum KeyHints {
         return p.isEmpty ? firstPair(.overlayUp, .overlayDown) : p.joined(separator: " / ")
     }
     /// two ways' letter keys, the second way first ("j k" for up and down), in fps the first way first ("w s"; 15.1;
-    /// the help's 01 has left and right this way, "a d", 15.2), and in vim left and right too ("h l", 15.11); nil when
-    /// one has none
+    /// the help's 01 has left and right this way, "a d", 15.2), and in the other layouts but classic left and right too
+    /// ("h l", 15.11). 15.12: in emacs and wordstar their Ctrl keys ("Ctrl-N Ctrl-P"), in wordstar the first way first
+    /// (Ctrl-E is above Ctrl-X); nil when one has none
     private static func letterPair(_ first: KeyAction, _ second: KeyAction) -> String? {
-        let (a, b) = keymap.preset == .fps || keymap.preset == .vim && first == .cursorLeft ? (first, second) : (second, first)
-        return T.fill("«\(a.rawValue):char» «\(b.rawValue):char»")
+        let p = keymap.preset, firstFirst = p == .fps || p == .wordstar || p != .classic && first == .cursorLeft
+        let (a, b) = firstFirst ? (first, second) : (second, first)
+        func pair(_ kind: KeyKind) -> String? { T.fill("«\(a.rawValue):\(kind.rawValue)» «\(b.rawValue):\(kind.rawValue)»") }
+        return (p.ctrlMoves ? pair(.ctrl) : nil) ?? pair(.char)
     }
     /// up's and down's first keys in the same order as letterPair (field: as KeyText.fieldKind gives them)
     private static func firstPair(_ up: KeyAction, _ down: KeyAction, field: Bool = false) -> String? {
@@ -2342,7 +2461,9 @@ enum KeyHints {
         let pick = T.kf(.overlayPick)
         let c = [T.k(.findNext, .char), T.k(.findPrev, .char)]
         let np = pick == nil ? [nil, nil] : c.allSatisfy { $0 == nil } ? [T.k(.findNext), T.k(.findPrev)] : c
-        return T.list([(pick, "で探す")] + nextPrev(np[0], np[1], sep: " / ") + [(T.kf(.overlayClose), "閉じる")])
+        // 15.12: the field's own keys that search down and up, when there are some (emacs)
+        let ways = [(T.kf(.overlayFindNext), "で下へ探す"), (T.kf(.overlayFindPrev), "で上へ探す")]
+        return T.list([(pick, "で探す")] + ways + nextPrev(np[0], np[1], sep: " / ") + [(T.kf(.overlayClose), "閉じる")])
     }
     static var pfind: String {
         let results = T.kf(.overlayPick).flatMap { p in arrows(field: true).map { "結果は \($0) と \(p)" } }
@@ -2350,6 +2471,8 @@ enum KeyHints {
     }
     static var goto: String { T.list([(T.kf(.overlayPick), "で移動"), (T.kf(.overlayClose), "閉じる")]) }
     static var closeOnly: String { T.list([(T.k(.overlayClose), "閉じる")]) }
+    /// the key list's in a window lower than its rows (03 15.12)
+    static var helpScroll: String { T.list([(updown, "で送る"), (T.k(.overlayClose), "閉じる")]) }
     static var bindList: String {
         T.list([(arrows(field: false), "選ぶ"), (T.k(.overlayPick), "で開く"), (T.k(.overlayClose), "閉じる（いまは 1 件目を開いています）")])
     }
@@ -2368,37 +2491,52 @@ enum KeyHints {
     }
 
     /// 03 15.11: the status bar while a sequence waits: the keys so far, then each key that goes on with its action, in
-    /// the table's order (the sessions' ten numbers as one). A key that does not end a sequence has "…" after it
+    /// the table's order (the sessions' ten numbers as one, and the ten that give a number). A key that does not end a
+    /// sequence has "…" after it
     static func waiting(_ w: KeyInput.Waiting) -> (keys: String, next: [(key: String, word: String)]) {
         let n = w.keys.count
-        var next: [(key: String, word: String)] = [], numbers: [String] = [], at: Int?
+        var next: [(key: String, word: String)] = [], tens: [String: [String]] = [:], more: [String: Int] = [:]
         for (a, q) in w.left.sorted(by: { (KeyMap.row[$0.0] ?? 0) < (KeyMap.row[$1.0] ?? 0) }) {
-            let key = q.chords[n].label(keymap.preset) + (q.chords.count > n + 1 ? " …" : "")
-            if a.sessionSlotNumber != nil { numbers.append(key); if at == nil { at = next.count }; continue }
+            var key = q.chords[n].label(keymap.preset)
+            if q.chords.count > n + 1 {                     // a key that does not end one: once, with how many go on from it
+                key += " …"
+                more[key, default: 0] += 1
+                if more[key] == 1 { next.append((key, actionWords[a] ?? a.rawValue)) }
+                continue
+            }
+            let ten = a.sessionSlotNumber != nil ? "番号のセッション" : a.sessionAssignNumber != nil ? "送り先をその番号に" : nil
+            if let ten {
+                if tens[ten] == nil { next.append(("", ten)) }
+                tens[ten, default: []].append(key); continue
+            }
             let word = actionWords[a] ?? a.rawValue
             if let last = next.last, last.word == word { next[next.count - 1].key += " " + key } else { next.append((key, word)) }
         }
-        if let at {
-            let all = numbers == (1...10).map { "\($0 % 10)" }
-            next.insert((all ? "1〜9・0" : numbers.joined(separator: " "), "番号のセッション"), at: at)
+        for i in next.indices {
+            if let m = more[next[i].key], m > 1 { next[i].word += " ほか \(m - 1) つ" }
+            guard let ks = tens[next[i].word] else { continue }
+            let m = ks[0].dropLast(), all = ks == (1...10).map { m + "\($0 % 10)" }       // m: "" or "⌥"
+            next[i].key = !all ? ks.joined(separator: " ") : m.isEmpty ? "1〜9・0" : m + "1〜" + m + "0"
         }
         return (KeySeq.label(w.keys, keymap.preset) + " …", next)
     }
     /// the page's actions in a few words, for the status bar while a sequence waits (an action with none: its name in
     /// keys.json). Those vim gives a sequence all have one (KEYCHECK sequence-words)
     static let actionWords: [KeyAction: String] = [
-        .reviewApprove: "承認", .reviewSendBack: "差し戻し・依頼", .reviewHold: "保留", .appHelp: "キー一覧",
+        .reviewApprove: "承認", .reviewSendBack: "差し戻し・依頼", .reviewHold: "保留", .appQuit: "終了", .appHelp: "キー一覧",
         .projectSwitcher: "プロジェクト", .projectNext: "次のプロジェクト", .projectPrev: "前のプロジェクト",
         .appNext: "次のアプリ", .appPrev: "前のアプリ", .modeTree: "ツリー", .modeScreens: "画面", .modeChanges: "変更",
         .focusNext: "次の欄へ", .focusPrev: "前の欄へ", .cursorUp: "上へ", .cursorDown: "下へ", .cursorLeft: "左へ", .cursorRight: "右へ",
         .itemOpen: "開く", .itemFold: "開閉", .foldOpen: "開く", .foldClose: "閉じる", .attentionNext: "次に見る所へ",
         .pageTop: "先頭へ", .pageBottom: "末尾へ", .pageHalfDown: "半画面下へ", .pageHalfUp: "半画面上へ",
+        .pageDown: "1 画面下へ", .pageUp: "1 画面上へ", .pageCancel: "検索・選択をやめる",
         .lineStart: "行頭へ", .lineEnd: "行末へ", .noiseToggle: "折りたたんだ雑音を見せる", .fileQuickOpen: "ファイルを開く",
         .jumpBinding: "バインディングへ", .jumpTest: "spec の行・テストへ", .historyBack: "戻る", .historyForward: "進む",
-        .findOpen: "ファイル内検索", .findNext: "次の一致", .findPrev: "前の一致", .findProject: "プロジェクト内検索", .gotoLine: "行へ",
+        .findOpen: "ファイル内検索", .findNext: "次の一致", .findPrev: "前の一致", .findForward: "下へ探す", .findBackward: "上へ探す", .findProject: "プロジェクト内検索", .gotoLine: "行へ",
         .changeNext: "次の変更", .changePrev: "前の変更", .editorOpen: "エディタで開く", .locationCopy: "path:line をコピー",
         .specToggleView: "表示 ↔ JSON", .diffToggleView: "まとめ ↔ 時系列", .peekOpen: "全文を覗く",
         .tabClose: "タブを閉じる", .tabCloseOrWindow: "タブを閉じる", .tabNext: "次のタブ", .tabPrev: "前のタブ", .tabReopen: "閉じたタブを開き直す",
+        .tabList: "タブの一覧",
         .columnRail: "右の列", .columnNav: "左の一覧", .columnBoth: "両方の列", .screenNext: "次の画面", .screenPrev: "前の画面",
         .fileNext: "次のファイル", .filePrev: "前のファイル", .boardToggle: "構成図", .legendOpen: "凡例",
         .boardChangedOnly: "変更箇所のみ", .boardRelatedOnly: "関連する部品のみ", .tagNext: "次のタグ", .tagPrev: "前のタグ",
@@ -2494,12 +2632,14 @@ enum KeyHints {
     static var specInclude: String { T.fill("«jump.binding» で開きます。") ?? "" }
     static var specBindingNote: String { T.fill("バインディングは «jump.binding» で VM へ") ?? "" }
 
-    /// the key list's first line in fps (03 15.1) and vim (15.11): the layout, and how to take another; none in classic
+    /// the key list's first line in fps (03 15.1), vim (15.11), emacs and wordstar (15.12): the layout, and how to take another; none in classic
     static var presetLine: [String] {
         switch keymap.preset {
         case .classic: return []
         case .fps: return ["キーの配置: fps（keys.json の preset で classic に戻せます）"]
-        case .vim: return ["キーの配置: vim（keys.json の preset で fps・classic に替えられます）"]
+        case .vim, .emacs, .wordstar:
+            return ["キーの配置: \(keymap.preset.rawValue)（keys.json の preset で fps・classic に替えられます）"]
+                + (keymap.preset.ctrlMayStay ? ["2 つ目のキーは、Ctrl を押したままでも効きます（レビューの判断・終了・エディタで開く を除く）"] : [])
         }
     }
     /// the lines above the key list's rows: the layout's line, then keys.json's problems (notice)
@@ -2523,7 +2663,7 @@ enum KeyHints {
     /// words, and in brackets the other keys there are. In fps (03 15.2) the rows are in the order of I-fps-design 1,
     /// and a group with no key of its kind shows the action's first key (⌥E, ⇧⌘F, ⌘1–⌘9, ⌘Q), left out of the brackets
     static func helpRows() -> [(keys: String, desc: String)] {
-        // own: a layout whose keys are not classic's letters and ⌘ keys (fps 15.2, vim 15.11)
+        // own: a layout whose keys are not classic's letters and ⌘ keys (fps 15.2, vim 15.11, emacs and wordstar 15.12)
         let fps = keymap.preset == .fps, own = keymap.preset != .classic
         func row(_ groups: [String?], _ desc: String, alt: [String?] = [], tail: String = "", drop: Bool = false) -> (keys: String, desc: String) {
             let a = alt.compactMap { $0 }
@@ -2541,7 +2681,10 @@ enum KeyHints {
         }
         // 09, 10: an action's letter key, else its first key when it has no ⌘ key (the brackets show that one); in fps
         // and vim its first key in any case (ka leaves it out of the brackets)
-        func ck(_ a: KeyAction) -> String? { k(a, .char) ?? (own || k(a, .cmd) == nil ? k(a, .first) : nil) }
+        // (15.12: in emacs and wordstar the first key always, which is the editor's own)
+        func ck(_ a: KeyAction) -> String? {
+            keymap.preset.ctrlMoves ? k(a, .first) : k(a, .char) ?? (own || k(a, .cmd) == nil ? k(a, .first) : nil)
+        }
         let focus = k(.focusNext, .first) == nil && k(.focusPrev, .first) != nil
             ? row([k(.focusPrev, .first)], "右の列 → コード → ナビ")
             : row([T.any(["«focus.next»", "«focus.prev»"])], "ナビ → コード → 右の列", drop: true)
@@ -2571,10 +2714,14 @@ enum KeyHints {
         let modes = row([k(.modeTree, .first), k(.modeScreens, .first), k(.modeChanges, .first)], "ツリー / 画面 / 変更")
         let move = row([cursorUpDown, k(.itemOpen, .first), sides.isEmpty ? nil : sides.joined(separator: " "), k(.itemFold, .first)],
                        "移動・開く・開閉")
-        // 15.11: the page's ends and its halves, the fold opened and closed, only when page.halfDown, page.halfUp, fold.open
-        // or fold.close has a key (vim's defaults; the other layouts have none, so their lists stay as they were)
-        let ends = k(.pageHalfDown, .first) == nil && k(.pageHalfUp, .first) == nil ? nil
-            : row([k(.pageTop, .first), k(.pageBottom, .first), k(.pageHalfDown, .first), k(.pageHalfUp, .first)], "先頭 / 末尾 / 半画面下 / 半画面上")
+        // 15.11, 15.12: the page's ends, its screens and its halves, the fold opened and closed, only when page.down, page.up,
+        // page.halfDown, page.halfUp, fold.open or fold.close has a key (vim's, emacs's and wordstar's defaults; classic
+        // and fps have none, so their lists stay as they were)
+        let halves = [k(.pageHalfDown, .first), k(.pageHalfUp, .first)], screensful = [k(.pageDown, .first), k(.pageUp, .first)]
+        let byHalf = halves.contains { $0 != nil }, byScreen = screensful.contains { $0 != nil }
+        let ends = !byHalf && !byScreen ? nil
+            : row([k(.pageTop, .first), k(.pageBottom, .first)] + (byScreen ? screensful : []) + (byHalf ? halves : []),
+                  "先頭 / 末尾" + (byScreen ? " / 1 画面下 / 1 画面上" : "") + (byHalf ? " / 半画面下 / 半画面上" : ""))
         let folds = k(.foldOpen, .first) == nil && k(.foldClose, .first) == nil ? nil
             : row([k(.foldOpen, .first), k(.foldClose, .first)], "折りたたみを開く / 閉じる")
         // 11 5m: attention.next's row comes after the moving row, only when it has a key (classic's defaults have none,
@@ -2590,6 +2737,14 @@ enum KeyHints {
         let history = row([ck(.historyBack), ck(.historyForward)], "戻る / 進む", alt: [ka(.historyBack, .cmd), ka(.historyForward, .cmd)])
         let find = row([ck(.findOpen), ck(.findNext), ck(.findPrev)], "ファイル内検索",
                        alt: [ka(.findOpen, .cmd), ka(.findNext, .cmd), ka(.findPrev, .cmd)], drop: true)
+        // 15.12: the find's window searching down or up, only when one has a key (emacs's defaults)
+        let findWays = k(.findForward, .first) == nil && k(.findBackward, .first) == nil ? nil
+            : row([k(.findForward, .first), k(.findBackward, .first)], "ファイル内を下へ / 上へ探す（窓の中でも。続けて押すと次の一致へ）")
+        // 15.12: what gives up what is under way, only when it has a key before Esc (emacs's and wordstar's defaults), and on
+        // the page the search just made or the board's selection, only when it has a key (the same two layouts')
+        let cancel = keymap.chordOf(.inputCancel, .first)?.key == .named(.escape) ? nil
+            : k(.inputCancel, .first).map { row([$0], "途中でやめる: 続けて押すキー・話して送る・よく使う文（Esc も）") }
+        let pageCancel = k(.pageCancel, .first).map { row([$0], "検索した直後: 探し始めた場所へ戻る / 構成図: 選択を外す") }
         let findProject = row([kk(.findProject, .char)], "プロジェクト内検索", alt: [ka(.findProject, .cmd)])
         let gotoChange = row([kk(.gotoLine, .char), k(.changeNext, .first), k(.changePrev, .first)], "行へ / 次・前の変更", alt: [ka(.gotoLine, .cmd)])
         let editor = row([kk(.editorOpen, .char)], "エディタで開く", alt: [ka(.editorOpen, .cmd)])
@@ -2627,8 +2782,8 @@ enum KeyHints {
             row([h.0], sessionHave.dropFirst().reduce(h.1) { d, p in d + (d.hasSuffix("）") ? "· " : " · ") + "\(p.0) \(p.1)" })
         }
         // its note (3.3): the numbers with ⇧ are not read; the left hand's numbers for the sessions talked to most. None
-        // in vim, which has no ⇧WASD
-        let sessionNote: (keys: String, desc: String)? = keymap.preset == .vim || T.sessionKeys(KeyAction.sessionSlot) == nil ? nil
+        // in vim, emacs and wordstar, which have no ⇧WASD
+        let sessionNote: (keys: String, desc: String)? = [.vim, .emacs, .wordstar].contains(keymap.preset) || T.sessionKeys(KeyAction.sessionSlot) == nil ? nil
             : ("", "⇧WASD で走っている途中は、⇧ を離してから数字を押す。よく話すセッションは、左手の届く 1〜4 に割り当てる")
         // I6 (03 15.8): session.board's row after the sessions' numbers and their note, only when it has a key
         // (classic's defaults have none), in chat.wheel's form
@@ -2653,14 +2808,14 @@ enum KeyHints {
         let talkButtons = (keymap.chords[.chatTalk] ?? []).dropFirst().compactMap { c -> String? in
             if case .button = c.key { return c.label(keymap.preset) }; return nil
         }
-        let talk = k(.chatTalk, .first).map { row([([$0] + talkButtons).joined(separator: " ") + " を押している間"], "話して、離すと送る（Esc で取り消す）") }
+        let talk = k(.chatTalk, .first).map { row([([$0] + talkButtons).joined(separator: " ") + " を押している間"], "話して、離すと送る" + T.paren(k(.inputCancel, .first).map { $0 + " で取り消す" })) }
         let talkNote: (keys: String, desc: String)? = KeyHints.helpTalkWhileMoving.isEmpty ? nil : ("", KeyHints.helpTalkWhileMoving)
         // I10 (15.9 4): feed.toggle's row after chat.wheel's, only when it has a key (neither preset gives one)
         let feedRow = k(.feedToggle, .first).map { row([$0], "隅の通知を出す・隠す") }
         // 27 (in fps 03): the named pair and the letter keys left then right (a d; classic's defaults have none);
         // neither there, the first keys left then right (as the sides above)
         let acrossKeys = [T.duo(.cursorLeft, .named, .cursorRight, .named) ?? T.any(["«cursor.left:named»", "«cursor.right:named»"]),
-                          T.fill("«cursor.left:char» «cursor.right:char»")].compactMap { $0 }
+                          own ? letterPair(.cursorLeft, .cursorRight) : T.fill("«cursor.left:char» «cursor.right:char»")].compactMap { $0 }
         let across = acrossKeys.isEmpty ? [T.any(["«cursor.left»", "«cursor.right»"])].compactMap { $0 } : acrossKeys
         let line = row([across.isEmpty ? nil : across.joined(separator: " "), k(.lineStart, .first), k(.lineEnd, .first)],
                        "横に 8 桁 / 行頭 / いまの行だけ行末まで")
@@ -2678,19 +2833,21 @@ enum KeyHints {
         // them has a key (classic's defaults have none), after the screens' row
         let stepKeys = [T.any(["«file.prev»", "«file.next»"]), T.any(["«tab.prev»", "«tab.next»"]), k(.tabReopen, .first)]
         let steps = stepKeys.contains { $0 != nil } ? row(stepKeys, "前・次のファイル / 左・右のタブ / 閉じたタブを開き直す") : nil
+        // 15.12: tab.list's row, only when it has a key (emacs's and wordstar's defaults)
+        let tabList = k(.tabList, .first).map { row([$0], "開いているタブの一覧から選ぶ（開いてすぐ決めると直前のタブへ）") }
         let rows: [(keys: String, desc: String)?]
         if fps {
             // 15.2: moving, files, the apps and the projects, the sessions (their numbers, session.board's row when it has
             // a key (I6), chat.talk's row and its note when it has a key (I7), the chat's two rows, chat.addPlace's row when it has a key (I9), session.follow's when it has one
             // (I13), chat.wheel's row when it has a key (I12), feed.toggle's when it has one (I10), then the chain's slots
             // until the sessions' keys come), the left list and the columns, opening and looking, the board, the review, the app
-            rows = [move, ends, folds, attention, line, screenRow, steps, project, apps, sessions, sessionNote, sessionBoard, sessionList, talk, talkNote, chatToggle, chatFocus, chatBox, chatPlace, follow, chatWheel, feedRow, slots, modes, focus, columns,
-                    specPeek, editor, noise, diff, quick, binding, history, find, findProject, gotoChange, copy, board, part, boardShow,
-                    deselect, panel, freeLook, zoom, review, markRows[0], markRows[1], last]
+            rows = [move, ends, folds, attention, line, screenRow, steps, tabList, project, apps, sessions, sessionNote, sessionBoard, sessionList, talk, talkNote, chatToggle, chatFocus, chatBox, chatPlace, follow, chatWheel, feedRow, slots, modes, focus, columns,
+                    specPeek, editor, noise, diff, quick, binding, history, find, findWays, findProject, gotoChange, copy, board, part, boardShow,
+                    deselect, panel, freeLook, zoom, review, cancel, pageCancel, markRows[0], markRows[1], last]
         } else {
-            rows = [project, apps, modes, focus, move, ends, folds, attention, noise, quick, slots, binding, history, find, findProject, gotoChange, editor, copy,
+            rows = [project, apps, modes, focus, move, ends, folds, attention, noise, quick, slots, binding, history, find, findWays, findProject, gotoChange, editor, copy,
                     specPeek, diff, board, part, boardShow, deselect, panel, freeLook, review, sessions, sessionNote, sessionBoard, sessionList, talk, talkNote, chatToggle, chatFocus, chatBox, chatPlace, follow, chatWheel, feedRow, markRows[0], markRows[1], line,
-                    columns, screenRow, steps, zoom, last]
+                    columns, screenRow, steps, tabList, zoom, cancel, pageCancel, last]
         }
         return rows.compactMap { $0 }
     }

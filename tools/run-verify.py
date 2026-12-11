@@ -1283,7 +1283,8 @@ def fail_test(name, method, branch):
 # (V2-42) reads the same
 VMAP_KEYS = os.path.join(BUILD, "verify-out", "keys-vmap.json")
 CLASSIC_KEYS = os.path.join(BUILD, "verify-out", "keys-classic.json")     # 09 V2-46: keys.json with the preset classic only
-VIM_KEYS = os.path.join(BUILD, "verify-out", "keys-vim.json")             # 09 V2-46: with the preset vim only (03 15.11)
+# 09 V2-46: with the preset vim, emacs or wordstar only (03 15.11, 15.12)
+LAYOUT_KEYS = {p: os.path.join(BUILD, "verify-out", f"keys-{p}.json") for p in ("vim", "emacs", "wordstar")}
 
 # 09 V2-39 (03 15.3): VFILES runs with the fps layout from this keys file (written before the run, outside the
 # fixture), and three files of the made fixture edited, so the changes list has git rows
@@ -1416,7 +1417,7 @@ UI_RUNS = {
     # 09 V2-46 (later-c C3): the key list (?) in fps at 1440 x 900 and 1920 x 972, and in classic at 1440 x 900 (a still each)
     "VHELP": ("VHELP", "all", [], {}, ["--appearance", "dark", "--keys", VMAP_KEYS], {}),
     "VHELP-classic": ("VHELP", "all", [], {"VHELP_CLASSIC": "1"}, ["--appearance", "dark", "--keys", CLASSIC_KEYS], {}),
-    "VHELP-vim": ("VHELP", "all", [], {}, ["--appearance", "dark", "--keys", VIM_KEYS], {}),
+    **{"VHELP-" + p: ("VHELP", "all", [], {}, ["--appearance", "dark", "--keys", k], {}) for p, k in LAYOUT_KEYS.items()},
     "VPART-uidesc": ("VPART", "all", [set_verify(method="register.json"),
         edit_file(UI_TEST, '{ "name": "initial", "steps"', '{ "name": "initial", "description": "最初に開いたとき、メールアドレスの入力欄が見える", "steps"'),
         edit_file(UI_TEST, '{ "name": "valid_input", "steps"', '{ "name": "valid_input", "descriptionFile": "descriptions/valid_input.json", "steps"'),
@@ -2602,11 +2603,16 @@ def key_help_rows(probe, labels):
 KEY_MARK_ROWS = ("AI  (AI)", "● N  ……  (AI)")
 
 
-def readme_key_row(keys, words):
+# 03 15.12: the first keys of a layout's sequences as a help row writes them (the second key follows after a space, as
+# the next of two keys alone does: emacs's "Ctrl-N Ctrl-P" are two, its "Ctrl-X Ctrl-F" is one)
+KEY_SEQ_HEADS = {"emacs": r"(?:Ctrl-X p|Ctrl-X|Ctrl-C|Ctrl-H|⌥G) \S+|", "wordstar": r"(?:Ctrl-Q|Ctrl-K|Ctrl-O) \S+|"}
+
+
+def readme_key_row(keys, words, layout=None):
     """one row of README's tables of the default keys from a help row: each key (the parts between spaces; a mouse's
-    button, "マウスのボタン 3", is one key, I9b, and so is a sequence's "Space p", 15.11) in backquotes, "—" (no key) and "–" (between the first and the last of
+    button, "マウスのボタン 3", is one key, I9b, and so is a sequence's "Space p", 15.11, 15.12) in backquotes, "—" (no key) and "–" (between the first and the last of
     the chain's slots) as they are; the words as they are"""
-    k = " ".join(t if t in ("—", "–") else f"`{t}`" for t in re.findall(r"\S*マウスのボタン \d|Space \S+|\S+", keys))
+    k = " ".join(t if t in ("—", "–") else f"`{t}`" for t in re.findall(r"\S*マウスのボタン \d|" + KEY_SEQ_HEADS.get(layout, "") + r"Space \S+|\S+", keys))
     return f"| {k} | {words} |"
 
 
@@ -2635,7 +2641,7 @@ def check_readme_keys(rows):
     rows), in order"""
     tables = readme_key_tables()
     for layout in rows:
-        want = [readme_key_row(k, d) for k, d in rows[layout] if k not in KEY_MARK_ROWS]
+        want = [readme_key_row(k, d, layout) for k, d in rows[layout] if k not in KEY_MARK_ROWS]
         got = tables.get(layout)
         if got is None:
             raise AssertionError(f"README: no table ### {layout} under ## 既定のキー")
@@ -2810,8 +2816,8 @@ KEYMAP_FILES += [
 KEYMAP_SCENARIO_STDERR = ["KEYMAP read=off path=-", "KEYMAP preset=classic from=scenario"]
 # 18 (15.1): keys.json with the preset fps and nothing else
 KEYMAP_FPS_INPUT = {"format": "jui-codeview-keys", "version": 1, "preset": "fps"}
-# 23 (15.11): keys.json with the preset vim and nothing else
-KEYMAP_VIM_INPUT = {"format": "jui-codeview-keys", "version": 1, "preset": "vim"}
+# 23 (15.11, 15.12): the layouts with sequences, each with keys.json naming it and nothing else
+KEYMAP_LAYOUTS = ("vim", "emacs", "wordstar")
 # 24 (15.11): sequences in keys.json, one launch each. In classic: written beside single keys (their beginnings taken off
 # what the layout has there), refused ones (a list's action, one held, Esc, a button, five keys, two spaces, cmd+q in one,
 # ? first), two written that begin alike and the same one twice. In vim: a single key that begins the layout's
@@ -3009,31 +3015,34 @@ def check_keys_json(readme_rows):
                                  + ", ".join(f"{t}={f[t].get('page')}" for t in ("0", "1-g-held", "2-g")) + ", not file, file, board")
         same_bytes("fps", p, body)
         readme_rows = {**readme_rows, "fps": key_help_rows(b["VKEYMAP-probe"], labels)}
-        # 23 vim (15.11): as fps; then its sequences through the key input alone (K-vim-seqs) and the window (K-vim-live)
-        body = (json.dumps(KEYMAP_VIM_INPUT) + "\n").encode()
-        p = put(os.path.join(kdir, "vim.json"), body)
-        lines = keymap_run("KEYMAP-vim", "vim", keys=p)
-        b = blocks_of(lines)
-        for blk in ("VKEYMAP-grid", "VKEYMAP-fulltable", "VKEYMAP-text", "VKEYMAP-probe", "VKEYMAP-seqs", "VKEYMAP-live"):
-            if blk not in b:
-                raise AssertionError(f"vim: no VDUMP block {blk}")
-        exact("K-vim-grid", [l for l in b["VKEYMAP-grid"] if l.startswith("KEYGRID ")])
-        table = [l for l in b["VKEYMAP-fulltable"] if l.startswith(("KEYTABLE ", "KEYLABEL ", "KEYCHECK "))]
-        exact("K-vim-table", table)
-        exact("K-vim-text", [l for l in b["VKEYMAP-text"] if l.startswith("KEYTEXT ")])
-        exact("K-vim-probe", [l for l in b["VKEYMAP-probe"] if l.startswith("KEYTEXT ")])
-        labels = key_labels(table)
-        try:
-            key_fill_compare(key_texts(b["VKEYMAP-text"]), key_texts(b["VKEYMAP-probe"]), labels)
-        except AssertionError as e:
-            raise AssertionError(f"K-vim-probe: {e}")
-        exact("K-vim-seqs", [l for l in b["VKEYMAP-seqs"] if l.startswith("KEYSEQ ")])
-        exact("K-vim-live", [l for l in b["VKEYMAP-live"] if l.startswith(("KEYLIVE ", "SEQ "))])
-        want = ["KEYMAP read=ok path=<keys>", "KEYMAP preset=vim from=keys.json"]
-        if keymap_stderr("KEYMAP-vim", p) != want:
-            raise AssertionError(f"vim: stderr's KEYMAP lines are {keymap_stderr('KEYMAP-vim', p)}, not {want}")
-        same_bytes("vim", p, body)
-        check_readme_keys({**readme_rows, "vim": key_help_rows(b["VKEYMAP-probe"], labels)})
+        # 23 vim, emacs and wordstar (15.11, 15.12): as fps; then their sequences through the key input alone (K-<name>-seqs)
+        # and the window (K-<name>-live)
+        for name in KEYMAP_LAYOUTS:
+            body = (json.dumps({**KEYMAP_FPS_INPUT, "preset": name}) + "\n").encode()
+            p = put(os.path.join(kdir, name + ".json"), body)
+            lines = keymap_run("KEYMAP-" + name, name, keys=p)
+            b = blocks_of(lines)
+            for blk in ("VKEYMAP-grid", "VKEYMAP-fulltable", "VKEYMAP-text", "VKEYMAP-probe", "VKEYMAP-seqs", "VKEYMAP-live"):
+                if blk not in b:
+                    raise AssertionError(f"{name}: no VDUMP block {blk}")
+            exact(f"K-{name}-grid", [l for l in b["VKEYMAP-grid"] if l.startswith("KEYGRID ")])
+            table = [l for l in b["VKEYMAP-fulltable"] if l.startswith(("KEYTABLE ", "KEYLABEL ", "KEYCHECK "))]
+            exact(f"K-{name}-table", table)
+            exact(f"K-{name}-text", [l for l in b["VKEYMAP-text"] if l.startswith("KEYTEXT ")])
+            exact(f"K-{name}-probe", [l for l in b["VKEYMAP-probe"] if l.startswith("KEYTEXT ")])
+            labels = key_labels(table)
+            try:
+                key_fill_compare(key_texts(b["VKEYMAP-text"]), key_texts(b["VKEYMAP-probe"]), labels)
+            except AssertionError as e:
+                raise AssertionError(f"K-{name}-probe: {e}")
+            exact(f"K-{name}-seqs", [l for l in b["VKEYMAP-seqs"] if l.startswith("KEYSEQ ")])
+            exact(f"K-{name}-live", [l for l in b["VKEYMAP-live"] if l.startswith(("KEYLIVE ", "SEQ "))])
+            want = ["KEYMAP read=ok path=<keys>", f"KEYMAP preset={name} from=keys.json"]
+            if keymap_stderr("KEYMAP-" + name, p) != want:
+                raise AssertionError(f"{name}: stderr's KEYMAP lines are {keymap_stderr('KEYMAP-' + name, p)}, not {want}")
+            same_bytes(name, p, body)
+            readme_rows[name] = key_help_rows(b["VKEYMAP-probe"], labels)
+        check_readme_keys(readme_rows)
         # 24 sequences in keys.json (15.11): the problems, the table's lines with sequences or of the ids named
         got = []
         for name, inp in KEYMAP_SEQS_FILES:
@@ -3185,9 +3194,12 @@ def check_v2_44(out):
 
 
 # 09 V2-46: what each VHELP line must say, written by hand: the key rows (fps's default 43, classic's 31: K-fps-text
-# and K-text's help lines) and the body's width (the overlay's 820 less 32, at both window sizes); vim's 46 (K-vim-text) and the still of a sequence waiting
+# and K-text's help lines) and the body's width (the overlay's 820 less 32, at both window sizes); vim's 46
+# (K-vim-text), emacs's 49, wordstar's 48 and the still of a sequence waiting, with its line's beginning
 VHELP_WANT = {"VHELP": {"1440x900": (43, 788), "1920x972": (43, 788)}, "VHELP-classic": {"classic-1440x900": (31, 788)},
-              "VHELP-vim": {"1440x900": (46, 788), "1920x972": (46, 788), "waiting": None}}
+              "VHELP-vim": {"1440x900": (46, 788), "1920x972": (46, 788), "waiting": "fits=true review=true band=0,0 whole=true early=false Space …"},
+              "VHELP-emacs": {"1440x900": (49, 1048), "1920x972": (49, 1048), "waiting": "fits=false review=false band=2,2 whole=true early=false Ctrl-C …"},
+              "VHELP-wordstar": {"1440x900": (48, 1048), "1920x972": (48, 1048), "waiting": "fits=false review=false band=2,2 whole=true early=false Ctrl-O …"}}
 
 
 def check_v2_46(out):
@@ -3200,11 +3212,22 @@ def check_v2_46(out):
             lines = out.get(rid) or []
             for size, want in sizes.items():
                 still = os.path.join(BUILD, "verify-out", "shots", rid, f"VHELP-{size}.png")
-                if want is None:
+                if isinstance(want, str):
                     if not os.path.isfile(still):
                         raise AssertionError(f"{rid}: no still {os.path.relpath(still, TOP)}")
-                    if not any(x.startswith("VHELP waiting fits=true review=true Space …") for x in lines):
-                        raise AssertionError(f"{rid}: the waiting line is not whole at 1440")
+                    got = next((x for x in lines if x.startswith("VHELP waiting ")), "no line")
+                    if not got.startswith("VHELP waiting " + want):
+                        raise AssertionError(f"{rid}: the waiting sequence's keys at 1440: {got}, not {want}")
+                    if "VHELP given up band=false" not in lines:
+                        raise AssertionError(f"{rid}: the band is there after the sequence")
+                    # 03 15.12: the window 1100 x 620: the key list inside it, scrolled to its end and back
+                    low = next((x for x in lines if x.startswith("VHELP low ")), "no line")
+                    if not low.startswith("VHELP low over=true inside=true end=true top=true ↑↓ ") or "で送る" not in low:
+                        raise AssertionError(f"{rid}: the key list in a low window: {low}")
+                    # the window's size changed under the list: its height, what is over and its hint as if opened there
+                    size = next((x for x in lines if x.startswith("VHELP resized ")), "no line")
+                    if size != "VHELP resized narrow=true wide=true other=true":
+                        raise AssertionError(f"{rid}: the key list in a window whose size changed: {size}")
                     continue
                 rows, width = want
                 l = next((x for x in lines if x.startswith(f"VHELP {size} ")), None)
@@ -4035,7 +4058,7 @@ UI = {
 UI_NEEDS = {"T5": ["VBOARD"], "V2-24": ["VGITFAIL"], "V2-35": ["VCHAIN"], "V2-25": ["VGONE"], "V2-26": [r for r, _ in V2_26_RUNS],
             "V2-29": ["VKEYS", "VPART-partial", "VPART-napp", "VPART-unspec3"], "V2-38": ["VHOLD"],
             "V2-42": ["VFREE-dark", "VFREE-light"], "V2-44": ["VFEED-dark", "VFEED-light"],
-            "V2-46": ["VHELP", "VHELP-classic", "VHELP-vim"]}
+            "V2-46": ["VHELP", "VHELP-classic", *("VHELP-" + p for p in LAYOUT_KEYS)]}
 
 
 def ui_run(rid, out, subs_of):
@@ -4067,9 +4090,10 @@ def ui_run(rid, out, subs_of):
     if CLASSIC_KEYS in extra:
         os.makedirs(os.path.dirname(CLASSIC_KEYS), exist_ok=True)
         open(CLASSIC_KEYS, "w", encoding="utf-8").write('{"format": "jui-codeview-keys", "version": 1, "preset": "classic"}\n')
-    if VIM_KEYS in extra:
-        os.makedirs(os.path.dirname(VIM_KEYS), exist_ok=True)
-        open(VIM_KEYS, "w", encoding="utf-8").write('{"format": "jui-codeview-keys", "version": 1, "preset": "vim"}\n')
+    for p, k in LAYOUT_KEYS.items():
+        if k in extra:
+            os.makedirs(os.path.dirname(k), exist_ok=True)
+            open(k, "w", encoding="utf-8").write('{"format": "jui-codeview-keys", "version": 1, "preset": "%s"}\n' % p)
     lines, more, err = drive(argv, env, f, actions, state, 300)
     if scenario == "VFEED":                  # 09 V2-44: prefs.json as the run left it (removed before the next run)
         pf, keep = os.path.join(state, "prefs.json"), os.path.join(BUILD, "verify-out", "prefs-" + rid + ".json")
